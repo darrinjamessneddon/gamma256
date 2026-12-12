@@ -2,6 +2,7 @@
 name = "gamma256"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [dependencies]
 astro-float = { version = "0.9.6", default-features = false }
