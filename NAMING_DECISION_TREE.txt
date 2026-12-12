@@ -1,0 +1,479 @@
+================================================================================
+                      NAMING DECISION TREE FOR GAMMA256
+================================================================================
+
+This document guides you through naming decisions in the gamma256 project.
+Start at the root decision (Q1) and follow the tree based on your situation.
+
+================================================================================
+DECISION Q1: FUNCTION NAMING
+================================================================================
+
+Question: What type of function are you writing?
+
+           ┌─────────────────────────────────────────┐
+           │  Is this a function?                    │
+           └────────────┬────────────────────────────┘
+                        │
+         ┌──────────────┼──────────────┐
+         │              │              │
+      YES              NO              │
+         │              │              │
+         ▼              ▼              │
+    Continue      Skip to Q3       Skip to Q2
+      below       (TYPE NAMING)   (CONSTANT)
+         │
+         └────────────────────────────────────────┐
+                                                  │
+                     ┌────────────────────────────┘
+                     │
+         ┌───────────┴────────────┐
+         │                        │
+    Public API?            Is it a test?
+         │                        │
+      YES│                        │NO
+         │            ┌───────────┴────────────┐
+         ▼            │                        │
+    Use base name:    ▼                        ▼
+    snake_case()  Prefix: test_         Still public?
+                      │
+   Examples:          ▼                   YES│        │NO
+   - loggamma()   test_<function>        │   │        │
+   - digamma()    _<scenario>()          │   │        │
+   - rgamma()                            │   ▼        ▼
+   - gamma()      Examples:              │  Private  Skip to Q4
+                  - test_loggamma_       │  helper
+                    basic_values()       │  snake_case()
+                  - test_rgamma_         │
+                    adaptive_precision_  │
+                    at_poles()           │  Examples:
+                  - test_bernoulli_      │  - complex_ln()
+                    computation_         │  - kahan_sum()
+                    accuracy()           │  - approx_equal()
+
+DECISION Q1 RULES:
+─────────────────────────────────────────────────────────────────────────────
+✓ All functions use snake_case
+✓ Public functions: descriptive verb or noun (loggamma, digamma, gamma)
+✓ Test functions: prefix with "test_" followed by function name and scenario
+✓ Private helpers: same as public (no prefix needed)
+✗ WRONG: compute_loggamma(), Loggamma(), log_gamma(), loggamma_1024()
+
+
+================================================================================
+DECISION Q2: PRECISION VARIANT NAMING
+================================================================================
+
+Question: Does your function have multiple precision implementations?
+
+           ┌──────────────────────────────────────────┐
+           │  Does function have precision           │
+           │  variants (256-bit, 1024-bit)?          │
+           └────────────┬───────────────────────────┘
+                        │
+         ┌──────────────┴──────────────┐
+         │                             │
+        NO                            YES
+         │                             │
+         ▼                             ▼
+    Use base name:              Add precision suffix:
+    loggamma()                  loggamma256()
+    digamma()                   loggamma1024()
+    gamma()                     digamma256()
+    rgamma()                    digamma1024()
+                                gamma256()
+                                gamma1024()
+                                rgamma256()
+                                rgamma1024()
+
+PRECISION NAMING RULES:
+─────────────────────────────────────────────────────────────────────────────
+✓ 256-bit variant: append "256" (gamma256, loggamma256)
+✓ 1024-bit variant: append "1024" (gamma1024, loggamma1024)
+✓ Generic (no suffix): for unspecified or auto-detecting (gamma, loggamma)
+✓ Group variants logically: gamma(), gamma256(), gamma1024()
+✗ WRONG: gamma_256, gamma_1024, gamma2bit256, gamma2048bit
+
+
+EXAMPLE FUNCTION FAMILY:
+─────────────────────────────────────────────────────────────────────────────
+Generic version:
+  pub fn gamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat>
+
+256-bit optimized:
+  pub fn gamma256(z: ComplexBigFloat) -> GammaResult<Complex256f>
+
+1024-bit optimized:
+  pub fn gamma1024(z: ComplexBigFloat) -> GammaResult<Complex<HpFloat>>
+
+Reciprocal variants:
+  pub fn rgamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat>
+  pub fn rgamma256(z: ComplexBigFloat) -> GammaResult<Complex256f>
+  pub fn rgamma1024(z: ComplexBigFloat) -> GammaResult<Complex<HpFloat>>
+
+Log variants:
+  pub fn loggamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat>
+  pub fn loggamma256(z: ComplexBigFloat) -> GammaResult<Complex256f>
+  pub fn loggamma1024(z: ComplexBigFloat) -> GammaResult<Complex<HpFloat>>
+
+
+================================================================================
+DECISION Q3: TYPE & STRUCT NAMING
+================================================================================
+
+Question: What type of definition are you creating?
+
+           ┌──────────────────────────────────────┐
+           │  Is this a struct, enum, or type?   │
+           └────────────┬───────────────────────┘
+                        │
+         ┌──────────────┼──────────────┬────────────┐
+         │              │              │            │
+      STRUCT           ENUM        TYPE ALIAS    GENERIC
+         │              │              │            │
+         ▼              ▼              ▼            ▼
+    PascalCase     PascalCase      PascalCase   PascalCase<T>
+    
+    ComplexBigFloat   Error         HpFloat     Complex<BigFloat>
+    Kahan             MathError     Complex256f Option<GammaResult>
+    Error             DomainError   GammaResult Result<T, E>
+    MathError         Precision     Rounding
+
+
+TYPE NAMING RULES:
+─────────────────────────────────────────────────────────────────────────────
+✓ All types use PascalCase (not snake_case)
+✓ Struct name describes the data structure (Complex, BigFloat, Kahan)
+✓ Enum name describes the choice (Error, MathError, RoundingMode)
+✓ Type aliases often wrap or rename (HpFloat, Complex256f)
+✓ Result types use pattern: <Name>Result<T> (GammaResult<T>)
+✗ WRONG: complex_big_float, gammaresult, error_type, type_error
+
+
+ENUM VARIANT NAMING:
+─────────────────────────────────────────────────────────────────────────────
+Variants also use PascalCase (match Rust convention):
+
+pub enum Error {
+    Math(MathError),        // ✓ Correct: PascalCase variant
+    Precision(PrecisionError),
+    Domain(DomainError),
+}
+
+Usage: Error::Math(...), Error::Precision(...)
+
+✗ WRONG: Error::math(...), Error::MATH(...), Error::math_error(...)
+
+
+================================================================================
+DECISION Q4: VARIABLE NAMING IN IMPLEMENTATION
+================================================================================
+
+Question: What type of variable are you creating?
+
+           ┌──────────────────────────────────────┐
+           │  What is this variable used for?    │
+           └────────────┬───────────────────────┘
+                        │
+         ┌──────────────┼──────────────┬────────────┬──────────┐
+         │              │              │            │          │
+      LOOP           ACCUMULATOR   TEMPORARY   BOOLEAN FLAG   RESULT
+      INDEX            VALUE        CALC       PREDICATE      VALUE
+         │              │              │            │          │
+         ▼              ▼              ▼            ▼          ▼
+    i, j, k         sum_*          <desc>_     is_<cond>   result
+    n, idx          product_*      <comp>      has_*       value
+                    partial_*      ln_re       was_*       output
+                    result_*       cos_im      should_*
+
+
+VARIABLE NAMING RULES:
+─────────────────────────────────────────────────────────────────────────────
+
+LOOP COUNTERS:
+  ✓ for i in 0..n { }              // Classic loop index
+  ✓ for (idx, val) in items.iter().enumerate() { }
+  ✓ while n < max_iterations { n += 1; }
+  ✗ WRONG: for iteration in 0..n, for counter in 0..n
+
+ACCUMULATORS:
+  ✓ let sum_part = ...;            // Accumulating sum
+  ✓ let product_term = ...;        // Accumulating product
+  ✓ let result_sum = ...;          // Sum that becomes result
+  ✓ let partial_product = ...;     // Product-in-progress
+  ✓ let (sum_re, sum_im) = ...;    // Accumulators for parts
+  ✗ WRONG: let s = ..., let p = ..., let accum = ...
+
+TEMPORARIES/INTERMEDIATES:
+  ✓ let ln_mag = ...;              // ln of magnitude
+  ✓ let cos_im = ...;              // cosine of imaginary
+  ✓ let exp_re = ...;              // exponential of real
+  ✓ let magnitude_sq = ...;        // squared magnitude
+  ✓ let real_part = ...;           // complex real component
+  ✗ WRONG: let temp = ..., let x = ..., let val1 = ...
+
+BOOLEANS:
+  ✓ let is_negative = ...;         // Is X negative?
+  ✓ let is_converged = ...;        // Has algorithm converged?
+  ✓ let has_poles = ...;           // Does X have poles?
+  ✓ let was_computed = ...;        // Was X already computed?
+  ✓ let should_continue = ...;     // Should loop continue?
+  ✗ WRONG: let negative = ..., let done = ..., let check = ...
+
+RESULTS/OUTPUTS:
+  ✓ let result = ...;              // Generic result
+  ✓ let output = ...;              // Function output
+  ✓ let value = ...;               // Computed value
+  ✗ WRONG: let res = ..., let r = ..., let return_val = ...
+
+
+VARIABLE NAMING IN CONTEXT:
+─────────────────────────────────────────────────────────────────────────────
+
+Example 1: Loop with accumulator
+  let mut sum_part = BigFloat::from(0);
+  for i in 0..coefficients.len() {
+      sum_part = sum_part.add(&coefficients[i], WORKING_PRECISION, RoundingMode::ToEven);
+  }
+
+Example 2: Complex calculation
+  let magnitude_sq = z.re.mul(&z.re, ...).add(&z.im.mul(&z.im, ...), ...);
+  let ln_mag_sq = magnitude_sq.ln(...);
+  let ln_re = ln_mag_sq.mul(&half, ...);
+
+Example 3: Conditional logic
+  let is_negative = z.re.cmp(&zero) == Some(-1);
+  let is_converged = error < tolerance;
+  while !is_converged {
+      // ...
+      is_converged = new_error < tolerance;
+  }
+
+
+================================================================================
+DECISION Q5: DOCUMENTATION & COMMENTS
+================================================================================
+
+Question: Do you need to document this code?
+
+           ┌──────────────────────────────────────┐
+           │  Is this code self-explanatory?     │
+           └────────────┬───────────────────────┘
+                        │
+         ┌──────────────┴──────────────┐
+         │                             │
+        NO (Complex                   YES (Simple
+      algorithm, math)             assignments)
+         │                             │
+         ▼                             ▼
+    ADD DOCUMENTATION          SKIP COMMENTS
+                               (let code speak)
+
+COMMENT TYPE 1: FUNCTION DOCUMENTATION
+─────────────────────────────────────────────────────────────────────────────
+Use `///` for public functions (doc comment):
+
+/// Compute complex logarithm: ln(z) = ln(|z|) + i*arg(z)
+/// Using the principal branch where -π < arg(z) ≤ π
+///
+/// # Arguments
+/// * `z` - Complex number
+/// * `consts` - Mathematical constants context
+///
+/// # Returns
+/// Complex logarithm with real and imaginary parts
+///
+/// # Errors
+/// Returns GammaResult error if computation fails
+fn complex_ln(z: &Complex<BigFloat>, consts: &mut astro_float::Consts) -> GammaResult<Complex<BigFloat>>
+
+STRUCTURE:
+  Line 1: Brief description (mathematical formula if applicable)
+  Lines 2+: Additional context, special cases, error conditions
+  Include math notation, algorithm references, edge cases
+
+
+COMMENT TYPE 2: INLINE COMMENTS
+─────────────────────────────────────────────────────────────────────────────
+Use `//` for explaining the "why" (not the "what"):
+
+// Magnitude squared: |z|^2 = re^2 + im^2
+let mag_sq = z.re.mul(&z.re, ...).add(&z.im.mul(&z.im, ...), ...);
+
+// Compute atan2(im, re) using atan with quadrant correction
+// Real part positive: simple atan
+// Real part negative: add/subtract π based on imaginary sign
+let ln_im = if re_cmp > 0 {
+    z.im.div(&z.re, ...).atan(...)
+} else if re_cmp < 0 {
+    // ... quadrant adjustment ...
+} else if im_cmp > 0 {
+    // ... π/2 or similar ...
+}
+
+RULES:
+  ✓ Explain non-obvious algorithm steps
+  ✓ Reference mathematical concepts or papers
+  ✓ Clarify quadrant handling, branch cuts, edge cases
+  ✓ Comment the "why", not the "what"
+  ✗ Don't comment obvious code: "let x = 5;  // Set x to 5"
+
+
+COMMENT TYPE 3: TEST DOCUMENTATION
+─────────────────────────────────────────────────────────────────────────────
+Test functions include descriptive comments in output:
+
+#[test]
+fn test_loggamma_fractional_values() -> GammaResult<()> {
+    let test_cases = vec![(0.25, 1.288...), ...];
+    
+    println!("\n=== Fractional Values Test ===");
+    for (x, expected) in test_cases {
+        let result = loggamma(create_complex(x, 0.0))?;
+        
+        if approx_equal(&result.re, expected, tolerance) {
+            println!("✓ loggamma({}) ≈ {:?}", x, result.re);  // Pass message
+        } else {
+            println!("✗ loggamma({}) failed check", x);        // Fail message
+        }
+    }
+    
+    Ok(())
+}
+
+RULES:
+  ✓ Use println! to log test progress
+  ✓ Use ✓ for passed tests, ✗ for failed
+  ✓ Include input and actual/expected values
+  ✓ Group related tests with header comments
+
+
+ERROR MESSAGES:
+─────────────────────────────────────────────────────────────────────────────
+Error messages should be clear and actionable:
+
+✓ Error::Math(MathError::new("Convergence failed after 1000 iterations"))
+✓ Error::Domain(DomainError::new("Gamma pole detected at z = -1"))
+✓ Error::Precision(PrecisionError::new("Required precision (512) exceeds limit (256)"))
+
+RULES:
+  ✓ Capitalize first letter
+  ✓ Be specific about the problem
+  ✓ Include relevant values or thresholds
+  ✓ End with period if complete sentence
+  ✗ WRONG: "error", "bad input", "computation failed"
+
+
+================================================================================
+DECISION FLOWCHART SUMMARY
+================================================================================
+
+START HERE:
+           
+           What are you naming?
+           │
+           ├─ Function? → Q1 (use snake_case)
+           │   ├─ Public API? → loggamma(), gamma(), digamma()
+           │   ├─ Test? → test_loggamma_basic_values()
+           │   └─ Private? → complex_ln(), kahan_sum()
+           │
+           ├─ Precision variant? → Q2 (add suffix)
+           │   ├─ 256-bit? → gamma256()
+           │   └─ 1024-bit? → gamma1024()
+           │
+           ├─ Type/Struct/Enum? → Q3 (use PascalCase)
+           │   ├─ Struct? → ComplexBigFloat, Kahan
+           │   ├─ Enum? → Error, MathError
+           │   └─ Type alias? → HpFloat, Complex256f
+           │
+           ├─ Constant? → (use UPPER_SNAKE_CASE)
+           │   ├─ Global config? → WORKING_PRECISION, SPOUGE_A
+           │   └─ Coefficient array? → spouge_coefficients
+           │
+           ├─ Variable? → Q4 (context-dependent)
+           │   ├─ Loop? → i, j, n
+           │   ├─ Accumulator? → sum_part, product_term
+           │   ├─ Temporary? → ln_mag, cos_im
+           │   ├─ Boolean? → is_negative, is_converged
+           │   └─ Result? → result, value
+           │
+           └─ Documentation? → Q5 (use /// or //)
+               ├─ Public function? → /// (doc comment)
+               ├─ Algorithm step? → // (inline comment)
+               └─ Error condition? → Clear, actionable message
+
+
+================================================================================
+QUICK REFERENCE BY SITUATION
+================================================================================
+
+SITUATION: "I'm adding a new gamma function variant"
+  → Follow Q1 (function naming)
+  → Follow Q2 (precision naming) if multiple variants
+  → Examples: lgamma(), lgamma256(), lgamma1024()
+
+SITUATION: "I'm creating a helper struct"
+  → Follow Q3 (type naming)
+  → Use PascalCase: MyHelperStruct
+  → Document with /// if public
+
+SITUATION: "I'm writing a test"
+  → Follow Q1 path: test_<function>_<scenario>()
+  → Example: test_bernoulli_computation_accuracy()
+  → Include println! logging with ✓/✗ marks
+
+SITUATION: "I need to name a temporary variable"
+  → Follow Q4 (variable naming)
+  → Use descriptive name based on purpose
+  → Example: ln_mag, cos_im, sum_part
+
+SITUATION: "I need to document complex algorithm"
+  → Follow Q5 (documentation)
+  → Use /// for function-level doc
+  → Use // for inline algorithm explanation
+  → Reference papers/formulas when applicable
+
+
+================================================================================
+COMMON NAMING QUESTIONS & ANSWERS
+================================================================================
+
+Q: Should my function be called compute_X or X?
+A: Use just X. Example: gamma(), not compute_gamma()
+   See Q1 → Public API path
+
+Q: How do I indicate bit precision in naming?
+A: Append the bit count directly (no underscore).
+   Example: gamma256, loggamma1024, not gamma_256
+   See Q2 → Precision variant path
+
+Q: What prefix should I use for private functions?
+A: No prefix needed. Use same naming as public: complex_ln(), kahan_sum()
+   See Q1 → Private helper path
+
+Q: Should I write ln_magnitude or magnitude_ln?
+A: Either is fine, but be consistent within a function.
+   Pattern: <operation>_<component> or <component>_<operation>
+   Example: ln_mag (ln of magnitude) or mag_ln (magnitude's ln)
+   See Q4 → Temporary variable path
+
+Q: How should I name test functions?
+A: test_<function>_<scenario>()
+   Example: test_loggamma_fractional_values()
+   See Q1 → Test function path
+
+Q: When should I add comments to code?
+A: Add when non-obvious. Comment the "why", not the "what".
+   Example: Explain algorithm reference, not "x = x + 1"
+   See Q5 → Documentation path
+
+Q: How do I name error messages?
+A: Be clear and specific: "Gamma pole detected at z = -1"
+   Not: "error" or "bad input"
+   See Q5 → Error messages section
+
+
+================================================================================
+END OF DECISION TREE
+For more details, see: NAMING_SUMMARY.md, CHEAT_SHEET.txt, EXAMPLE_TEST_IMPLEMENTATIONS.rs
+================================================================================

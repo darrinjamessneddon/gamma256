@@ -1,0 +1,4013 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "generated_by": "proptest random generation",
+    "timestamp": "2026-12-09T11:25:52.840227+10:30",
+    "function": "rgamma256",
+    "test_count": 1000,
+    "precision_bits": 1024,
+    "notes": "Generated 1000 valid test cases. Precision: 1024 bits for rgamma256."
+  },
+  "tests": [
+    {
+      "input_real_decimal": "-173481.90336798949283548",
+      "input_imag_decimal": "74543.30746199331770185"
+    },
+    {
+      "input_real_decimal": "839477.03698113874997944",
+      "input_imag_decimal": "278003.00896595499943942"
+    },
+    {
+      "input_real_decimal": "198419.53379572782432660",
+      "input_imag_decimal": "226487.32528820203151554"
+    },
+    {
+      "input_real_decimal": "116231.71039812138769776",
+      "input_imag_decimal": "-372700.54509939585113898"
+    },
+    {
+      "input_real_decimal": "454878.89503706159302965",
+      "input_imag_decimal": "634114.02502598403953016"
+    },
+    {
+      "input_real_decimal": "213105.43620963717694394",
+      "input_imag_decimal": "432738.17934101278660819"
+    },
+    {
+      "input_real_decimal": "538719.65385377872735262",
+      "input_imag_decimal": "494352.47842652560211718"
+    },
+    {
+      "input_real_decimal": "822932.26764325017575175",
+      "input_imag_decimal": "315889.35026444023242220"
+    },
+    {
+      "input_real_decimal": "672241.24432688229717314",
+      "input_imag_decimal": "130335.89100530426367186"
+    },
+    {
+      "input_real_decimal": "648643.94449930801056325",
+      "input_imag_decimal": "571378.81833352218382061"
+    },
+    {
+      "input_real_decimal": "914289.00542595481965691",
+      "input_imag_decimal": "-648293.64083562255837023"
+    },
+    {
+      "input_real_decimal": "12386.11346295168732468",
+      "input_imag_decimal": "319505.27806080871960148"
+    },
+    {
+      "input_real_decimal": "619501.91871944686863571",
+      "input_imag_decimal": "-116302.93602497165556997"
+    },
+    {
+      "input_real_decimal": "351261.16822326276451349",
+      "input_imag_decimal": "226585.23763258769758977"
+    },
+    {
+      "input_real_decimal": "357818.55187343613943085",
+      "input_imag_decimal": "427809.04818125715246424"
+    },
+    {
+      "input_real_decimal": "-735869.76509730366524309",
+      "input_imag_decimal": "-253213.85983277938794345"
+    },
+    {
+      "input_real_decimal": "770305.93562877364456654",
+      "input_imag_decimal": "850291.93459571024868637"
+    },
+    {
+      "input_real_decimal": "-225801.18820682619116269",
+      "input_imag_decimal": "-791025.82476981193758547"
+    },
+    {
+      "input_real_decimal": "932737.28187364945188165",
+      "input_imag_decimal": "-410593.79616205673664808"
+    },
+    {
+      "input_real_decimal": "-79565.37789211499330122",
+      "input_imag_decimal": "473649.86137084895744920"
+    },
+    {
+      "input_real_decimal": "258349.23974978807382286",
+      "input_imag_decimal": "971918.68812589999288321"
+    },
+    {
+      "input_real_decimal": "883562.86425293318461627",
+      "input_imag_decimal": "460744.34143247938482091"
+    },
+    {
+      "input_real_decimal": "743840.06530210096389055",
+      "input_imag_decimal": "-135581.11937222685082816"
+    },
+    {
+      "input_real_decimal": "682970.23324476496782154",
+      "input_imag_decimal": "-331828.39809420309029520"
+    },
+    {
+      "input_real_decimal": "330344.01375689147971570",
+      "input_imag_decimal": "-974032.97554408537689596"
+    },
+    {
+      "input_real_decimal": "-766305.08655052131507546",
+      "input_imag_decimal": "-852739.51238366507459432"
+    },
+    {
+      "input_real_decimal": "-512923.00193541316548362",
+      "input_imag_decimal": "-245387.15781884902389720"
+    },
+    {
+      "input_real_decimal": "-636320.63530628569424152",
+      "input_imag_decimal": "783565.19289330451283604"
+    },
+    {
+      "input_real_decimal": "975948.75629408319946378",
+      "input_imag_decimal": "-897441.74946163443382829"
+    },
+    {
+      "input_real_decimal": "954179.32397421146743000",
+      "input_imag_decimal": "-184422.88081450693425722"
+    },
+    {
+      "input_real_decimal": "-237879.68022271661902778",
+      "input_imag_decimal": "541622.42405617039185017"
+    },
+    {
+      "input_real_decimal": "-751847.39541284716688097",
+      "input_imag_decimal": "-847280.97935365256853402"
+    },
+    {
+      "input_real_decimal": "281540.06536381016485393",
+      "input_imag_decimal": "-793166.71143406152259558"
+    },
+    {
+      "input_real_decimal": "187613.66832966855145060",
+      "input_imag_decimal": "-698393.37047685356810689"
+    },
+    {
+      "input_real_decimal": "38683.28128420667781029",
+      "input_imag_decimal": "594417.61038669769186527"
+    },
+    {
+      "input_real_decimal": "-27774.81233941333630355",
+      "input_imag_decimal": "-480280.77545120374998078"
+    },
+    {
+      "input_real_decimal": "-709639.47920241672545671",
+      "input_imag_decimal": "171278.09191865188768134"
+    },
+    {
+      "input_real_decimal": "403535.18117786140646785",
+      "input_imag_decimal": "-576882.03153099841438234"
+    },
+    {
+      "input_real_decimal": "280721.96286051376955584",
+      "input_imag_decimal": "989522.65216057549696416"
+    },
+    {
+      "input_real_decimal": "-231331.35570993472356349",
+      "input_imag_decimal": "-9146.31270879952899122"
+    },
+    {
+      "input_real_decimal": "892424.81631052342709154",
+      "input_imag_decimal": "-172415.14972000900888816"
+    },
+    {
+      "input_real_decimal": "328345.29484376619802788",
+      "input_imag_decimal": "-226796.58013218527776189"
+    },
+    {
+      "input_real_decimal": "375048.09775457083014771",
+      "input_imag_decimal": "-505268.87510488607222214"
+    },
+    {
+      "input_real_decimal": "857073.66472939634695649",
+      "input_imag_decimal": "-687622.99277754453942180"
+    },
+    {
+      "input_real_decimal": "558790.92345553776249290",
+      "input_imag_decimal": "-917493.56688140030018985"
+    },
+    {
+      "input_real_decimal": "-926084.09205851797014475",
+      "input_imag_decimal": "413301.28654927993193269"
+    },
+    {
+      "input_real_decimal": "-180147.72796366532566026",
+      "input_imag_decimal": "44336.15920336796989432"
+    },
+    {
+      "input_real_decimal": "-199487.34470948087982833",
+      "input_imag_decimal": "466844.87311614176724106"
+    },
+    {
+      "input_real_decimal": "28289.12517412846864318",
+      "input_imag_decimal": "127211.70991835772292688"
+    },
+    {
+      "input_real_decimal": "171929.91154908179305494",
+      "input_imag_decimal": "487224.22208140534348786"
+    },
+    {
+      "input_real_decimal": "-8014.57656336591116997",
+      "input_imag_decimal": "803433.71351933083496988"
+    },
+    {
+      "input_real_decimal": "416168.96092387777753174",
+      "input_imag_decimal": "-800423.42209602717775851"
+    },
+    {
+      "input_real_decimal": "93121.35229578189319000",
+      "input_imag_decimal": "717646.77129427902400494"
+    },
+    {
+      "input_real_decimal": "940622.82261540135368705",
+      "input_imag_decimal": "296854.82355289679253474"
+    },
+    {
+      "input_real_decimal": "-204622.75040542875649408",
+      "input_imag_decimal": "290156.74947924190200865"
+    },
+    {
+      "input_real_decimal": "-521099.57607842836296186",
+      "input_imag_decimal": "434870.99310684541705996"
+    },
+    {
+      "input_real_decimal": "260175.70961500453995541",
+      "input_imag_decimal": "633951.41170797892846167"
+    },
+    {
+      "input_real_decimal": "-221670.87115928376442753",
+      "input_imag_decimal": "578290.53845885873306543"
+    },
+    {
+      "input_real_decimal": "-513479.26823177246842533",
+      "input_imag_decimal": "-579797.76620859093964100"
+    },
+    {
+      "input_real_decimal": "-269006.23224056157050654",
+      "input_imag_decimal": "-38391.48078980559512274"
+    },
+    {
+      "input_real_decimal": "-982534.54628879518713802",
+      "input_imag_decimal": "-680016.46464401553384960"
+    },
+    {
+      "input_real_decimal": "-111598.26276829482230823",
+      "input_imag_decimal": "623247.68976002186536789"
+    },
+    {
+      "input_real_decimal": "-529722.06985599047038704",
+      "input_imag_decimal": "-835989.97257900855038315"
+    },
+    {
+      "input_real_decimal": "199818.67917658208170906",
+      "input_imag_decimal": "795838.66159514815080911"
+    },
+    {
+      "input_real_decimal": "325924.82119914557551965",
+      "input_imag_decimal": "839570.15910343220457435"
+    },
+    {
+      "input_real_decimal": "645638.56876206246670336",
+      "input_imag_decimal": "621268.56465885392390192"
+    },
+    {
+      "input_real_decimal": "380804.09013106120983139",
+      "input_imag_decimal": "728966.85456894279923290"
+    },
+    {
+      "input_real_decimal": "-311233.79287255741655827",
+      "input_imag_decimal": "-819826.77834647288545966"
+    },
+    {
+      "input_real_decimal": "613540.69990939018316567",
+      "input_imag_decimal": "-811065.22515883564483374"
+    },
+    {
+      "input_real_decimal": "-212320.90655784457339905",
+      "input_imag_decimal": "754202.48014366801362485"
+    },
+    {
+      "input_real_decimal": "-281925.78045294649200514",
+      "input_imag_decimal": "-769620.86603579577058554"
+    },
+    {
+      "input_real_decimal": "865423.26306848775129765",
+      "input_imag_decimal": "-886363.06896739290095866"
+    },
+    {
+      "input_real_decimal": "-28766.50006240444781724",
+      "input_imag_decimal": "-720192.76008163951337337"
+    },
+    {
+      "input_real_decimal": "486085.48577809263952076",
+      "input_imag_decimal": "-136186.04564315796596929"
+    },
+    {
+      "input_real_decimal": "-137537.19332904290058650",
+      "input_imag_decimal": "-67117.75784786687290762"
+    },
+    {
+      "input_real_decimal": "-957795.38249040220398456",
+      "input_imag_decimal": "817132.86371389590203762"
+    },
+    {
+      "input_real_decimal": "831468.69549364666454494",
+      "input_imag_decimal": "-471018.29317090992117301"
+    },
+    {
+      "input_real_decimal": "882433.73285172902978957",
+      "input_imag_decimal": "768029.64861169527284801"
+    },
+    {
+      "input_real_decimal": "127388.39328853494953364",
+      "input_imag_decimal": "398268.38481144519755617"
+    },
+    {
+      "input_real_decimal": "939169.92547531437594444",
+      "input_imag_decimal": "659888.54759994824416935"
+    },
+    {
+      "input_real_decimal": "467356.43339459999697283",
+      "input_imag_decimal": "-981877.52617253817152232"
+    },
+    {
+      "input_real_decimal": "352785.61011770000914112",
+      "input_imag_decimal": "745999.98392103798687458"
+    },
+    {
+      "input_real_decimal": "706170.63081595546100289",
+      "input_imag_decimal": "223921.55818003151216544"
+    },
+    {
+      "input_real_decimal": "-59066.51256117109733168",
+      "input_imag_decimal": "291664.36227318627061322"
+    },
+    {
+      "input_real_decimal": "910034.61201511858962476",
+      "input_imag_decimal": "-11774.85457978411977820"
+    },
+    {
+      "input_real_decimal": "522271.59065320796798915",
+      "input_imag_decimal": "887813.43682440021075308"
+    },
+    {
+      "input_real_decimal": "111251.40125871670898050",
+      "input_imag_decimal": "321304.87059792410582304"
+    },
+    {
+      "input_real_decimal": "-310753.56053949071792886",
+      "input_imag_decimal": "-560240.81632919155526906"
+    },
+    {
+      "input_real_decimal": "-350153.28041958156973124",
+      "input_imag_decimal": "584821.42469312914181501"
+    },
+    {
+      "input_real_decimal": "141124.20732359157409519",
+      "input_imag_decimal": "-966821.51521931763272732"
+    },
+    {
+      "input_real_decimal": "43163.51886068171006627",
+      "input_imag_decimal": "732362.41911528934724629"
+    },
+    {
+      "input_real_decimal": "537301.75205022073350847",
+      "input_imag_decimal": "742521.30959954520221800"
+    },
+    {
+      "input_real_decimal": "507612.46301666303770617",
+      "input_imag_decimal": "-689775.62194145238026977"
+    },
+    {
+      "input_real_decimal": "-833246.25814343150705099",
+      "input_imag_decimal": "-726827.80666426720563322"
+    },
+    {
+      "input_real_decimal": "-347067.79007147543597966",
+      "input_imag_decimal": "-809815.27182598167564720"
+    },
+    {
+      "input_real_decimal": "-262927.08661314978962764",
+      "input_imag_decimal": "925043.26451802894007415"
+    },
+    {
+      "input_real_decimal": "354100.15923118963837624",
+      "input_imag_decimal": "-969026.35597967437934130"
+    },
+    {
+      "input_real_decimal": "555372.40025607449933887",
+      "input_imag_decimal": "-220861.88605730803101324"
+    },
+    {
+      "input_real_decimal": "-242278.09039616107475013",
+      "input_imag_decimal": "-521163.74339233926730230"
+    },
+    {
+      "input_real_decimal": "-579058.95715166698209941",
+      "input_imag_decimal": "836892.41892825847025961"
+    },
+    {
+      "input_real_decimal": "338841.46211739035788924",
+      "input_imag_decimal": "-441892.95802962087327614"
+    },
+    {
+      "input_real_decimal": "503597.96796996303601190",
+      "input_imag_decimal": "-645106.17411830893252045"
+    },
+    {
+      "input_real_decimal": "967388.42814426112454385",
+      "input_imag_decimal": "898926.16819281992502511"
+    },
+    {
+      "input_real_decimal": "-140128.07948094248422422",
+      "input_imag_decimal": "284642.46180645813001320"
+    },
+    {
+      "input_real_decimal": "535439.83611077326349914",
+      "input_imag_decimal": "-808158.39095895003993064"
+    },
+    {
+      "input_real_decimal": "487795.32794358034152538",
+      "input_imag_decimal": "203153.46365242675528862"
+    },
+    {
+      "input_real_decimal": "-97979.89564013533527032",
+      "input_imag_decimal": "-954198.66580204688943923"
+    },
+    {
+      "input_real_decimal": "-189849.05313996190670878",
+      "input_imag_decimal": "517777.19981130282394588"
+    },
+    {
+      "input_real_decimal": "494131.17838963546091691",
+      "input_imag_decimal": "517777.72823281283490360"
+    },
+    {
+      "input_real_decimal": "-935463.21890450222417712",
+      "input_imag_decimal": "-163353.69504928865353577"
+    },
+    {
+      "input_real_decimal": "-17538.98065193689762964",
+      "input_imag_decimal": "951074.38412608730141073"
+    },
+    {
+      "input_real_decimal": "593991.96306714660022408",
+      "input_imag_decimal": "-863418.92725827451795340"
+    },
+    {
+      "input_real_decimal": "78138.01788583977031521",
+      "input_imag_decimal": "45354.83829078812414082"
+    },
+    {
+      "input_real_decimal": "-366291.17338651255704463",
+      "input_imag_decimal": "2097.76923740474330771"
+    },
+    {
+      "input_real_decimal": "52530.57938529014063533",
+      "input_imag_decimal": "390853.41362675139680505"
+    },
+    {
+      "input_real_decimal": "496779.98088176042074338",
+      "input_imag_decimal": "-987453.48708766989875585"
+    },
+    {
+      "input_real_decimal": "-20941.63834427513938863",
+      "input_imag_decimal": "-935420.47106695268303156"
+    },
+    {
+      "input_real_decimal": "-478857.21901795215671882",
+      "input_imag_decimal": "811268.08117013308219612"
+    },
+    {
+      "input_real_decimal": "647473.46745477640070021",
+      "input_imag_decimal": "258283.33658385649323463"
+    },
+    {
+      "input_real_decimal": "-784861.59067284408956766",
+      "input_imag_decimal": "-669837.59369366429746151"
+    },
+    {
+      "input_real_decimal": "-476304.91045009845402092",
+      "input_imag_decimal": "520537.37679864017991349"
+    },
+    {
+      "input_real_decimal": "-419668.11879920022329316",
+      "input_imag_decimal": "819277.43160613637883216"
+    },
+    {
+      "input_real_decimal": "409319.18255488161230460",
+      "input_imag_decimal": "490315.12663952197181061"
+    },
+    {
+      "input_real_decimal": "-321800.38584668439580128",
+      "input_imag_decimal": "-249657.06235886501963250"
+    },
+    {
+      "input_real_decimal": "160344.75916889152722433",
+      "input_imag_decimal": "874154.53466375009156764"
+    },
+    {
+      "input_real_decimal": "-750132.55715148802846670",
+      "input_imag_decimal": "190670.40038467789418064"
+    },
+    {
+      "input_real_decimal": "-837179.78808363026473671",
+      "input_imag_decimal": "-273082.87256789510138333"
+    },
+    {
+      "input_real_decimal": "777257.00369973760098219",
+      "input_imag_decimal": "-145441.11423573378124274"
+    },
+    {
+      "input_real_decimal": "-329620.32454540493199602",
+      "input_imag_decimal": "-82960.01077987883763853"
+    },
+    {
+      "input_real_decimal": "813712.68382492731325328",
+      "input_imag_decimal": "107311.96416614462214056"
+    },
+    {
+      "input_real_decimal": "785422.21967560600023717",
+      "input_imag_decimal": "-813901.42704045237042010"
+    },
+    {
+      "input_real_decimal": "-552529.24304752657189965",
+      "input_imag_decimal": "806288.94264373811893165"
+    },
+    {
+      "input_real_decimal": "87448.75214517944550607",
+      "input_imag_decimal": "-178942.48899283941136673"
+    },
+    {
+      "input_real_decimal": "-442354.19628696888685226",
+      "input_imag_decimal": "388619.86430088774068281"
+    },
+    {
+      "input_real_decimal": "433834.72107064136071131",
+      "input_imag_decimal": "635272.53780770511366427"
+    },
+    {
+      "input_real_decimal": "-96570.24311079383187462",
+      "input_imag_decimal": "635685.46375281002838165"
+    },
+    {
+      "input_real_decimal": "601962.88138938648626208",
+      "input_imag_decimal": "235156.53213436304940842"
+    },
+    {
+      "input_real_decimal": "320611.38279192650225013",
+      "input_imag_decimal": "138980.19427776685915887"
+    },
+    {
+      "input_real_decimal": "-387249.87097259418806061",
+      "input_imag_decimal": "527512.43810681893955916"
+    },
+    {
+      "input_real_decimal": "660641.79658224305603653",
+      "input_imag_decimal": "745461.39629185502417386"
+    },
+    {
+      "input_real_decimal": "190544.02599982795072719",
+      "input_imag_decimal": "-849034.79761661041993648"
+    },
+    {
+      "input_real_decimal": "-351298.24963711487362161",
+      "input_imag_decimal": "963246.61688221781514585"
+    },
+    {
+      "input_real_decimal": "-743145.15471661766059697",
+      "input_imag_decimal": "-63166.34056659013003809"
+    },
+    {
+      "input_real_decimal": "-739876.17171528900507838",
+      "input_imag_decimal": "518366.20909458363894373"
+    },
+    {
+      "input_real_decimal": "78999.19963128415110987",
+      "input_imag_decimal": "-149185.19583611440612003"
+    },
+    {
+      "input_real_decimal": "793966.25233580719213933",
+      "input_imag_decimal": "-995758.96062707225792110"
+    },
+    {
+      "input_real_decimal": "746531.77909726137295365",
+      "input_imag_decimal": "114096.93902938577230088"
+    },
+    {
+      "input_real_decimal": "303719.55733701447024941",
+      "input_imag_decimal": "381589.92903326544910669"
+    },
+    {
+      "input_real_decimal": "777451.66118450637441128",
+      "input_imag_decimal": "-394417.95328097388846800"
+    },
+    {
+      "input_real_decimal": "763159.09376821992918849",
+      "input_imag_decimal": "502304.00985302636399865"
+    },
+    {
+      "input_real_decimal": "771009.91302983136847615",
+      "input_imag_decimal": "-510150.50938324583694339"
+    },
+    {
+      "input_real_decimal": "170720.79780688564642332",
+      "input_imag_decimal": "345978.39791453257203102"
+    },
+    {
+      "input_real_decimal": "-749511.22182748513296247",
+      "input_imag_decimal": "525743.90276267437729985"
+    },
+    {
+      "input_real_decimal": "-291169.82518376357620582",
+      "input_imag_decimal": "531838.99770308064762503"
+    },
+    {
+      "input_real_decimal": "-124421.49584916635649279",
+      "input_imag_decimal": "-965523.29082116950303316"
+    },
+    {
+      "input_real_decimal": "-143487.31359570735367015",
+      "input_imag_decimal": "-96654.16515260101004969"
+    },
+    {
+      "input_real_decimal": "-583113.25885824114084244",
+      "input_imag_decimal": "773110.76510915090329945"
+    },
+    {
+      "input_real_decimal": "692357.40753752354066819",
+      "input_imag_decimal": "474894.17425047868164256"
+    },
+    {
+      "input_real_decimal": "192299.66017746445140801",
+      "input_imag_decimal": "883675.98375253449194133"
+    },
+    {
+      "input_real_decimal": "26465.57262661761342315",
+      "input_imag_decimal": "788179.35045673314016312"
+    },
+    {
+      "input_real_decimal": "-551625.87397568381857127",
+      "input_imag_decimal": "-929732.75997564045246691"
+    },
+    {
+      "input_real_decimal": "-370650.52615218807477504",
+      "input_imag_decimal": "559563.55606405925936997"
+    },
+    {
+      "input_real_decimal": "-24679.80948874053865438",
+      "input_imag_decimal": "653136.95023352734278888"
+    },
+    {
+      "input_real_decimal": "-902497.20631324069108814",
+      "input_imag_decimal": "806372.48914892598986626"
+    },
+    {
+      "input_real_decimal": "-273493.24215134978294373",
+      "input_imag_decimal": "-330406.04735431843437254"
+    },
+    {
+      "input_real_decimal": "-567880.84868178342003375",
+      "input_imag_decimal": "-582171.81571631925180554"
+    },
+    {
+      "input_real_decimal": "380731.47514071554178372",
+      "input_imag_decimal": "-344761.43612124159699306"
+    },
+    {
+      "input_real_decimal": "-240050.56451424374245107",
+      "input_imag_decimal": "-288586.00863139296416193"
+    },
+    {
+      "input_real_decimal": "480781.78179560584248975",
+      "input_imag_decimal": "826557.54334291489794850"
+    },
+    {
+      "input_real_decimal": "525547.34065780835226178",
+      "input_imag_decimal": "76959.67141551664099097"
+    },
+    {
+      "input_real_decimal": "-121380.28899121914582793",
+      "input_imag_decimal": "449018.49442645860835910"
+    },
+    {
+      "input_real_decimal": "142809.15726448054192588",
+      "input_imag_decimal": "-430288.56773346982663497"
+    },
+    {
+      "input_real_decimal": "-552129.58549221605062485",
+      "input_imag_decimal": "973804.38840742874890566"
+    },
+    {
+      "input_real_decimal": "669630.82964476966299117",
+      "input_imag_decimal": "-574312.21860442741308361"
+    },
+    {
+      "input_real_decimal": "104889.07429557249997742",
+      "input_imag_decimal": "821001.60586398735176772"
+    },
+    {
+      "input_real_decimal": "-623207.47454882168676704",
+      "input_imag_decimal": "-66052.75705670738534536"
+    },
+    {
+      "input_real_decimal": "-565533.16243620158638805",
+      "input_imag_decimal": "-463094.56461852614302188"
+    },
+    {
+      "input_real_decimal": "582550.94065886153839529",
+      "input_imag_decimal": "-325618.45041042834054679"
+    },
+    {
+      "input_real_decimal": "683591.29808680154383183",
+      "input_imag_decimal": "970986.80140709457919002"
+    },
+    {
+      "input_real_decimal": "678635.60571029083803296",
+      "input_imag_decimal": "-347115.60284746944671497"
+    },
+    {
+      "input_real_decimal": "-873433.53734634281136096",
+      "input_imag_decimal": "459334.12524007761385292"
+    },
+    {
+      "input_real_decimal": "69447.77228384958289098",
+      "input_imag_decimal": "657790.60638414369896054"
+    },
+    {
+      "input_real_decimal": "126795.59462503185204696",
+      "input_imag_decimal": "556328.05828601052053273"
+    },
+    {
+      "input_real_decimal": "319839.15990340942516923",
+      "input_imag_decimal": "493433.08139513502828777"
+    },
+    {
+      "input_real_decimal": "-238128.59295754387858324",
+      "input_imag_decimal": "268373.89771962823579088"
+    },
+    {
+      "input_real_decimal": "-942215.75283556128852069",
+      "input_imag_decimal": "123208.37574888388917316"
+    },
+    {
+      "input_real_decimal": "250124.76680823037168011",
+      "input_imag_decimal": "-714079.05227172537706792"
+    },
+    {
+      "input_real_decimal": "-65337.29852886359003605",
+      "input_imag_decimal": "-781656.26030363282188773"
+    },
+    {
+      "input_real_decimal": "-308020.09711080288980156",
+      "input_imag_decimal": "485476.45670155883999541"
+    },
+    {
+      "input_real_decimal": "-613981.01935776602476835",
+      "input_imag_decimal": "563065.48137996660079807"
+    },
+    {
+      "input_real_decimal": "-134821.08153848550864495",
+      "input_imag_decimal": "-634057.48810172278899699"
+    },
+    {
+      "input_real_decimal": "-31302.38082858948473586",
+      "input_imag_decimal": "-316416.45289954124018550"
+    },
+    {
+      "input_real_decimal": "-449088.71645623567746952",
+      "input_imag_decimal": "225701.76253733187331818"
+    },
+    {
+      "input_real_decimal": "-748192.32417513511609286",
+      "input_imag_decimal": "-987207.14003144972957671"
+    },
+    {
+      "input_real_decimal": "-635654.04248947161249816",
+      "input_imag_decimal": "-139024.17040272126905620"
+    },
+    {
+      "input_real_decimal": "922009.43628658831585199",
+      "input_imag_decimal": "658618.21511324762832373"
+    },
+    {
+      "input_real_decimal": "605564.00217313179746270",
+      "input_imag_decimal": "-989433.73002631368581206"
+    },
+    {
+      "input_real_decimal": "-659997.43002214818261564",
+      "input_imag_decimal": "299898.60872275440488011"
+    },
+    {
+      "input_real_decimal": "-834989.50643364491406828",
+      "input_imag_decimal": "450781.11395295755937696"
+    },
+    {
+      "input_real_decimal": "-334292.53064514743164182",
+      "input_imag_decimal": "437701.05573374486993998"
+    },
+    {
+      "input_real_decimal": "-739021.94002898666076362",
+      "input_imag_decimal": "925855.89230902306735516"
+    },
+    {
+      "input_real_decimal": "914652.55102608795277774",
+      "input_imag_decimal": "372689.39194456581026316"
+    },
+    {
+      "input_real_decimal": "-90318.75550018594367430",
+      "input_imag_decimal": "650233.62758182757534087"
+    },
+    {
+      "input_real_decimal": "756935.04191893013194203",
+      "input_imag_decimal": "22949.60603532808818272"
+    },
+    {
+      "input_real_decimal": "895354.77847029373515397",
+      "input_imag_decimal": "-82589.57696446249610744"
+    },
+    {
+      "input_real_decimal": "592651.74996557389385998",
+      "input_imag_decimal": "448635.67274850141257048"
+    },
+    {
+      "input_real_decimal": "-358464.42072129267035052",
+      "input_imag_decimal": "-547847.54882087709847838"
+    },
+    {
+      "input_real_decimal": "741852.36925246845930815",
+      "input_imag_decimal": "268935.80391913629136980"
+    },
+    {
+      "input_real_decimal": "256494.01282131014158949",
+      "input_imag_decimal": "-286955.67421825678320602"
+    },
+    {
+      "input_real_decimal": "-780893.19740461907349527",
+      "input_imag_decimal": "438579.67787793220486492"
+    },
+    {
+      "input_real_decimal": "390521.47257945680757985",
+      "input_imag_decimal": "308067.49904462805716321"
+    },
+    {
+      "input_real_decimal": "328092.25131303508533165",
+      "input_imag_decimal": "180907.04474611056502908"
+    },
+    {
+      "input_real_decimal": "13302.55610311313466809",
+      "input_imag_decimal": "161305.42372395339771174"
+    },
+    {
+      "input_real_decimal": "303263.66151664010249078",
+      "input_imag_decimal": "-477291.04088760295417160"
+    },
+    {
+      "input_real_decimal": "169814.96666831214679405",
+      "input_imag_decimal": "538105.79342030093539506"
+    },
+    {
+      "input_real_decimal": "-679621.90293489722535014",
+      "input_imag_decimal": "738191.82992240262683481"
+    },
+    {
+      "input_real_decimal": "-709954.75469142454676330",
+      "input_imag_decimal": "-34406.07033140835847007"
+    },
+    {
+      "input_real_decimal": "72389.62787515971285757",
+      "input_imag_decimal": "-536113.34577601240016520"
+    },
+    {
+      "input_real_decimal": "-498650.46635778335621580",
+      "input_imag_decimal": "740544.37510174885392189"
+    },
+    {
+      "input_real_decimal": "-482883.20875321869971231",
+      "input_imag_decimal": "-125948.03057216253364459"
+    },
+    {
+      "input_real_decimal": "-217451.95578972739167511",
+      "input_imag_decimal": "-800792.33499706781003624"
+    },
+    {
+      "input_real_decimal": "254678.37059497457812540",
+      "input_imag_decimal": "-545220.92690268170554191"
+    },
+    {
+      "input_real_decimal": "532581.89980187348555773",
+      "input_imag_decimal": "271760.14069786254549399"
+    },
+    {
+      "input_real_decimal": "961149.73817009245976806",
+      "input_imag_decimal": "-777938.01612546597607434"
+    },
+    {
+      "input_real_decimal": "-142806.51786785788135603",
+      "input_imag_decimal": "-790449.22225424950011075"
+    },
+    {
+      "input_real_decimal": "231527.52315344242379069",
+      "input_imag_decimal": "786738.98400608531665057"
+    },
+    {
+      "input_real_decimal": "-940787.86408429755829275",
+      "input_imag_decimal": "50757.10340653032471891"
+    },
+    {
+      "input_real_decimal": "-726107.06710723089054227",
+      "input_imag_decimal": "303791.42171882576076314"
+    },
+    {
+      "input_real_decimal": "-760806.41408807097468525",
+      "input_imag_decimal": "504177.61876058281632140"
+    },
+    {
+      "input_real_decimal": "623416.00514385697897524",
+      "input_imag_decimal": "330585.88741209445288405"
+    },
+    {
+      "input_real_decimal": "267063.82355628977529705",
+      "input_imag_decimal": "277241.35954403877258301"
+    },
+    {
+      "input_real_decimal": "290892.78838015417568386",
+      "input_imag_decimal": "-723739.85787770652677864"
+    },
+    {
+      "input_real_decimal": "-580254.53991812875028700",
+      "input_imag_decimal": "-762191.14202126581221819"
+    },
+    {
+      "input_real_decimal": "772514.44831006717868149",
+      "input_imag_decimal": "-504348.44506122672464699"
+    },
+    {
+      "input_real_decimal": "-42570.76503492696792819",
+      "input_imag_decimal": "-147469.19294245296623558"
+    },
+    {
+      "input_real_decimal": "-78044.54424311364709865",
+      "input_imag_decimal": "-214293.70731202347087674"
+    },
+    {
+      "input_real_decimal": "-991837.01044994266703725",
+      "input_imag_decimal": "68508.74903241037100088"
+    },
+    {
+      "input_real_decimal": "-441630.03136317402822897",
+      "input_imag_decimal": "544100.07258069177623838"
+    },
+    {
+      "input_real_decimal": "-376390.64214250777149573",
+      "input_imag_decimal": "44829.62626523986546090"
+    },
+    {
+      "input_real_decimal": "320755.89304453571094200",
+      "input_imag_decimal": "-779111.99982292263302952"
+    },
+    {
+      "input_real_decimal": "-784312.21438963816035539",
+      "input_imag_decimal": "568898.96467042563017458"
+    },
+    {
+      "input_real_decimal": "345637.69281673891237006",
+      "input_imag_decimal": "-208829.22732138918945566"
+    },
+    {
+      "input_real_decimal": "320961.62768108921591192",
+      "input_imag_decimal": "780258.31543599825818092"
+    },
+    {
+      "input_real_decimal": "-283690.09459774929564446",
+      "input_imag_decimal": "-765141.10515023360494524"
+    },
+    {
+      "input_real_decimal": "-889557.19410451722797006",
+      "input_imag_decimal": "-892555.51357293606270105"
+    },
+    {
+      "input_real_decimal": "-582609.40717238257639110",
+      "input_imag_decimal": "-393613.35963298648130149"
+    },
+    {
+      "input_real_decimal": "-127095.92351722797320690",
+      "input_imag_decimal": "36795.03615015358082019"
+    },
+    {
+      "input_real_decimal": "344220.10899193753721192",
+      "input_imag_decimal": "-531922.57633017341140658"
+    },
+    {
+      "input_real_decimal": "-672838.64909365493804216",
+      "input_imag_decimal": "-511240.84593704942381009"
+    },
+    {
+      "input_real_decimal": "-564253.80945977021474391",
+      "input_imag_decimal": "707417.43271539965644479"
+    },
+    {
+      "input_real_decimal": "-945475.09762153460178524",
+      "input_imag_decimal": "447553.94980849692365155"
+    },
+    {
+      "input_real_decimal": "-462091.70044799876632169",
+      "input_imag_decimal": "943536.17683705431409180"
+    },
+    {
+      "input_real_decimal": "167551.69478394277393818",
+      "input_imag_decimal": "-987554.94467109139077365"
+    },
+    {
+      "input_real_decimal": "179163.05085394872003235",
+      "input_imag_decimal": "-389631.73765615298179910"
+    },
+    {
+      "input_real_decimal": "806918.61038999666925520",
+      "input_imag_decimal": "-558022.28264391527045518"
+    },
+    {
+      "input_real_decimal": "992290.50382816151250154",
+      "input_imag_decimal": "279587.89188116532750428"
+    },
+    {
+      "input_real_decimal": "-334352.49862755840877071",
+      "input_imag_decimal": "-868640.86243428499437869"
+    },
+    {
+      "input_real_decimal": "225055.36402473866473883",
+      "input_imag_decimal": "428585.44548915565246716"
+    },
+    {
+      "input_real_decimal": "154788.58439614539383911",
+      "input_imag_decimal": "-117932.80168631182459649"
+    },
+    {
+      "input_real_decimal": "-458935.86243274627486244",
+      "input_imag_decimal": "238061.68508812476648018"
+    },
+    {
+      "input_real_decimal": "847232.46600527747068554",
+      "input_imag_decimal": "-536042.59444671974051744"
+    },
+    {
+      "input_real_decimal": "943707.69311348849441856",
+      "input_imag_decimal": "829810.92019011359661818"
+    },
+    {
+      "input_real_decimal": "331382.66356621752493083",
+      "input_imag_decimal": "185289.03717055381275713"
+    },
+    {
+      "input_real_decimal": "-989560.17774436529725790",
+      "input_imag_decimal": "935614.93871986900921911"
+    },
+    {
+      "input_real_decimal": "-282223.90968020231230184",
+      "input_imag_decimal": "112096.06108047223824542"
+    },
+    {
+      "input_real_decimal": "-614267.41645337687805295",
+      "input_imag_decimal": "6695.51474800201231119"
+    },
+    {
+      "input_real_decimal": "-768874.09443594131153077",
+      "input_imag_decimal": "-137492.73013498101499863"
+    },
+    {
+      "input_real_decimal": "-319375.93241221911739558",
+      "input_imag_decimal": "246426.82020510753500275"
+    },
+    {
+      "input_real_decimal": "-903297.25481362105347216",
+      "input_imag_decimal": "-485370.66603240370750427"
+    },
+    {
+      "input_real_decimal": "-268554.06302463129395619",
+      "input_imag_decimal": "-481177.73658642277587205"
+    },
+    {
+      "input_real_decimal": "-847765.22249656787607819",
+      "input_imag_decimal": "-522435.29115866118809208"
+    },
+    {
+      "input_real_decimal": "383578.58590243617072701",
+      "input_imag_decimal": "732828.56896947929635644"
+    },
+    {
+      "input_real_decimal": "-121609.46083759010070935",
+      "input_imag_decimal": "-820221.64293447230011225"
+    },
+    {
+      "input_real_decimal": "-180533.52497033943654969",
+      "input_imag_decimal": "-57131.97673070588643895"
+    },
+    {
+      "input_real_decimal": "24542.06934100722355652",
+      "input_imag_decimal": "-729911.81153378658927977"
+    },
+    {
+      "input_real_decimal": "983576.13371138495858759",
+      "input_imag_decimal": "299292.58637789846397936"
+    },
+    {
+      "input_real_decimal": "6158.55289680130954366",
+      "input_imag_decimal": "-571983.90233254863414913"
+    },
+    {
+      "input_real_decimal": "-805874.88547832868061960",
+      "input_imag_decimal": "-932590.70938449853565544"
+    },
+    {
+      "input_real_decimal": "-594076.50175101484637707",
+      "input_imag_decimal": "-643263.58881811413448304"
+    },
+    {
+      "input_real_decimal": "-248303.95071881369221956",
+      "input_imag_decimal": "-454114.45816804876085371"
+    },
+    {
+      "input_real_decimal": "712460.24528609274420887",
+      "input_imag_decimal": "842316.84616226574871689"
+    },
+    {
+      "input_real_decimal": "-654751.54821358714252710",
+      "input_imag_decimal": "-877222.16078640380874276"
+    },
+    {
+      "input_real_decimal": "602706.31974891608115286",
+      "input_imag_decimal": "-325151.03200875374022871"
+    },
+    {
+      "input_real_decimal": "501499.48067359416745603",
+      "input_imag_decimal": "-12760.47683765878900886"
+    },
+    {
+      "input_real_decimal": "-927352.56327686854638159",
+      "input_imag_decimal": "-960394.89625624555628747"
+    },
+    {
+      "input_real_decimal": "689014.19088403752539307",
+      "input_imag_decimal": "954060.66715501749422401"
+    },
+    {
+      "input_real_decimal": "981909.66766928322613239",
+      "input_imag_decimal": "873683.96934500045608729"
+    },
+    {
+      "input_real_decimal": "932095.77321849763393402",
+      "input_imag_decimal": "-964524.02260657458100468"
+    },
+    {
+      "input_real_decimal": "-925620.71162385924253613",
+      "input_imag_decimal": "-796583.22474080545362085"
+    },
+    {
+      "input_real_decimal": "801209.04098805843386799",
+      "input_imag_decimal": "-268948.40836336446227506"
+    },
+    {
+      "input_real_decimal": "-513042.02617081656353548",
+      "input_imag_decimal": "389625.84196171752410010"
+    },
+    {
+      "input_real_decimal": "201865.37944132977281697",
+      "input_imag_decimal": "135409.87817769090179354"
+    },
+    {
+      "input_real_decimal": "851762.64260321634355932",
+      "input_imag_decimal": "941448.88718359055928886"
+    },
+    {
+      "input_real_decimal": "-843153.38211976119782776",
+      "input_imag_decimal": "-643325.11238491290714592"
+    },
+    {
+      "input_real_decimal": "446285.53772645548451692",
+      "input_imag_decimal": "943740.90326835110317916"
+    },
+    {
+      "input_real_decimal": "-201808.14782146547804587",
+      "input_imag_decimal": "258941.72214998200070113"
+    },
+    {
+      "input_real_decimal": "115902.93919422122417018",
+      "input_imag_decimal": "-769569.71916574728675187"
+    },
+    {
+      "input_real_decimal": "-970424.97726120532024652",
+      "input_imag_decimal": "-934669.57315687625668943"
+    },
+    {
+      "input_real_decimal": "51669.34750377069576643",
+      "input_imag_decimal": "-292617.45476630533812568"
+    },
+    {
+      "input_real_decimal": "347308.03504617675207555",
+      "input_imag_decimal": "237495.89640546331065707"
+    },
+    {
+      "input_real_decimal": "393818.09034927008906379",
+      "input_imag_decimal": "-147631.36856321714003570"
+    },
+    {
+      "input_real_decimal": "-491095.72902349830837920",
+      "input_imag_decimal": "238170.38097245947574265"
+    },
+    {
+      "input_real_decimal": "-744720.83734029845800251",
+      "input_imag_decimal": "-639046.94558133208192885"
+    },
+    {
+      "input_real_decimal": "-817426.97647299419622868",
+      "input_imag_decimal": "953807.03589320264291018"
+    },
+    {
+      "input_real_decimal": "-119903.72905288926267531",
+      "input_imag_decimal": "575691.45859346783254296"
+    },
+    {
+      "input_real_decimal": "290159.34380930551560596",
+      "input_imag_decimal": "233813.45428342773811892"
+    },
+    {
+      "input_real_decimal": "472090.97966954630101100",
+      "input_imag_decimal": "-172507.42027111546485685"
+    },
+    {
+      "input_real_decimal": "-294110.03619968640850857",
+      "input_imag_decimal": "865070.17851562995929271"
+    },
+    {
+      "input_real_decimal": "-546005.63227107445709407",
+      "input_imag_decimal": "31604.18889826089434791"
+    },
+    {
+      "input_real_decimal": "520272.91024708026088774",
+      "input_imag_decimal": "375614.43107460462488234"
+    },
+    {
+      "input_real_decimal": "805926.07589032407850027",
+      "input_imag_decimal": "908906.60875639901496470"
+    },
+    {
+      "input_real_decimal": "-808537.00420485821086913",
+      "input_imag_decimal": "726933.87889332149643451"
+    },
+    {
+      "input_real_decimal": "496498.55106032965704799",
+      "input_imag_decimal": "-210177.67901732341852039"
+    },
+    {
+      "input_real_decimal": "-620485.66102869017049670",
+      "input_imag_decimal": "916923.76997085765469819"
+    },
+    {
+      "input_real_decimal": "-97306.24256749579217285",
+      "input_imag_decimal": "716300.04709617327898741"
+    },
+    {
+      "input_real_decimal": "529291.87350604217499495",
+      "input_imag_decimal": "977142.93010755896102637"
+    },
+    {
+      "input_real_decimal": "-962633.88579135353211313",
+      "input_imag_decimal": "-255072.79037862308905460"
+    },
+    {
+      "input_real_decimal": "-695030.56102362298406661",
+      "input_imag_decimal": "866766.70515199156943709"
+    },
+    {
+      "input_real_decimal": "500044.65483977209078148",
+      "input_imag_decimal": "-77241.78277511382475495"
+    },
+    {
+      "input_real_decimal": "994965.78302638104651123",
+      "input_imag_decimal": "358646.38573814602568746"
+    },
+    {
+      "input_real_decimal": "-148823.02765901488601230",
+      "input_imag_decimal": "54040.47657074138987809"
+    },
+    {
+      "input_real_decimal": "-454653.99690863303840160",
+      "input_imag_decimal": "-552498.16473287646658719"
+    },
+    {
+      "input_real_decimal": "54721.88680789885984268",
+      "input_imag_decimal": "566245.60894817672669888"
+    },
+    {
+      "input_real_decimal": "818096.62688161921687424",
+      "input_imag_decimal": "-335276.50226721866056323"
+    },
+    {
+      "input_real_decimal": "121277.12291366783028934",
+      "input_imag_decimal": "356156.45592320692958310"
+    },
+    {
+      "input_real_decimal": "-817324.28194824850652367",
+      "input_imag_decimal": "194004.79934190021594986"
+    },
+    {
+      "input_real_decimal": "-366343.43233745626639575",
+      "input_imag_decimal": "327140.36872960353503004"
+    },
+    {
+      "input_real_decimal": "-406150.40666179417166859",
+      "input_imag_decimal": "-511627.17708974209381267"
+    },
+    {
+      "input_real_decimal": "535417.67144087736960500",
+      "input_imag_decimal": "25246.81275774502501008"
+    },
+    {
+      "input_real_decimal": "568551.95799060922581702",
+      "input_imag_decimal": "-66210.74126664073264692"
+    },
+    {
+      "input_real_decimal": "-853798.31957982003223151",
+      "input_imag_decimal": "-377790.83672609657514840"
+    },
+    {
+      "input_real_decimal": "-564476.47608699288684875",
+      "input_imag_decimal": "-782360.24443588859867305"
+    },
+    {
+      "input_real_decimal": "509773.92161368892993778",
+      "input_imag_decimal": "-280840.09907582419691607"
+    },
+    {
+      "input_real_decimal": "322764.45604755164822564",
+      "input_imag_decimal": "629530.50615185627248138"
+    },
+    {
+      "input_real_decimal": "39291.07303780902293511",
+      "input_imag_decimal": "509265.13446279615163803"
+    },
+    {
+      "input_real_decimal": "-72620.28504927270114422",
+      "input_imag_decimal": "-963214.74424417095724493"
+    },
+    {
+      "input_real_decimal": "428910.57947079278528690",
+      "input_imag_decimal": "-177985.10085708435508423"
+    },
+    {
+      "input_real_decimal": "717986.41840571304783225",
+      "input_imag_decimal": "782571.74882174062076956"
+    },
+    {
+      "input_real_decimal": "-864625.43285957770422101",
+      "input_imag_decimal": "190005.69963943315087818"
+    },
+    {
+      "input_real_decimal": "-278634.96687720058253035",
+      "input_imag_decimal": "-992561.27315793477464467"
+    },
+    {
+      "input_real_decimal": "-864067.36391971365083009",
+      "input_imag_decimal": "-696284.48750765935983509"
+    },
+    {
+      "input_real_decimal": "527641.65605560515541583",
+      "input_imag_decimal": "306667.96327324502635747"
+    },
+    {
+      "input_real_decimal": "151754.83719182180357166",
+      "input_imag_decimal": "217182.02669713491923176"
+    },
+    {
+      "input_real_decimal": "-510975.88482916081557050",
+      "input_imag_decimal": "-744974.04363750317133963"
+    },
+    {
+      "input_real_decimal": "-366643.45258814690168947",
+      "input_imag_decimal": "513832.42445107083767653"
+    },
+    {
+      "input_real_decimal": "754410.60738146223593503",
+      "input_imag_decimal": "-566135.26419452705886215"
+    },
+    {
+      "input_real_decimal": "455612.92410727305104956",
+      "input_imag_decimal": "639227.01518087205477059"
+    },
+    {
+      "input_real_decimal": "349355.22800861363066360",
+      "input_imag_decimal": "686429.53298668377101421"
+    },
+    {
+      "input_real_decimal": "-746051.19063970062416047",
+      "input_imag_decimal": "-43534.10594242361548822"
+    },
+    {
+      "input_real_decimal": "612624.46515084791462868",
+      "input_imag_decimal": "-755500.70168035756796598"
+    },
+    {
+      "input_real_decimal": "-938096.38406990165822208",
+      "input_imag_decimal": "-540794.69865213055163622"
+    },
+    {
+      "input_real_decimal": "167260.10359215605421923",
+      "input_imag_decimal": "203888.97577404754702002"
+    },
+    {
+      "input_real_decimal": "-728536.88824871112592518",
+      "input_imag_decimal": "-339685.56781294668326154"
+    },
+    {
+      "input_real_decimal": "595318.46499463077634573",
+      "input_imag_decimal": "827994.67917380866128951"
+    },
+    {
+      "input_real_decimal": "483068.28396903921384364",
+      "input_imag_decimal": "439606.77595277584623545"
+    },
+    {
+      "input_real_decimal": "-625047.56137314625084400",
+      "input_imag_decimal": "837425.48402041161898524"
+    },
+    {
+      "input_real_decimal": "-568251.17323260440025479",
+      "input_imag_decimal": "-103212.45335581187100615"
+    },
+    {
+      "input_real_decimal": "313433.92351538286311552",
+      "input_imag_decimal": "623246.22340862301643938"
+    },
+    {
+      "input_real_decimal": "-525678.99751928041223437",
+      "input_imag_decimal": "-849795.68991820758674294"
+    },
+    {
+      "input_real_decimal": "669336.00245802954304963",
+      "input_imag_decimal": "718614.32539102761074901"
+    },
+    {
+      "input_real_decimal": "-756029.19148806890007108",
+      "input_imag_decimal": "831600.68787018628790975"
+    },
+    {
+      "input_real_decimal": "420805.20055524946656078",
+      "input_imag_decimal": "499283.40863640664611012"
+    },
+    {
+      "input_real_decimal": "-475549.30862541683018208",
+      "input_imag_decimal": "140443.62030725894146599"
+    },
+    {
+      "input_real_decimal": "702382.91128021443728358",
+      "input_imag_decimal": "-928130.90553630224894732"
+    },
+    {
+      "input_real_decimal": "-32477.02644469507140457",
+      "input_imag_decimal": "868397.17656217422336340"
+    },
+    {
+      "input_real_decimal": "486536.36754254979314283",
+      "input_imag_decimal": "-192643.04596711264457554"
+    },
+    {
+      "input_real_decimal": "-539723.00309613067656755",
+      "input_imag_decimal": "-823566.28815386153291911"
+    },
+    {
+      "input_real_decimal": "963817.36887896456755698",
+      "input_imag_decimal": "234408.67019038394209929"
+    },
+    {
+      "input_real_decimal": "96882.08052649685123470",
+      "input_imag_decimal": "-822576.14543014299124479"
+    },
+    {
+      "input_real_decimal": "552827.48689510195981711",
+      "input_imag_decimal": "105186.44685122098599095"
+    },
+    {
+      "input_real_decimal": "-840937.84751693333964795",
+      "input_imag_decimal": "-605107.94761490472592413"
+    },
+    {
+      "input_real_decimal": "-818468.45007081003859639",
+      "input_imag_decimal": "862899.68463316420093179"
+    },
+    {
+      "input_real_decimal": "-232151.58991226772195660",
+      "input_imag_decimal": "715388.23243845440447330"
+    },
+    {
+      "input_real_decimal": "271067.51405567774781957",
+      "input_imag_decimal": "-293863.48641443118685856"
+    },
+    {
+      "input_real_decimal": "728703.62308792595285922",
+      "input_imag_decimal": "-794336.57335743668954819"
+    },
+    {
+      "input_real_decimal": "837546.62365404178854078",
+      "input_imag_decimal": "167137.38292993695358746"
+    },
+    {
+      "input_real_decimal": "-988475.32226053194608539",
+      "input_imag_decimal": "-769507.48748980287928134"
+    },
+    {
+      "input_real_decimal": "881339.57031685765832663",
+      "input_imag_decimal": "-221029.46764843841083348"
+    },
+    {
+      "input_real_decimal": "-572993.69943920825608075",
+      "input_imag_decimal": "5983.64596255946162273"
+    },
+    {
+      "input_real_decimal": "-258214.40715540313976817",
+      "input_imag_decimal": "339477.28657768544508144"
+    },
+    {
+      "input_real_decimal": "-428590.09872257499955595",
+      "input_imag_decimal": "-466012.51813923806184903"
+    },
+    {
+      "input_real_decimal": "-326147.72722729394445196",
+      "input_imag_decimal": "962013.51940260850824416"
+    },
+    {
+      "input_real_decimal": "207685.85042590240482241",
+      "input_imag_decimal": "524387.61336539185140282"
+    },
+    {
+      "input_real_decimal": "-143710.39808163495035842",
+      "input_imag_decimal": "102302.18755144886381458"
+    },
+    {
+      "input_real_decimal": "943964.08539238513913006",
+      "input_imag_decimal": "-30167.45857874058492598"
+    },
+    {
+      "input_real_decimal": "-341565.26632790279109031",
+      "input_imag_decimal": "982285.26603082451038063"
+    },
+    {
+      "input_real_decimal": "-740599.59301690431311727",
+      "input_imag_decimal": "12331.35823550005807192"
+    },
+    {
+      "input_real_decimal": "96676.84339020802872255",
+      "input_imag_decimal": "-81712.02063922732486390"
+    },
+    {
+      "input_real_decimal": "400047.25114353926619515",
+      "input_imag_decimal": "977720.47127569746226072"
+    },
+    {
+      "input_real_decimal": "-98527.21922348468797281",
+      "input_imag_decimal": "-990235.63486552133690566"
+    },
+    {
+      "input_real_decimal": "-255613.26514714545919560",
+      "input_imag_decimal": "158384.63481227168813348"
+    },
+    {
+      "input_real_decimal": "421491.94638629985274747",
+      "input_imag_decimal": "-659706.50924848148133606"
+    },
+    {
+      "input_real_decimal": "18965.19372484844279825",
+      "input_imag_decimal": "-511734.06257052934961393"
+    },
+    {
+      "input_real_decimal": "-406804.84478914813371375",
+      "input_imag_decimal": "944467.40116795187350363"
+    },
+    {
+      "input_real_decimal": "-285668.89031490136403590",
+      "input_imag_decimal": "-992460.68617930891923606"
+    },
+    {
+      "input_real_decimal": "743173.34833736333530396",
+      "input_imag_decimal": "22775.94477028617984615"
+    },
+    {
+      "input_real_decimal": "-808372.16750301269348711",
+      "input_imag_decimal": "195047.66808234559721313"
+    },
+    {
+      "input_real_decimal": "-126568.87823114536877256",
+      "input_imag_decimal": "-855246.43038451555185020"
+    },
+    {
+      "input_real_decimal": "-225479.04476252821041271",
+      "input_imag_decimal": "-945650.87983751390129328"
+    },
+    {
+      "input_real_decimal": "-102360.78655162070936058",
+      "input_imag_decimal": "94594.35024725249968469"
+    },
+    {
+      "input_real_decimal": "575881.60662635124754161",
+      "input_imag_decimal": "622875.43834368907846510"
+    },
+    {
+      "input_real_decimal": "743930.50740220653824508",
+      "input_imag_decimal": "585272.53344375931192189"
+    },
+    {
+      "input_real_decimal": "364805.24825634900480509",
+      "input_imag_decimal": "-189184.80760162565275095"
+    },
+    {
+      "input_real_decimal": "104487.62422412377782166",
+      "input_imag_decimal": "-563753.51447862444911152"
+    },
+    {
+      "input_real_decimal": "-244871.89753558143274859",
+      "input_imag_decimal": "-625649.71101474098395556"
+    },
+    {
+      "input_real_decimal": "-621138.74129228945821524",
+      "input_imag_decimal": "508858.06620811705943197"
+    },
+    {
+      "input_real_decimal": "-178692.73749553729430772",
+      "input_imag_decimal": "-610889.27225581312086433"
+    },
+    {
+      "input_real_decimal": "548090.02063507912680507",
+      "input_imag_decimal": "543981.23217165085952729"
+    },
+    {
+      "input_real_decimal": "-281765.30815284390700981",
+      "input_imag_decimal": "-7038.33434831146132638"
+    },
+    {
+      "input_real_decimal": "-886863.49335192539729178",
+      "input_imag_decimal": "-221101.11596985990763642"
+    },
+    {
+      "input_real_decimal": "-672887.92576417583040893",
+      "input_imag_decimal": "-533845.31154438306111842"
+    },
+    {
+      "input_real_decimal": "858599.54292702127713710",
+      "input_imag_decimal": "555737.40752712602261454"
+    },
+    {
+      "input_real_decimal": "-456280.87048163643339649",
+      "input_imag_decimal": "-250202.78662809185334481"
+    },
+    {
+      "input_real_decimal": "213993.81711851840373129",
+      "input_imag_decimal": "180243.62622780984384008"
+    },
+    {
+      "input_real_decimal": "-880013.65274788171518594",
+      "input_imag_decimal": "-467666.38345036219106987"
+    },
+    {
+      "input_real_decimal": "335956.22284959192620590",
+      "input_imag_decimal": "-235292.69666451419470832"
+    },
+    {
+      "input_real_decimal": "387669.31179457000689581",
+      "input_imag_decimal": "-667067.74044936720747501"
+    },
+    {
+      "input_real_decimal": "883526.11064130859449506",
+      "input_imag_decimal": "633514.79499970411416143"
+    },
+    {
+      "input_real_decimal": "-558088.56898270000237972",
+      "input_imag_decimal": "219590.06415911429212429"
+    },
+    {
+      "input_real_decimal": "966925.56776789773721248",
+      "input_imag_decimal": "604455.74289799330290407"
+    },
+    {
+      "input_real_decimal": "-577323.91868257743772119",
+      "input_imag_decimal": "-870083.78437409305479378"
+    },
+    {
+      "input_real_decimal": "-61551.16017177615140099",
+      "input_imag_decimal": "-353020.59135431842878461"
+    },
+    {
+      "input_real_decimal": "-494766.01586360810324550",
+      "input_imag_decimal": "608689.96212951466441154"
+    },
+    {
+      "input_real_decimal": "186113.21282615751260892",
+      "input_imag_decimal": "154748.70859320726594888"
+    },
+    {
+      "input_real_decimal": "313640.46683564689010382",
+      "input_imag_decimal": "406424.38183964567724615"
+    },
+    {
+      "input_real_decimal": "948908.20805639354512095",
+      "input_imag_decimal": "-355674.80972000706242397"
+    },
+    {
+      "input_real_decimal": "-41334.24216249736491591",
+      "input_imag_decimal": "711073.23783226555678993"
+    },
+    {
+      "input_real_decimal": "-568382.83165210240986198",
+      "input_imag_decimal": "7080.41405354268044903"
+    },
+    {
+      "input_real_decimal": "744463.41071188077330589",
+      "input_imag_decimal": "-272929.88611660437891260"
+    },
+    {
+      "input_real_decimal": "30056.33413404950624681",
+      "input_imag_decimal": "-943640.83615175611339509"
+    },
+    {
+      "input_real_decimal": "701780.57552345830481499",
+      "input_imag_decimal": "-107933.66059434319322463"
+    },
+    {
+      "input_real_decimal": "-303274.58990190736949444",
+      "input_imag_decimal": "-655376.29988820268772542"
+    },
+    {
+      "input_real_decimal": "728213.04623095679562539",
+      "input_imag_decimal": "596460.01447581779211760"
+    },
+    {
+      "input_real_decimal": "889066.69127183046657592",
+      "input_imag_decimal": "714663.86030395876150578"
+    },
+    {
+      "input_real_decimal": "-199292.46502776647685096",
+      "input_imag_decimal": "-857223.66023433243390173"
+    },
+    {
+      "input_real_decimal": "380687.80744529212825000",
+      "input_imag_decimal": "-695647.85729844658635557"
+    },
+    {
+      "input_real_decimal": "-123060.51769322279142216",
+      "input_imag_decimal": "888961.00167074333876371"
+    },
+    {
+      "input_real_decimal": "-583447.87779312115162611",
+      "input_imag_decimal": "-744809.01126377237960696"
+    },
+    {
+      "input_real_decimal": "104719.35326479919604026",
+      "input_imag_decimal": "549601.53622406651265919"
+    },
+    {
+      "input_real_decimal": "-649847.40208236745093018",
+      "input_imag_decimal": "-228784.80357419475330971"
+    },
+    {
+      "input_real_decimal": "-712622.40958322840742767",
+      "input_imag_decimal": "-61563.98981579660903662"
+    },
+    {
+      "input_real_decimal": "-608367.42025140812620521",
+      "input_imag_decimal": "-773145.30030348210129887"
+    },
+    {
+      "input_real_decimal": "82166.36012997197394725",
+      "input_imag_decimal": "489539.40924787428230047"
+    },
+    {
+      "input_real_decimal": "545859.93230321502778679",
+      "input_imag_decimal": "987548.37832262658048421"
+    },
+    {
+      "input_real_decimal": "-785281.49136600352358073",
+      "input_imag_decimal": "-851968.99756341415923089"
+    },
+    {
+      "input_real_decimal": "101743.78950268332846463",
+      "input_imag_decimal": "-545239.93591832940001041"
+    },
+    {
+      "input_real_decimal": "174454.55473594358772971",
+      "input_imag_decimal": "869919.68399876507464796"
+    },
+    {
+      "input_real_decimal": "777483.29881525272503495",
+      "input_imag_decimal": "-572528.58436186914332211"
+    },
+    {
+      "input_real_decimal": "-888186.38722215767484158",
+      "input_imag_decimal": "-23081.00446025468772859"
+    },
+    {
+      "input_real_decimal": "786185.81738544255495071",
+      "input_imag_decimal": "-241352.59532532477169298"
+    },
+    {
+      "input_real_decimal": "697943.84892545046750456",
+      "input_imag_decimal": "128844.27234532761212904"
+    },
+    {
+      "input_real_decimal": "959757.38495517196133733",
+      "input_imag_decimal": "-887465.03626615705434233"
+    },
+    {
+      "input_real_decimal": "689148.15154139592777938",
+      "input_imag_decimal": "-17718.08042837927860091"
+    },
+    {
+      "input_real_decimal": "883417.82585692068096250",
+      "input_imag_decimal": "336773.56974870420526713"
+    },
+    {
+      "input_real_decimal": "471431.84838432230753824",
+      "input_imag_decimal": "420166.76133662246866152"
+    },
+    {
+      "input_real_decimal": "497133.39499476057244465",
+      "input_imag_decimal": "409842.81998375605326146"
+    },
+    {
+      "input_real_decimal": "-167876.49684876110404730",
+      "input_imag_decimal": "786227.43308148777578026"
+    },
+    {
+      "input_real_decimal": "-345028.79467879730509594",
+      "input_imag_decimal": "-451503.33275280124507844"
+    },
+    {
+      "input_real_decimal": "-576919.05806485132779926",
+      "input_imag_decimal": "766071.85528228234034032"
+    },
+    {
+      "input_real_decimal": "-264283.87633622228167951",
+      "input_imag_decimal": "496412.07519902766216546"
+    },
+    {
+      "input_real_decimal": "136451.51262425509048626",
+      "input_imag_decimal": "411700.24713556707138196"
+    },
+    {
+      "input_real_decimal": "-68926.74137284548487514",
+      "input_imag_decimal": "105306.64280281482206192"
+    },
+    {
+      "input_real_decimal": "-369980.49534107832005247",
+      "input_imag_decimal": "-621317.73499973956495523"
+    },
+    {
+      "input_real_decimal": "-837102.22725272958632559",
+      "input_imag_decimal": "-39645.05694254527770681"
+    },
+    {
+      "input_real_decimal": "906311.98096053674817085",
+      "input_imag_decimal": "817864.72529180592391640"
+    },
+    {
+      "input_real_decimal": "-561691.12326854793354869",
+      "input_imag_decimal": "342818.03009317943360656"
+    },
+    {
+      "input_real_decimal": "-964373.63022794388234615",
+      "input_imag_decimal": "511274.94170149415731430"
+    },
+    {
+      "input_real_decimal": "52537.41998756544489879",
+      "input_imag_decimal": "428697.55114852474071085"
+    },
+    {
+      "input_real_decimal": "873778.18889087450224906",
+      "input_imag_decimal": "-997944.13953407376538962"
+    },
+    {
+      "input_real_decimal": "265419.94349430943839252",
+      "input_imag_decimal": "882185.58399832691065967"
+    },
+    {
+      "input_real_decimal": "430981.99333040992496535",
+      "input_imag_decimal": "-115949.95456996127904858"
+    },
+    {
+      "input_real_decimal": "-70211.09086819946242031",
+      "input_imag_decimal": "-545493.42051157285459340"
+    },
+    {
+      "input_real_decimal": "86860.36437950923573226",
+      "input_imag_decimal": "723430.48192598822060972"
+    },
+    {
+      "input_real_decimal": "170721.87026335022528656",
+      "input_imag_decimal": "807342.29019393876660615"
+    },
+    {
+      "input_real_decimal": "-721414.21506954485084862",
+      "input_imag_decimal": "-155737.26470328593859449"
+    },
+    {
+      "input_real_decimal": "-556303.25631711643654853",
+      "input_imag_decimal": "592526.51705552381463349"
+    },
+    {
+      "input_real_decimal": "-789571.07141605997458100",
+      "input_imag_decimal": "224831.74913261845358647"
+    },
+    {
+      "input_real_decimal": "-376292.51895723980851471",
+      "input_imag_decimal": "-114105.92163841576257255"
+    },
+    {
+      "input_real_decimal": "-240596.13650647018221207",
+      "input_imag_decimal": "-487866.92436466086655855"
+    },
+    {
+      "input_real_decimal": "-64633.61458891513029812",
+      "input_imag_decimal": "-899345.66359385359100997"
+    },
+    {
+      "input_real_decimal": "-413540.35517627827357501",
+      "input_imag_decimal": "526305.50134425004944205"
+    },
+    {
+      "input_real_decimal": "648232.23973034403752536",
+      "input_imag_decimal": "402583.26383235392859206"
+    },
+    {
+      "input_real_decimal": "237103.66012666333699599",
+      "input_imag_decimal": "198120.15416683818330057"
+    },
+    {
+      "input_real_decimal": "-549422.49269097321666777",
+      "input_imag_decimal": "575545.73541505006141961"
+    },
+    {
+      "input_real_decimal": "-805904.57865820161532611",
+      "input_imag_decimal": "-709259.88885392993688583"
+    },
+    {
+      "input_real_decimal": "-432865.81601463368861005",
+      "input_imag_decimal": "-835949.83709393464960158"
+    },
+    {
+      "input_real_decimal": "-725164.29434023215435445",
+      "input_imag_decimal": "373442.59566163225099444"
+    },
+    {
+      "input_real_decimal": "236643.63586967924493365",
+      "input_imag_decimal": "369080.30762933718506247"
+    },
+    {
+      "input_real_decimal": "-900952.35701563023030758",
+      "input_imag_decimal": "559301.64910150435753167"
+    },
+    {
+      "input_real_decimal": "85941.75479686140897684",
+      "input_imag_decimal": "302831.13261452643200755"
+    },
+    {
+      "input_real_decimal": "623775.17116570018697530",
+      "input_imag_decimal": "-111180.03454274358227849"
+    },
+    {
+      "input_real_decimal": "3021.53098718914225174",
+      "input_imag_decimal": "86419.29657114876317792"
+    },
+    {
+      "input_real_decimal": "246862.63498264289228246",
+      "input_imag_decimal": "388671.43100263224914670"
+    },
+    {
+      "input_real_decimal": "598737.06349849223624915",
+      "input_imag_decimal": "507463.52695384580874816"
+    },
+    {
+      "input_real_decimal": "941598.32322190143167973",
+      "input_imag_decimal": "-154967.51694371394114569"
+    },
+    {
+      "input_real_decimal": "-902029.02792560181114823",
+      "input_imag_decimal": "952093.66324705060105771"
+    },
+    {
+      "input_real_decimal": "743869.63410574791487306",
+      "input_imag_decimal": "84879.83827542533981614"
+    },
+    {
+      "input_real_decimal": "39329.77848356567119481",
+      "input_imag_decimal": "26540.56894388711953070"
+    },
+    {
+      "input_real_decimal": "-497841.94451429438777268",
+      "input_imag_decimal": "137517.92334609155659564"
+    },
+    {
+      "input_real_decimal": "238203.22736664590775035",
+      "input_imag_decimal": "26238.31638969236155390"
+    },
+    {
+      "input_real_decimal": "986658.83639104489702731",
+      "input_imag_decimal": "892549.72401386196725070"
+    },
+    {
+      "input_real_decimal": "824787.00016065139789134",
+      "input_imag_decimal": "-402419.58613266982138157"
+    },
+    {
+      "input_real_decimal": "624046.23036391194909811",
+      "input_imag_decimal": "11386.27215209646419680"
+    },
+    {
+      "input_real_decimal": "-143249.93229920323938131",
+      "input_imag_decimal": "-758613.57854851195588708"
+    },
+    {
+      "input_real_decimal": "715476.26025647111237049",
+      "input_imag_decimal": "823107.14807563647627831"
+    },
+    {
+      "input_real_decimal": "-599175.19928954157512635",
+      "input_imag_decimal": "239034.80491924547823146"
+    },
+    {
+      "input_real_decimal": "-839977.69368015753570944",
+      "input_imag_decimal": "799079.76172768091782928"
+    },
+    {
+      "input_real_decimal": "288628.07732813985785469",
+      "input_imag_decimal": "606149.91607975866645575"
+    },
+    {
+      "input_real_decimal": "-928909.61702008382417262",
+      "input_imag_decimal": "-156866.63828159015974961"
+    },
+    {
+      "input_real_decimal": "-580049.75614621012937278",
+      "input_imag_decimal": "-132468.39761313272174448"
+    },
+    {
+      "input_real_decimal": "-529702.58761035278439522",
+      "input_imag_decimal": "-272829.32024281250778586"
+    },
+    {
+      "input_real_decimal": "-361015.74783429951639846",
+      "input_imag_decimal": "771765.40333782427478582"
+    },
+    {
+      "input_real_decimal": "-611915.77867120644077659",
+      "input_imag_decimal": "540362.83950862684287131"
+    },
+    {
+      "input_real_decimal": "984976.74967879650648683",
+      "input_imag_decimal": "196478.83820322528481483"
+    },
+    {
+      "input_real_decimal": "176699.09699272349826060",
+      "input_imag_decimal": "484143.43560148531105369"
+    },
+    {
+      "input_real_decimal": "-255079.71023848949698731",
+      "input_imag_decimal": "-753733.95438836119137704"
+    },
+    {
+      "input_real_decimal": "-619882.76483680808451027",
+      "input_imag_decimal": "175921.59021105113788508"
+    },
+    {
+      "input_real_decimal": "-714423.46585600217804313",
+      "input_imag_decimal": "-187646.16915870571392588"
+    },
+    {
+      "input_real_decimal": "-721554.87341358617413789",
+      "input_imag_decimal": "873633.50705134693998843"
+    },
+    {
+      "input_real_decimal": "389181.45408571517327800",
+      "input_imag_decimal": "103180.95394747014506720"
+    },
+    {
+      "input_real_decimal": "-242395.54489699815167114",
+      "input_imag_decimal": "30514.89205991599374101"
+    },
+    {
+      "input_real_decimal": "970061.13296642201021314",
+      "input_imag_decimal": "485655.26693010586313903"
+    },
+    {
+      "input_real_decimal": "608622.49386416818015277",
+      "input_imag_decimal": "355628.47120678226929158"
+    },
+    {
+      "input_real_decimal": "-283913.40273148572305217",
+      "input_imag_decimal": "500057.55638121464289725"
+    },
+    {
+      "input_real_decimal": "988864.69388630788307637",
+      "input_imag_decimal": "-606083.41670037969015539"
+    },
+    {
+      "input_real_decimal": "141072.43385188985848799",
+      "input_imag_decimal": "-439738.44417663075728342"
+    },
+    {
+      "input_real_decimal": "-789460.64773325575515628",
+      "input_imag_decimal": "-906653.57100859726779163"
+    },
+    {
+      "input_real_decimal": "460990.52706871996633708",
+      "input_imag_decimal": "-794887.92853083496447653"
+    },
+    {
+      "input_real_decimal": "-454463.95125635934527963",
+      "input_imag_decimal": "616041.72179393435362726"
+    },
+    {
+      "input_real_decimal": "96131.49339923684601672",
+      "input_imag_decimal": "618511.71164680563379079"
+    },
+    {
+      "input_real_decimal": "-311784.69652340031461790",
+      "input_imag_decimal": "-389169.78085292555624619"
+    },
+    {
+      "input_real_decimal": "927515.79347992921248078",
+      "input_imag_decimal": "898239.95417421858292073"
+    },
+    {
+      "input_real_decimal": "-608664.42336658784188330",
+      "input_imag_decimal": "902234.64850280387327075"
+    },
+    {
+      "input_real_decimal": "-174220.47755838898592629",
+      "input_imag_decimal": "515896.19388831761898473"
+    },
+    {
+      "input_real_decimal": "-768129.01339351537171751",
+      "input_imag_decimal": "259519.23538502844166942"
+    },
+    {
+      "input_real_decimal": "-12461.03294050990371034",
+      "input_imag_decimal": "-637089.64310253004077822"
+    },
+    {
+      "input_real_decimal": "-554752.88873132667504251",
+      "input_imag_decimal": "589339.28258115181233734"
+    },
+    {
+      "input_real_decimal": "-277113.55728713475400582",
+      "input_imag_decimal": "-984694.81768150569405407"
+    },
+    {
+      "input_real_decimal": "-834412.34053727216087282",
+      "input_imag_decimal": "252049.43541688643745147"
+    },
+    {
+      "input_real_decimal": "532636.63924050808418542",
+      "input_imag_decimal": "-248006.10582490367232822"
+    },
+    {
+      "input_real_decimal": "-508873.22099265840370208",
+      "input_imag_decimal": "728408.45973150164354593"
+    },
+    {
+      "input_real_decimal": "418515.46713588060811162",
+      "input_imag_decimal": "838616.07619730604346842"
+    },
+    {
+      "input_real_decimal": "549286.16437742090784013",
+      "input_imag_decimal": "-896975.43365736922714859"
+    },
+    {
+      "input_real_decimal": "-840535.15044276556000113",
+      "input_imag_decimal": "346699.81288888078415766"
+    },
+    {
+      "input_real_decimal": "466978.03402419225312769",
+      "input_imag_decimal": "-297716.59528694418258965"
+    },
+    {
+      "input_real_decimal": "-281875.94308254274073988",
+      "input_imag_decimal": "-935175.00886777101550251"
+    },
+    {
+      "input_real_decimal": "407433.16464860766427591",
+      "input_imag_decimal": "-282120.13668835890712216"
+    },
+    {
+      "input_real_decimal": "-400494.49097915767924860",
+      "input_imag_decimal": "-899799.21030324429739267"
+    },
+    {
+      "input_real_decimal": "251483.26340109194279648",
+      "input_imag_decimal": "-494530.13109785167034715"
+    },
+    {
+      "input_real_decimal": "536806.05867139471229166",
+      "input_imag_decimal": "121757.26731714270135853"
+    },
+    {
+      "input_real_decimal": "382919.70695278007769957",
+      "input_imag_decimal": "-795027.42639454326126724"
+    },
+    {
+      "input_real_decimal": "79010.16297802589542698",
+      "input_imag_decimal": "-265846.88644669996574521"
+    },
+    {
+      "input_real_decimal": "-378022.93323407910065725",
+      "input_imag_decimal": "225867.41914795679622330"
+    },
+    {
+      "input_real_decimal": "-977018.32762244099285454",
+      "input_imag_decimal": "-903797.28250313433818519"
+    },
+    {
+      "input_real_decimal": "-276355.39241602132096887",
+      "input_imag_decimal": "466565.66026707011042163"
+    },
+    {
+      "input_real_decimal": "165025.93737011932535097",
+      "input_imag_decimal": "-557362.09199414169415832"
+    },
+    {
+      "input_real_decimal": "-992514.53604082472156733",
+      "input_imag_decimal": "-605286.18143373017664999"
+    },
+    {
+      "input_real_decimal": "-888417.39113496127538383",
+      "input_imag_decimal": "-912683.70098180882632732"
+    },
+    {
+      "input_real_decimal": "-891891.14745107572525740",
+      "input_imag_decimal": "713997.06903286196757108"
+    },
+    {
+      "input_real_decimal": "-585210.22954820015002042",
+      "input_imag_decimal": "100000.57766432392236311"
+    },
+    {
+      "input_real_decimal": "-798635.42522803111933172",
+      "input_imag_decimal": "-779226.91485629766248167"
+    },
+    {
+      "input_real_decimal": "385897.51185877784155309",
+      "input_imag_decimal": "923874.29361436795443296"
+    },
+    {
+      "input_real_decimal": "-395476.30911253049271181",
+      "input_imag_decimal": "995744.93335698381997645"
+    },
+    {
+      "input_real_decimal": "-987222.37113886233419180",
+      "input_imag_decimal": "-428693.35770965425763279"
+    },
+    {
+      "input_real_decimal": "-376312.92560909199528396",
+      "input_imag_decimal": "985692.95459259639028460"
+    },
+    {
+      "input_real_decimal": "477454.04837005020817742",
+      "input_imag_decimal": "-551629.53486582718323916"
+    },
+    {
+      "input_real_decimal": "377309.91145232814596966",
+      "input_imag_decimal": "986300.61861400632187724"
+    },
+    {
+      "input_real_decimal": "-135527.92245732544688508",
+      "input_imag_decimal": "-141748.16051265035639517"
+    },
+    {
+      "input_real_decimal": "123405.96510200051125139",
+      "input_imag_decimal": "973577.91032406850717962"
+    },
+    {
+      "input_real_decimal": "-216643.58740666328230873",
+      "input_imag_decimal": "-273960.52524446527240798"
+    },
+    {
+      "input_real_decimal": "50067.49216080338374013",
+      "input_imag_decimal": "287488.40738368307938799"
+    },
+    {
+      "input_real_decimal": "-796341.52863044675905257",
+      "input_imag_decimal": "-281417.58764598006382585"
+    },
+    {
+      "input_real_decimal": "-529597.22087989829014987",
+      "input_imag_decimal": "-222011.08820705462130718"
+    },
+    {
+      "input_real_decimal": "-246304.54365844759740867",
+      "input_imag_decimal": "250852.32287505597923882"
+    },
+    {
+      "input_real_decimal": "-691318.97479790053330362",
+      "input_imag_decimal": "70215.36287078178429510"
+    },
+    {
+      "input_real_decimal": "98878.10031358114792965",
+      "input_imag_decimal": "432311.56117221718886867"
+    },
+    {
+      "input_real_decimal": "-435671.94677984865847975",
+      "input_imag_decimal": "-840845.38870151678565890"
+    },
+    {
+      "input_real_decimal": "513398.32535408833064139",
+      "input_imag_decimal": "362829.76668206840986386"
+    },
+    {
+      "input_real_decimal": "143731.34427109072566964",
+      "input_imag_decimal": "88791.15917626452574041"
+    },
+    {
+      "input_real_decimal": "115227.80091545030882116",
+      "input_imag_decimal": "725693.72508827329147607"
+    },
+    {
+      "input_real_decimal": "-507520.41352034988813102",
+      "input_imag_decimal": "-133599.37210528063587844"
+    },
+    {
+      "input_real_decimal": "500713.79260347381932661",
+      "input_imag_decimal": "851199.97678377095144242"
+    },
+    {
+      "input_real_decimal": "473884.97038200468523428",
+      "input_imag_decimal": "576632.06129964592400938"
+    },
+    {
+      "input_real_decimal": "419281.00113586214138195",
+      "input_imag_decimal": "-437212.52081101899966598"
+    },
+    {
+      "input_real_decimal": "367184.96997938450658694",
+      "input_imag_decimal": "28492.07527720452344511"
+    },
+    {
+      "input_real_decimal": "-347980.13300891494145617",
+      "input_imag_decimal": "-70004.36004330776631832"
+    },
+    {
+      "input_real_decimal": "125041.14407233690144494",
+      "input_imag_decimal": "937530.95505334681365639"
+    },
+    {
+      "input_real_decimal": "-590998.54109425423666835",
+      "input_imag_decimal": "733639.01254095940385014"
+    },
+    {
+      "input_real_decimal": "-13605.96677052907762118",
+      "input_imag_decimal": "647739.16897735046222806"
+    },
+    {
+      "input_real_decimal": "-261832.06726439189515077",
+      "input_imag_decimal": "-634886.65104536479339004"
+    },
+    {
+      "input_real_decimal": "28531.87684295891085640",
+      "input_imag_decimal": "-598713.07820455008186400"
+    },
+    {
+      "input_real_decimal": "-251571.98432896329904906",
+      "input_imag_decimal": "950281.31100563192740083"
+    },
+    {
+      "input_real_decimal": "-728688.94998263055458665",
+      "input_imag_decimal": "868996.12183831224683672"
+    },
+    {
+      "input_real_decimal": "-837499.40399993106257170",
+      "input_imag_decimal": "-930632.75070301990490407"
+    },
+    {
+      "input_real_decimal": "-240516.31173714701435529",
+      "input_imag_decimal": "845879.14847498503513634"
+    },
+    {
+      "input_real_decimal": "-935768.43564492813311517",
+      "input_imag_decimal": "306205.40504578989930451"
+    },
+    {
+      "input_real_decimal": "340688.62942450406262651",
+      "input_imag_decimal": "-362659.98538130510132760"
+    },
+    {
+      "input_real_decimal": "591099.17305434728041291",
+      "input_imag_decimal": "796809.96400877821724862"
+    },
+    {
+      "input_real_decimal": "-195956.65215018045273609",
+      "input_imag_decimal": "906831.99619343562517315"
+    },
+    {
+      "input_real_decimal": "881188.94526380987372249",
+      "input_imag_decimal": "761023.37656941253226250"
+    },
+    {
+      "input_real_decimal": "-261129.97590434204903431",
+      "input_imag_decimal": "-381551.71343975164927542"
+    },
+    {
+      "input_real_decimal": "100894.43011285763350315",
+      "input_imag_decimal": "806396.21781308611389250"
+    },
+    {
+      "input_real_decimal": "984349.58521067409310490",
+      "input_imag_decimal": "782876.28473494481295347"
+    },
+    {
+      "input_real_decimal": "377815.62062058056471869",
+      "input_imag_decimal": "733126.63344370829872787"
+    },
+    {
+      "input_real_decimal": "-529040.99891130579635501",
+      "input_imag_decimal": "-352072.89389338623732328"
+    },
+    {
+      "input_real_decimal": "147857.68098689033649862",
+      "input_imag_decimal": "249534.38571090163895860"
+    },
+    {
+      "input_real_decimal": "-365865.05020761629566550",
+      "input_imag_decimal": "937650.33867146086413413"
+    },
+    {
+      "input_real_decimal": "409344.17739689187146723",
+      "input_imag_decimal": "-730478.97861488803755492"
+    },
+    {
+      "input_real_decimal": "-857774.01442682160995901",
+      "input_imag_decimal": "-166839.45567238691728562"
+    },
+    {
+      "input_real_decimal": "580215.74635197955649346",
+      "input_imag_decimal": "213355.31609631975879893"
+    },
+    {
+      "input_real_decimal": "-664464.54405492823570967",
+      "input_imag_decimal": "-766167.01447153370827436"
+    },
+    {
+      "input_real_decimal": "684515.60546028963290155",
+      "input_imag_decimal": "-58115.89294946596783120"
+    },
+    {
+      "input_real_decimal": "-566097.60382698825560510",
+      "input_imag_decimal": "7661.83611281128924020"
+    },
+    {
+      "input_real_decimal": "-704968.41743397305253893",
+      "input_imag_decimal": "-666888.75700853671878576"
+    },
+    {
+      "input_real_decimal": "-318797.62832917895866558",
+      "input_imag_decimal": "699499.29004621761851013"
+    },
+    {
+      "input_real_decimal": "-208855.72782996154273860",
+      "input_imag_decimal": "10622.35858071479924547"
+    },
+    {
+      "input_real_decimal": "732572.95498425001278520",
+      "input_imag_decimal": "477164.55810974660562351"
+    },
+    {
+      "input_real_decimal": "-244593.91535813832888380",
+      "input_imag_decimal": "-173331.45297937525901943"
+    },
+    {
+      "input_real_decimal": "-97012.39944274383014999",
+      "input_imag_decimal": "871340.55014071229379624"
+    },
+    {
+      "input_real_decimal": "754858.77827742847148329",
+      "input_imag_decimal": "929128.61125411919783801"
+    },
+    {
+      "input_real_decimal": "-199681.68511372632929124",
+      "input_imag_decimal": "-118109.75075727856892627"
+    },
+    {
+      "input_real_decimal": "-922452.23687170224729925",
+      "input_imag_decimal": "-530920.89747886755503714"
+    },
+    {
+      "input_real_decimal": "-964731.62898347235750407",
+      "input_imag_decimal": "-208949.08122722388361581"
+    },
+    {
+      "input_real_decimal": "912266.64191974478308111",
+      "input_imag_decimal": "-347536.51031377358594909"
+    },
+    {
+      "input_real_decimal": "-378894.45931681018555537",
+      "input_imag_decimal": "49003.84070689062355086"
+    },
+    {
+      "input_real_decimal": "238888.14617316675139591",
+      "input_imag_decimal": "-519988.15758793399436399"
+    },
+    {
+      "input_real_decimal": "-265328.39221883256686851",
+      "input_imag_decimal": "781749.13653578422963619"
+    },
+    {
+      "input_real_decimal": "86310.39169075245445129",
+      "input_imag_decimal": "206986.77993625088129193"
+    },
+    {
+      "input_real_decimal": "-94881.33467336367175449",
+      "input_imag_decimal": "660042.22715547366533428"
+    },
+    {
+      "input_real_decimal": "2578.24547066770037418",
+      "input_imag_decimal": "-546783.95990401331800967"
+    },
+    {
+      "input_real_decimal": "-818947.41798510472290218",
+      "input_imag_decimal": "765306.98530426807701588"
+    },
+    {
+      "input_real_decimal": "-399740.39720617327839136",
+      "input_imag_decimal": "715078.55477667343802750"
+    },
+    {
+      "input_real_decimal": "275538.08891032880637795",
+      "input_imag_decimal": "123886.81661564674868714"
+    },
+    {
+      "input_real_decimal": "218526.03582587529672310",
+      "input_imag_decimal": "-338526.19956587412161753"
+    },
+    {
+      "input_real_decimal": "-509856.17638507951050997",
+      "input_imag_decimal": "995244.39504119486082345"
+    },
+    {
+      "input_real_decimal": "-561459.41827538609504700",
+      "input_imag_decimal": "468347.78184252494247630"
+    },
+    {
+      "input_real_decimal": "255016.01891050688573159",
+      "input_imag_decimal": "408659.54250590672018006"
+    },
+    {
+      "input_real_decimal": "452064.95802344067487866",
+      "input_imag_decimal": "-989081.56367989385034889"
+    },
+    {
+      "input_real_decimal": "911127.58308133180253208",
+      "input_imag_decimal": "-806288.15479939838405699"
+    },
+    {
+      "input_real_decimal": "-693675.32563973218202591",
+      "input_imag_decimal": "-517646.09440567612182349"
+    },
+    {
+      "input_real_decimal": "-194091.25814419556991197",
+      "input_imag_decimal": "-432902.17631509056081995"
+    },
+    {
+      "input_real_decimal": "158309.48390708124497905",
+      "input_imag_decimal": "-532513.81618860282469541"
+    },
+    {
+      "input_real_decimal": "159899.07475115286069922",
+      "input_imag_decimal": "-539245.75551141495816410"
+    },
+    {
+      "input_real_decimal": "-950773.69832878676243126",
+      "input_imag_decimal": "-385521.99213947413954884"
+    },
+    {
+      "input_real_decimal": "762185.80478805582970381",
+      "input_imag_decimal": "-639083.03481320815626532"
+    },
+    {
+      "input_real_decimal": "-643566.23225654882844537",
+      "input_imag_decimal": "-330791.35798941663233563"
+    },
+    {
+      "input_real_decimal": "38368.30530230252043111",
+      "input_imag_decimal": "-410339.17464833299163729"
+    },
+    {
+      "input_real_decimal": "280999.38774131220998242",
+      "input_imag_decimal": "254713.89183951250743121"
+    },
+    {
+      "input_real_decimal": "-213977.97372275861562230",
+      "input_imag_decimal": "856998.84562331985216588"
+    },
+    {
+      "input_real_decimal": "-998448.85050242661964148",
+      "input_imag_decimal": "-981024.71230592916253954"
+    },
+    {
+      "input_real_decimal": "432674.17742509074741974",
+      "input_imag_decimal": "813600.77925972291268408"
+    },
+    {
+      "input_real_decimal": "-477582.97342863999074325",
+      "input_imag_decimal": "-313608.34085454873275012"
+    },
+    {
+      "input_real_decimal": "-981761.12419351807329804",
+      "input_imag_decimal": "-655743.67901019786950201"
+    },
+    {
+      "input_real_decimal": "200667.61406879295827821",
+      "input_imag_decimal": "-147293.53838154935510829"
+    },
+    {
+      "input_real_decimal": "-42206.36380297763389535",
+      "input_imag_decimal": "330218.92188159987563267"
+    },
+    {
+      "input_real_decimal": "-570368.53478205180726945",
+      "input_imag_decimal": "680008.32673253375105560"
+    },
+    {
+      "input_real_decimal": "674856.72377513791434467",
+      "input_imag_decimal": "-966664.02950019564013928"
+    },
+    {
+      "input_real_decimal": "629463.71863557433243841",
+      "input_imag_decimal": "81062.85269242760841735"
+    },
+    {
+      "input_real_decimal": "-692243.07576045137830079",
+      "input_imag_decimal": "862553.53889523516409099"
+    },
+    {
+      "input_real_decimal": "-296672.96317453955998644",
+      "input_imag_decimal": "630918.34019368980079889"
+    },
+    {
+      "input_real_decimal": "-363016.24506966402987018",
+      "input_imag_decimal": "-800038.21425869432277977"
+    },
+    {
+      "input_real_decimal": "50018.05162969539378537",
+      "input_imag_decimal": "-746679.71995644201524556"
+    },
+    {
+      "input_real_decimal": "-3764.60459453070780000",
+      "input_imag_decimal": "760044.45361455075908452"
+    },
+    {
+      "input_real_decimal": "-646558.74176283029373735",
+      "input_imag_decimal": "-156080.96481472018058412"
+    },
+    {
+      "input_real_decimal": "325472.05733919929480180",
+      "input_imag_decimal": "470604.57098534615943208"
+    },
+    {
+      "input_real_decimal": "-911324.63064777455292642",
+      "input_imag_decimal": "790577.38040226604789495"
+    },
+    {
+      "input_real_decimal": "-347755.66719338280381635",
+      "input_imag_decimal": "-767865.30288772168569267"
+    },
+    {
+      "input_real_decimal": "217325.77467864431673661",
+      "input_imag_decimal": "24391.03710748598314240"
+    },
+    {
+      "input_real_decimal": "-756432.46623771451413631",
+      "input_imag_decimal": "-104160.64596399068250321"
+    },
+    {
+      "input_real_decimal": "-28100.68856448100996204",
+      "input_imag_decimal": "706818.62860416900366545"
+    },
+    {
+      "input_real_decimal": "818511.22368149389512837",
+      "input_imag_decimal": "-840605.51460799737833440"
+    },
+    {
+      "input_real_decimal": "-204628.31210575171280652",
+      "input_imag_decimal": "-480758.43831677513662726"
+    },
+    {
+      "input_real_decimal": "575476.76964901224710047",
+      "input_imag_decimal": "302106.29514437838224694"
+    },
+    {
+      "input_real_decimal": "-455183.85317626589676365",
+      "input_imag_decimal": "452622.89987074531381950"
+    },
+    {
+      "input_real_decimal": "-758967.87731812812853605",
+      "input_imag_decimal": "137987.29185953654814512"
+    },
+    {
+      "input_real_decimal": "-12150.29466881478037976",
+      "input_imag_decimal": "-447157.42696365196024999"
+    },
+    {
+      "input_real_decimal": "495910.48863296292256564",
+      "input_imag_decimal": "-300162.60007283912273124"
+    },
+    {
+      "input_real_decimal": "-163500.57414583285572007",
+      "input_imag_decimal": "689989.73557765234727412"
+    },
+    {
+      "input_real_decimal": "-979843.96393201476894319",
+      "input_imag_decimal": "495709.90760861092712730"
+    },
+    {
+      "input_real_decimal": "732059.29733383073471487",
+      "input_imag_decimal": "-772856.66283359832596034"
+    },
+    {
+      "input_real_decimal": "497499.68055260000983253",
+      "input_imag_decimal": "358100.13508791878120974"
+    },
+    {
+      "input_real_decimal": "-651552.53186118497978896",
+      "input_imag_decimal": "702398.56310390320140868"
+    },
+    {
+      "input_real_decimal": "664375.55788792902603745",
+      "input_imag_decimal": "347582.58649843285093084"
+    },
+    {
+      "input_real_decimal": "-31822.57763044117746176",
+      "input_imag_decimal": "-572873.50249933497980237"
+    },
+    {
+      "input_real_decimal": "81563.33534302694897633",
+      "input_imag_decimal": "-896233.61916119745001197"
+    },
+    {
+      "input_real_decimal": "576532.03933294175658375",
+      "input_imag_decimal": "-908062.67345272307284176"
+    },
+    {
+      "input_real_decimal": "-783042.38525537308305502",
+      "input_imag_decimal": "-791667.71230790577828884"
+    },
+    {
+      "input_real_decimal": "-16951.14018204911189969",
+      "input_imag_decimal": "-480871.87758495175512508"
+    },
+    {
+      "input_real_decimal": "200371.33326114295050502",
+      "input_imag_decimal": "-110187.04448564212361816"
+    },
+    {
+      "input_real_decimal": "296810.50310636858921498",
+      "input_imag_decimal": "-844328.32866385555826128"
+    },
+    {
+      "input_real_decimal": "-70501.74779967466020025",
+      "input_imag_decimal": "-189284.01821563937119208"
+    },
+    {
+      "input_real_decimal": "972566.72528155008330941",
+      "input_imag_decimal": "-402170.44592389947501943"
+    },
+    {
+      "input_real_decimal": "883266.61479266395326704",
+      "input_imag_decimal": "417701.78349806816549972"
+    },
+    {
+      "input_real_decimal": "-758528.17874048277735710",
+      "input_imag_decimal": "-40366.48361528035457013"
+    },
+    {
+      "input_real_decimal": "-543192.76701173093169928",
+      "input_imag_decimal": "-98655.91103457334975246"
+    },
+    {
+      "input_real_decimal": "-941645.34767488494981080",
+      "input_imag_decimal": "88179.59608955863222945"
+    },
+    {
+      "input_real_decimal": "906536.60491858713794500",
+      "input_imag_decimal": "-881555.48258685367181897"
+    },
+    {
+      "input_real_decimal": "-338377.60167479963274673",
+      "input_imag_decimal": "-558409.87787073024082929"
+    },
+    {
+      "input_real_decimal": "876770.83147851179819554",
+      "input_imag_decimal": "-476408.37244248378556222"
+    },
+    {
+      "input_real_decimal": "-328257.05570103193167597",
+      "input_imag_decimal": "-394687.31274356011999771"
+    },
+    {
+      "input_real_decimal": "386977.61611524835461751",
+      "input_imag_decimal": "-875948.59103039582259953"
+    },
+    {
+      "input_real_decimal": "892910.69290004041977227",
+      "input_imag_decimal": "-525027.61344422516413033"
+    },
+    {
+      "input_real_decimal": "289718.80675974977202713",
+      "input_imag_decimal": "-143789.79292616419843398"
+    },
+    {
+      "input_real_decimal": "-222950.12843065639026463",
+      "input_imag_decimal": "3945.35979302681334957"
+    },
+    {
+      "input_real_decimal": "101311.88993891360587440",
+      "input_imag_decimal": "-849778.83671712211798877"
+    },
+    {
+      "input_real_decimal": "583145.94467839342541993",
+      "input_imag_decimal": "415344.59372401138534769"
+    },
+    {
+      "input_real_decimal": "-855531.08412289817351848",
+      "input_imag_decimal": "145817.72803988127270713"
+    },
+    {
+      "input_real_decimal": "-464332.90860821987735108",
+      "input_imag_decimal": "-637352.66914606140926480"
+    },
+    {
+      "input_real_decimal": "-613881.80754241172689945",
+      "input_imag_decimal": "916000.78293203213252127"
+    },
+    {
+      "input_real_decimal": "-673896.06898256228305399",
+      "input_imag_decimal": "940164.71619013184681535"
+    },
+    {
+      "input_real_decimal": "37770.79115406657365384",
+      "input_imag_decimal": "898600.32029198121745139"
+    },
+    {
+      "input_real_decimal": "-554852.98073534830473363",
+      "input_imag_decimal": "-55129.53435764320602175"
+    },
+    {
+      "input_real_decimal": "151099.02248797917854972",
+      "input_imag_decimal": "-942170.06913425261154771"
+    },
+    {
+      "input_real_decimal": "362813.29577720345696434",
+      "input_imag_decimal": "-725307.44819042715243995"
+    },
+    {
+      "input_real_decimal": "526181.38223219360224903",
+      "input_imag_decimal": "-951165.11999038711655885"
+    },
+    {
+      "input_real_decimal": "-703564.03238174575380981",
+      "input_imag_decimal": "317087.24719646514859051"
+    },
+    {
+      "input_real_decimal": "553898.29665801336523145",
+      "input_imag_decimal": "-115109.37855961800960358"
+    },
+    {
+      "input_real_decimal": "667093.95433898339979351",
+      "input_imag_decimal": "607365.85608629288617522"
+    },
+    {
+      "input_real_decimal": "186422.94073306478094310",
+      "input_imag_decimal": "-310850.96250899223377928"
+    },
+    {
+      "input_real_decimal": "917170.83848278969526291",
+      "input_imag_decimal": "-461260.26812171272467822"
+    },
+    {
+      "input_real_decimal": "-725391.37762694037519395",
+      "input_imag_decimal": "-706831.86746156297158450"
+    },
+    {
+      "input_real_decimal": "656637.54166822636034340",
+      "input_imag_decimal": "-386325.99925039964728057"
+    },
+    {
+      "input_real_decimal": "115169.27259186579613015",
+      "input_imag_decimal": "-776087.59003705589566380"
+    },
+    {
+      "input_real_decimal": "442328.84380450221942738",
+      "input_imag_decimal": "478417.47922317765187472"
+    },
+    {
+      "input_real_decimal": "537972.85145164094865322",
+      "input_imag_decimal": "589035.29496638325508684"
+    },
+    {
+      "input_real_decimal": "548306.45787414803635329",
+      "input_imag_decimal": "543718.22561349207535386"
+    },
+    {
+      "input_real_decimal": "957004.34273572184611112",
+      "input_imag_decimal": "613128.91528709675185382"
+    },
+    {
+      "input_real_decimal": "890688.82144374458584934",
+      "input_imag_decimal": "603670.39375558111350983"
+    },
+    {
+      "input_real_decimal": "-991163.40337295248173177",
+      "input_imag_decimal": "-282696.05048072751378641"
+    },
+    {
+      "input_real_decimal": "372920.68203551851911470",
+      "input_imag_decimal": "-327216.84709474036935717"
+    },
+    {
+      "input_real_decimal": "-800036.49058843450620770",
+      "input_imag_decimal": "-7223.62422370207877975"
+    },
+    {
+      "input_real_decimal": "-29399.58106301788939163",
+      "input_imag_decimal": "815903.82487630855757743"
+    },
+    {
+      "input_real_decimal": "626116.81168952409643680",
+      "input_imag_decimal": "620183.56140077742747962"
+    },
+    {
+      "input_real_decimal": "-270356.83578270743601024",
+      "input_imag_decimal": "-966320.43010890530422330"
+    },
+    {
+      "input_real_decimal": "515231.90222356037702411",
+      "input_imag_decimal": "-348766.68951411615125835"
+    },
+    {
+      "input_real_decimal": "-652462.44118959968909621",
+      "input_imag_decimal": "225199.65990358081762679"
+    },
+    {
+      "input_real_decimal": "-518248.88283083942951635",
+      "input_imag_decimal": "-918317.72928034374490380"
+    },
+    {
+      "input_real_decimal": "-315305.35521034267731011",
+      "input_imag_decimal": "621644.01550883171148598"
+    },
+    {
+      "input_real_decimal": "-213790.47515805161674507",
+      "input_imag_decimal": "434429.74688918801257387"
+    },
+    {
+      "input_real_decimal": "800842.33404984162189066",
+      "input_imag_decimal": "-899942.27073319966439158"
+    },
+    {
+      "input_real_decimal": "768020.29132635903079063",
+      "input_imag_decimal": "337223.10970097151584923"
+    },
+    {
+      "input_real_decimal": "525476.26689906173851341",
+      "input_imag_decimal": "-310237.01100761338602751"
+    },
+    {
+      "input_real_decimal": "-758594.29704976850189269",
+      "input_imag_decimal": "-272005.94249024603050202"
+    },
+    {
+      "input_real_decimal": "790599.87908870470710099",
+      "input_imag_decimal": "911700.59671648463699967"
+    },
+    {
+      "input_real_decimal": "997734.41187576914671808",
+      "input_imag_decimal": "777240.35655024123843759"
+    },
+    {
+      "input_real_decimal": "-527194.69646631111390889",
+      "input_imag_decimal": "440821.77461257379036397"
+    },
+    {
+      "input_real_decimal": "631250.59914439846761525",
+      "input_imag_decimal": "-14923.01003646973731520"
+    },
+    {
+      "input_real_decimal": "-442305.44246092793764547",
+      "input_imag_decimal": "-113117.69329373128130101"
+    },
+    {
+      "input_real_decimal": "83039.62357497074117418",
+      "input_imag_decimal": "65052.65166754085657885"
+    },
+    {
+      "input_real_decimal": "-226309.48192177322926000",
+      "input_imag_decimal": "-197620.44926447010948323"
+    },
+    {
+      "input_real_decimal": "659979.58669586491305381",
+      "input_imag_decimal": "-224448.64151698510977440"
+    },
+    {
+      "input_real_decimal": "613068.51691645348910242",
+      "input_imag_decimal": "794886.25477026763837785"
+    },
+    {
+      "input_real_decimal": "705808.83775579556822777",
+      "input_imag_decimal": "-80469.42112341964093503"
+    },
+    {
+      "input_real_decimal": "-841269.35070760722737759",
+      "input_imag_decimal": "520752.76014670979930088"
+    },
+    {
+      "input_real_decimal": "-275313.73425357753876597",
+      "input_imag_decimal": "766706.60424101620446891"
+    },
+    {
+      "input_real_decimal": "-161296.27207172708585858",
+      "input_imag_decimal": "-405219.95200702670263126"
+    },
+    {
+      "input_real_decimal": "697500.48901726200710982",
+      "input_imag_decimal": "-368606.14015959470998496"
+    },
+    {
+      "input_real_decimal": "-847822.52141366770956665",
+      "input_imag_decimal": "653417.03907789313234389"
+    },
+    {
+      "input_real_decimal": "-239020.14702184480847791",
+      "input_imag_decimal": "-359450.03530972561566159"
+    },
+    {
+      "input_real_decimal": "294324.83665641053812578",
+      "input_imag_decimal": "655606.27917589549906552"
+    },
+    {
+      "input_real_decimal": "-163261.02569884329568595",
+      "input_imag_decimal": "-925907.08525296393781900"
+    },
+    {
+      "input_real_decimal": "265565.36309891642304137",
+      "input_imag_decimal": "-635059.55363990436308086"
+    },
+    {
+      "input_real_decimal": "91727.91799439211899880",
+      "input_imag_decimal": "-806891.28722506633494049"
+    },
+    {
+      "input_real_decimal": "-445163.78063206316437572",
+      "input_imag_decimal": "-110355.26438564194540959"
+    },
+    {
+      "input_real_decimal": "-220333.56680840483750217",
+      "input_imag_decimal": "388776.97963103937217966"
+    },
+    {
+      "input_real_decimal": "936379.20655943022575229",
+      "input_imag_decimal": "666718.39595059200655669"
+    },
+    {
+      "input_real_decimal": "710827.02006879739928991",
+      "input_imag_decimal": "778534.71302237827330828"
+    },
+    {
+      "input_real_decimal": "444088.89537309709703550",
+      "input_imag_decimal": "-923464.00061689864378422"
+    },
+    {
+      "input_real_decimal": "-391858.48153860063757747",
+      "input_imag_decimal": "918298.76239599846303463"
+    },
+    {
+      "input_real_decimal": "395991.55421613238286227",
+      "input_imag_decimal": "687412.20115222397726029"
+    },
+    {
+      "input_real_decimal": "139475.90830943285254762",
+      "input_imag_decimal": "860308.02438177843578160"
+    },
+    {
+      "input_real_decimal": "989509.59103644790593535",
+      "input_imag_decimal": "968256.20038150879554451"
+    },
+    {
+      "input_real_decimal": "-275474.15212248935131356",
+      "input_imag_decimal": "237170.45131849660538137"
+    },
+    {
+      "input_real_decimal": "116768.75561426876811311",
+      "input_imag_decimal": "79441.87600990242208354"
+    },
+    {
+      "input_real_decimal": "824083.08287819882389158",
+      "input_imag_decimal": "932264.58771266636904329"
+    },
+    {
+      "input_real_decimal": "-474997.04912261600838974",
+      "input_imag_decimal": "200261.54669287981232628"
+    },
+    {
+      "input_real_decimal": "-146573.61381533308303915",
+      "input_imag_decimal": "-898094.07359055615961552"
+    },
+    {
+      "input_real_decimal": "511581.67234981333604082",
+      "input_imag_decimal": "-330948.63166990573517978"
+    },
+    {
+      "input_real_decimal": "634053.88326071959454566",
+      "input_imag_decimal": "395942.48754842765629292"
+    },
+    {
+      "input_real_decimal": "741180.20334307488519698",
+      "input_imag_decimal": "-310059.70287468598689884"
+    },
+    {
+      "input_real_decimal": "591987.97706851689144969",
+      "input_imag_decimal": "832467.60996665188577026"
+    },
+    {
+      "input_real_decimal": "-589628.07292856625281274",
+      "input_imag_decimal": "-487957.56106651650043204"
+    },
+    {
+      "input_real_decimal": "797335.60501056676730514",
+      "input_imag_decimal": "-712653.16879250085912645"
+    },
+    {
+      "input_real_decimal": "203950.64169362591928802",
+      "input_imag_decimal": "-129539.07037761436367873"
+    },
+    {
+      "input_real_decimal": "-978093.69491780304815620",
+      "input_imag_decimal": "-784939.73583637201227248"
+    },
+    {
+      "input_real_decimal": "135887.77231470678816549",
+      "input_imag_decimal": "-774237.66220262378919870"
+    },
+    {
+      "input_real_decimal": "-621553.03574377240147442",
+      "input_imag_decimal": "-666283.84738773072604090"
+    },
+    {
+      "input_real_decimal": "308477.78996526903938502",
+      "input_imag_decimal": "-434238.16106248018331826"
+    },
+    {
+      "input_real_decimal": "228722.00378110248129815",
+      "input_imag_decimal": "-312147.41515559121035039"
+    },
+    {
+      "input_real_decimal": "738726.42685619904659688",
+      "input_imag_decimal": "95072.79769022051186766"
+    },
+    {
+      "input_real_decimal": "676349.04752696445211768",
+      "input_imag_decimal": "935275.14858107618056238"
+    },
+    {
+      "input_real_decimal": "-961364.38853259629104286",
+      "input_imag_decimal": "240211.27337041817372665"
+    },
+    {
+      "input_real_decimal": "473690.14942620130022988",
+      "input_imag_decimal": "-896604.38690689729992300"
+    },
+    {
+      "input_real_decimal": "-791755.77403475670143962",
+      "input_imag_decimal": "-547625.59256838529836386"
+    },
+    {
+      "input_real_decimal": "79132.15017823575180955",
+      "input_imag_decimal": "-345120.97977657028241083"
+    },
+    {
+      "input_real_decimal": "654277.00142382306512445",
+      "input_imag_decimal": "-187978.43317795227630995"
+    },
+    {
+      "input_real_decimal": "873861.04288752062711865",
+      "input_imag_decimal": "-85638.35322612752497662"
+    },
+    {
+      "input_real_decimal": "-66422.40709061875531916",
+      "input_imag_decimal": "-168278.29760307251126505"
+    },
+    {
+      "input_real_decimal": "825579.90509211970493197",
+      "input_imag_decimal": "713395.24430205672979355"
+    },
+    {
+      "input_real_decimal": "758918.71899649861734360",
+      "input_imag_decimal": "256037.46753166647977196"
+    },
+    {
+      "input_real_decimal": "-794308.32206799986306578",
+      "input_imag_decimal": "924189.05228667100891471"
+    },
+    {
+      "input_real_decimal": "-766954.60339533770456910",
+      "input_imag_decimal": "161279.86789001000579447"
+    },
+    {
+      "input_real_decimal": "78707.09327835314616095",
+      "input_imag_decimal": "898447.33665629220195115"
+    },
+    {
+      "input_real_decimal": "-423766.98381528246682137",
+      "input_imag_decimal": "940437.43153208738658577"
+    },
+    {
+      "input_real_decimal": "175809.00473119679372758",
+      "input_imag_decimal": "941065.59807295829523355"
+    },
+    {
+      "input_real_decimal": "-742158.10469574097078294",
+      "input_imag_decimal": "-271661.77567397902021185"
+    },
+    {
+      "input_real_decimal": "-674966.82451657194178551",
+      "input_imag_decimal": "-331058.24229625822044909"
+    },
+    {
+      "input_real_decimal": "-910015.15042043977882713",
+      "input_imag_decimal": "385752.53129404626088217"
+    },
+    {
+      "input_real_decimal": "-263439.22888068179599941",
+      "input_imag_decimal": "335236.10920583904953673"
+    },
+    {
+      "input_real_decimal": "-608526.45654468343127519",
+      "input_imag_decimal": "-418847.14224121376173571"
+    },
+    {
+      "input_real_decimal": "-294207.78664386080345139",
+      "input_imag_decimal": "556881.69364158646203578"
+    },
+    {
+      "input_real_decimal": "623407.52510598138906062",
+      "input_imag_decimal": "630397.35640179633628577"
+    },
+    {
+      "input_real_decimal": "-659697.96102849452290684",
+      "input_imag_decimal": "932967.35362171789165586"
+    },
+    {
+      "input_real_decimal": "-89767.65363118385721464",
+      "input_imag_decimal": "-986940.21584419428836554"
+    },
+    {
+      "input_real_decimal": "205010.46530234537203796",
+      "input_imag_decimal": "-982844.21703058539424092"
+    },
+    {
+      "input_real_decimal": "46529.21691718865622533",
+      "input_imag_decimal": "911769.38541226985398680"
+    },
+    {
+      "input_real_decimal": "152859.39378207069239579",
+      "input_imag_decimal": "285858.36718916596146300"
+    },
+    {
+      "input_real_decimal": "-897491.20923844014760107",
+      "input_imag_decimal": "-967699.06814365892205387"
+    },
+    {
+      "input_real_decimal": "-560062.50548019073903561",
+      "input_imag_decimal": "-128068.26479865242436063"
+    },
+    {
+      "input_real_decimal": "-816781.08053528470918536",
+      "input_imag_decimal": "34478.39522532112459885"
+    },
+    {
+      "input_real_decimal": "150547.84491828636964783",
+      "input_imag_decimal": "834089.57443586364388466"
+    },
+    {
+      "input_real_decimal": "-99944.31948768071015365",
+      "input_imag_decimal": "-124029.61917598685249686"
+    },
+    {
+      "input_real_decimal": "965212.08031188615132123",
+      "input_imag_decimal": "-327380.11281617026543245"
+    },
+    {
+      "input_real_decimal": "-463465.75106645346386358",
+      "input_imag_decimal": "922442.47452432173304260"
+    },
+    {
+      "input_real_decimal": "-175547.22471747218514793",
+      "input_imag_decimal": "801671.40905539144296199"
+    },
+    {
+      "input_real_decimal": "339731.59808840311598033",
+      "input_imag_decimal": "-937292.77298716339282691"
+    },
+    {
+      "input_real_decimal": "772011.11222271237056702",
+      "input_imag_decimal": "306322.61560217029182240"
+    },
+    {
+      "input_real_decimal": "-74482.72676179007976316",
+      "input_imag_decimal": "-520442.60620928328717127"
+    },
+    {
+      "input_real_decimal": "680008.53776074142660946",
+      "input_imag_decimal": "340218.52489200123818591"
+    },
+    {
+      "input_real_decimal": "826101.79483245871961117",
+      "input_imag_decimal": "200060.49476435594260693"
+    },
+    {
+      "input_real_decimal": "-64280.44706994458101690",
+      "input_imag_decimal": "-2863.91436702257851721"
+    },
+    {
+      "input_real_decimal": "-456048.23541695921448991",
+      "input_imag_decimal": "646415.72408101498149335"
+    },
+    {
+      "input_real_decimal": "-581396.42734759766608477",
+      "input_imag_decimal": "532547.08093381917569786"
+    },
+    {
+      "input_real_decimal": "797684.53238525812048465",
+      "input_imag_decimal": "-558127.94113783782813698"
+    },
+    {
+      "input_real_decimal": "947194.66292781243100762",
+      "input_imag_decimal": "-957654.04559685045387596"
+    },
+    {
+      "input_real_decimal": "-409373.84204871323890984",
+      "input_imag_decimal": "381638.47945573728065938"
+    },
+    {
+      "input_real_decimal": "715879.03382081026211381",
+      "input_imag_decimal": "642422.46920053171925247"
+    },
+    {
+      "input_real_decimal": "-201620.61267810946446843",
+      "input_imag_decimal": "34145.04200438193220180"
+    },
+    {
+      "input_real_decimal": "591128.31648375152144581",
+      "input_imag_decimal": "-96360.68182810049620457"
+    },
+    {
+      "input_real_decimal": "-624024.68619531474541873",
+      "input_imag_decimal": "628233.50670615909621119"
+    },
+    {
+      "input_real_decimal": "531490.16980410250835121",
+      "input_imag_decimal": "-407826.30991196451941505"
+    },
+    {
+      "input_real_decimal": "249579.47703217301750556",
+      "input_imag_decimal": "-604961.92385771987028420"
+    },
+    {
+      "input_real_decimal": "831542.25579505285713822",
+      "input_imag_decimal": "-705479.98816462443210185"
+    },
+    {
+      "input_real_decimal": "-967406.84591326746158302",
+      "input_imag_decimal": "-31470.99175124774774304"
+    },
+    {
+      "input_real_decimal": "289771.57057826942764223",
+      "input_imag_decimal": "-27879.38560078471346060"
+    },
+    {
+      "input_real_decimal": "-99903.82275159220444039",
+      "input_imag_decimal": "779910.81420456198975444"
+    },
+    {
+      "input_real_decimal": "833060.74209620594047010",
+      "input_imag_decimal": "641904.32604689290747046"
+    },
+    {
+      "input_real_decimal": "731499.01214426779188216",
+      "input_imag_decimal": "-455789.59971160785062239"
+    },
+    {
+      "input_real_decimal": "-641895.55717454873956740",
+      "input_imag_decimal": "115743.91646549335564487"
+    },
+    {
+      "input_real_decimal": "60641.12358306226815330",
+      "input_imag_decimal": "-524068.53900778316892684"
+    },
+    {
+      "input_real_decimal": "-589907.12730502034537494",
+      "input_imag_decimal": "261377.65477780121727847"
+    },
+    {
+      "input_real_decimal": "844963.30284920323174447",
+      "input_imag_decimal": "75606.37560375053726602"
+    },
+    {
+      "input_real_decimal": "-153127.39617913577239960",
+      "input_imag_decimal": "-692464.70708580676000565"
+    },
+    {
+      "input_real_decimal": "370839.82558210322167724",
+      "input_imag_decimal": "-303931.20115946105215698"
+    },
+    {
+      "input_real_decimal": "175592.10492521326523274",
+      "input_imag_decimal": "-288158.45270394627004862"
+    },
+    {
+      "input_real_decimal": "-558045.82903657108545303",
+      "input_imag_decimal": "-381488.68146763282129541"
+    },
+    {
+      "input_real_decimal": "49655.54808066844998393",
+      "input_imag_decimal": "-759016.84605097118765116"
+    },
+    {
+      "input_real_decimal": "-561155.55819059943314642",
+      "input_imag_decimal": "293605.57579430605983362"
+    },
+    {
+      "input_real_decimal": "476134.23905331699643284",
+      "input_imag_decimal": "-393276.55171465809689835"
+    },
+    {
+      "input_real_decimal": "896727.32617297617252916",
+      "input_imag_decimal": "-662167.57166151283308864"
+    },
+    {
+      "input_real_decimal": "259614.65563042412395589",
+      "input_imag_decimal": "-334375.05412965081632137"
+    },
+    {
+      "input_real_decimal": "-751109.66643621062394232",
+      "input_imag_decimal": "-460629.59426480904221535"
+    },
+    {
+      "input_real_decimal": "-905507.78382108395453542",
+      "input_imag_decimal": "-419480.38532805320573971"
+    },
+    {
+      "input_real_decimal": "-411429.81459997396450490",
+      "input_imag_decimal": "-760426.71185920841526240"
+    },
+    {
+      "input_real_decimal": "374407.98835796886123717",
+      "input_imag_decimal": "427784.22178381378762424"
+    },
+    {
+      "input_real_decimal": "908865.99274753651116043",
+      "input_imag_decimal": "333797.96578933397540823"
+    },
+    {
+      "input_real_decimal": "468348.50912224251078442",
+      "input_imag_decimal": "328183.63106178288580850"
+    },
+    {
+      "input_real_decimal": "-819516.66366869397461414",
+      "input_imag_decimal": "425826.98036787222372368"
+    },
+    {
+      "input_real_decimal": "751049.57418379851151258",
+      "input_imag_decimal": "-943392.02310083946213126"
+    },
+    {
+      "input_real_decimal": "-629451.08277091430500150",
+      "input_imag_decimal": "-883111.60670182283502072"
+    },
+    {
+      "input_real_decimal": "464435.25521715154172853",
+      "input_imag_decimal": "685070.67667495238129050"
+    },
+    {
+      "input_real_decimal": "967033.57635955326259136",
+      "input_imag_decimal": "580264.54286648146808147"
+    },
+    {
+      "input_real_decimal": "-170068.17783930813311599",
+      "input_imag_decimal": "460919.25259729323443025"
+    },
+    {
+      "input_real_decimal": "-481817.84791338688228279",
+      "input_imag_decimal": "246851.93656820696196519"
+    },
+    {
+      "input_real_decimal": "-381371.64946387027157471",
+      "input_imag_decimal": "-682252.81294178392272443"
+    },
+    {
+      "input_real_decimal": "-235226.87952691936516203",
+      "input_imag_decimal": "-399398.46198299329262227"
+    },
+    {
+      "input_real_decimal": "-199316.75466091849375516",
+      "input_imag_decimal": "-83728.50388212611142080"
+    },
+    {
+      "input_real_decimal": "-99437.41913140765973367",
+      "input_imag_decimal": "-65834.91106494207633659"
+    },
+    {
+      "input_real_decimal": "396424.46651987812947482",
+      "input_imag_decimal": "-491558.60126441030297428"
+    },
+    {
+      "input_real_decimal": "-565244.14886081509757787",
+      "input_imag_decimal": "-627569.68522747827228159"
+    },
+    {
+      "input_real_decimal": "372093.31672475137747824",
+      "input_imag_decimal": "143692.40567487591761164"
+    },
+    {
+      "input_real_decimal": "-673104.84181462961714715",
+      "input_imag_decimal": "-274953.61588632618077099"
+    },
+    {
+      "input_real_decimal": "-36665.64038870992226293",
+      "input_imag_decimal": "873972.58784741547424346"
+    },
+    {
+      "input_real_decimal": "17183.82080263347961591",
+      "input_imag_decimal": "-434164.07304886728525162"
+    },
+    {
+      "input_real_decimal": "144432.66193645066232421",
+      "input_imag_decimal": "-972259.32129656092729419"
+    },
+    {
+      "input_real_decimal": "-103380.09120915539097041",
+      "input_imag_decimal": "-765734.94372507557272911"
+    },
+    {
+      "input_real_decimal": "188733.91235231098835357",
+      "input_imag_decimal": "609084.62651172862388194"
+    },
+    {
+      "input_real_decimal": "-842730.73605189844965935",
+      "input_imag_decimal": "916619.29996573994867504"
+    },
+    {
+      "input_real_decimal": "-887479.15328400931321084",
+      "input_imag_decimal": "129326.45700673339888453"
+    },
+    {
+      "input_real_decimal": "-382319.13190415420103818",
+      "input_imag_decimal": "-119607.46917722598300315"
+    },
+    {
+      "input_real_decimal": "470747.54022962390445173",
+      "input_imag_decimal": "10945.32540631739357195"
+    },
+    {
+      "input_real_decimal": "577038.46474077587481588",
+      "input_imag_decimal": "-994566.50842072698287666"
+    },
+    {
+      "input_real_decimal": "-989373.09086036158259958",
+      "input_imag_decimal": "783626.32578796579036862"
+    },
+    {
+      "input_real_decimal": "75494.86263903274084441",
+      "input_imag_decimal": "-352912.82135471166111529"
+    },
+    {
+      "input_real_decimal": "862373.13036145153455436",
+      "input_imag_decimal": "479513.38884301530197263"
+    },
+    {
+      "input_real_decimal": "-313239.46765299706021324",
+      "input_imag_decimal": "87715.18809988128487021"
+    },
+    {
+      "input_real_decimal": "-430884.51529422489693388",
+      "input_imag_decimal": "784370.88027099531609565"
+    },
+    {
+      "input_real_decimal": "-603323.10412795760203153",
+      "input_imag_decimal": "-953112.53402567608281970"
+    },
+    {
+      "input_real_decimal": "287886.28622960078064352",
+      "input_imag_decimal": "-956805.45076338027138263"
+    },
+    {
+      "input_real_decimal": "-914446.74522776203230023",
+      "input_imag_decimal": "-482909.69123995245900005"
+    },
+    {
+      "input_real_decimal": "890722.05265302851330489",
+      "input_imag_decimal": "-729312.86951251956634223"
+    },
+    {
+      "input_real_decimal": "-269445.95245811849599704",
+      "input_imag_decimal": "37595.46652392474788940"
+    },
+    {
+      "input_real_decimal": "-663104.69084023858886212",
+      "input_imag_decimal": "-284397.48796461243182421"
+    },
+    {
+      "input_real_decimal": "-348759.24484879866940901",
+      "input_imag_decimal": "438900.83225226373178884"
+    },
+    {
+      "input_real_decimal": "-232695.92442325194133446",
+      "input_imag_decimal": "648090.49379088997375220"
+    },
+    {
+      "input_real_decimal": "494859.01650054950732738",
+      "input_imag_decimal": "343599.23954256868455559"
+    },
+    {
+      "input_real_decimal": "-533396.39081465615890920",
+      "input_imag_decimal": "540973.54702392301987857"
+    },
+    {
+      "input_real_decimal": "-302315.82997893978608772",
+      "input_imag_decimal": "647469.71983463852666318"
+    },
+    {
+      "input_real_decimal": "739959.27551505307201296",
+      "input_imag_decimal": "-454924.78999139898223802"
+    },
+    {
+      "input_real_decimal": "158058.31925451449933462",
+      "input_imag_decimal": "-626875.85651666624471545"
+    },
+    {
+      "input_real_decimal": "137634.56767800470697694",
+      "input_imag_decimal": "554258.92227094795089215"
+    },
+    {
+      "input_real_decimal": "-806809.47990295197814703",
+      "input_imag_decimal": "31527.66675337625565589"
+    },
+    {
+      "input_real_decimal": "426876.59503340214723721",
+      "input_imag_decimal": "-101272.55454425870266277"
+    },
+    {
+      "input_real_decimal": "-3921.57941981046542423",
+      "input_imag_decimal": "-9290.37874140202802664"
+    },
+    {
+      "input_real_decimal": "-190487.69974683347390965",
+      "input_imag_decimal": "-238111.64246246049879119"
+    },
+    {
+      "input_real_decimal": "45949.15230366770992987",
+      "input_imag_decimal": "714246.59006600186694413"
+    },
+    {
+      "input_real_decimal": "-54121.43939197977306321",
+      "input_imag_decimal": "454589.63597409287467599"
+    },
+    {
+      "input_real_decimal": "-585542.37893955165054649",
+      "input_imag_decimal": "-359169.29890485934447497"
+    },
+    {
+      "input_real_decimal": "254502.11880933251813985",
+      "input_imag_decimal": "-443248.53214581898646429"
+    },
+    {
+      "input_real_decimal": "-134665.34458755375817418",
+      "input_imag_decimal": "834171.47452380997128785"
+    },
+    {
+      "input_real_decimal": "259522.17508121207356453",
+      "input_imag_decimal": "-59482.74844158873747801"
+    },
+    {
+      "input_real_decimal": "9184.37255221555824392",
+      "input_imag_decimal": "36317.41530925784900319"
+    },
+    {
+      "input_real_decimal": "-636974.39526313485112041",
+      "input_imag_decimal": "-491655.04145830159541219"
+    },
+    {
+      "input_real_decimal": "60940.70218474647845142",
+      "input_imag_decimal": "973483.35059754922986031"
+    },
+    {
+      "input_real_decimal": "-56554.80521234758634819",
+      "input_imag_decimal": "-870112.29634476802311838"
+    },
+    {
+      "input_real_decimal": "-915287.74421248619910330",
+      "input_imag_decimal": "-133086.74954383258591406"
+    },
+    {
+      "input_real_decimal": "-179541.20570719926035963",
+      "input_imag_decimal": "76174.26672994440014008"
+    },
+    {
+      "input_real_decimal": "405445.17000723781529814",
+      "input_imag_decimal": "601144.89263505896087736"
+    },
+    {
+      "input_real_decimal": "667013.46047592279501259",
+      "input_imag_decimal": "945352.68063016829546541"
+    },
+    {
+      "input_real_decimal": "-775169.80954153090715408",
+      "input_imag_decimal": "495336.83944628655444831"
+    },
+    {
+      "input_real_decimal": "258725.94508097117068246",
+      "input_imag_decimal": "681307.41593734256457537"
+    },
+    {
+      "input_real_decimal": "-171660.36822905216831714",
+      "input_imag_decimal": "177198.91164005885366350"
+    },
+    {
+      "input_real_decimal": "-248988.31924535825964995",
+      "input_imag_decimal": "-718686.34574928984511644"
+    },
+    {
+      "input_real_decimal": "177909.70447995731956325",
+      "input_imag_decimal": "-871557.72517295624129474"
+    },
+    {
+      "input_real_decimal": "-48496.65711545869271504",
+      "input_imag_decimal": "993039.26467582152690738"
+    },
+    {
+      "input_real_decimal": "813693.29225624317768961",
+      "input_imag_decimal": "508677.58648855524370447"
+    },
+    {
+      "input_real_decimal": "830559.61798165657091886",
+      "input_imag_decimal": "787857.10327623470220715"
+    },
+    {
+      "input_real_decimal": "128620.60853942306130193",
+      "input_imag_decimal": "586926.84279944619629532"
+    },
+    {
+      "input_real_decimal": "-48457.80181256576906890",
+      "input_imag_decimal": "-635427.40773176564835012"
+    },
+    {
+      "input_real_decimal": "-825131.05115873063914478",
+      "input_imag_decimal": "770027.61091333581134677"
+    },
+    {
+      "input_real_decimal": "-379787.01034092740155756",
+      "input_imag_decimal": "140602.53834711786475964"
+    },
+    {
+      "input_real_decimal": "107941.39191189016855787",
+      "input_imag_decimal": "998076.23487307981122285"
+    },
+    {
+      "input_real_decimal": "-544684.69841858779545873",
+      "input_imag_decimal": "-455375.83610824483912438"
+    },
+    {
+      "input_real_decimal": "-213429.01141415853635408",
+      "input_imag_decimal": "-459480.35569701233180240"
+    },
+    {
+      "input_real_decimal": "-910707.42541945108678192",
+      "input_imag_decimal": "-519159.98433854291215539"
+    },
+    {
+      "input_real_decimal": "102108.77618551468185615",
+      "input_imag_decimal": "847967.11055293853860348"
+    },
+    {
+      "input_real_decimal": "-221315.80308273123227991",
+      "input_imag_decimal": "-782968.58747079491149634"
+    },
+    {
+      "input_real_decimal": "531893.61640070634894073",
+      "input_imag_decimal": "741039.14672072080429643"
+    },
+    {
+      "input_real_decimal": "572184.92864555993583053",
+      "input_imag_decimal": "-101982.75710709653503727"
+    },
+    {
+      "input_real_decimal": "791872.94253615243360400",
+      "input_imag_decimal": "-587814.57882120006252080"
+    },
+    {
+      "input_real_decimal": "623743.23812497698236257",
+      "input_imag_decimal": "894396.21829392446670681"
+    },
+    {
+      "input_real_decimal": "-812942.37851306586526334",
+      "input_imag_decimal": "-766429.38279693538788706"
+    },
+    {
+      "input_real_decimal": "887035.90791955613531172",
+      "input_imag_decimal": "863262.74984181625768542"
+    },
+    {
+      "input_real_decimal": "-274855.92902837117435411",
+      "input_imag_decimal": "-49357.42813535917230183"
+    },
+    {
+      "input_real_decimal": "921708.63158467202447355",
+      "input_imag_decimal": "496908.95999107707757503"
+    },
+    {
+      "input_real_decimal": "-382880.59916957269888371",
+      "input_imag_decimal": "-202702.89883287457632832"
+    },
+    {
+      "input_real_decimal": "935647.44754036096855998",
+      "input_imag_decimal": "907327.29582075937651098"
+    },
+    {
+      "input_real_decimal": "487066.27801510028075427",
+      "input_imag_decimal": "-737001.83206314768176526"
+    },
+    {
+      "input_real_decimal": "-169653.81185293869930319",
+      "input_imag_decimal": "-848805.96811363520100713"
+    },
+    {
+      "input_real_decimal": "121754.97487003395508509",
+      "input_imag_decimal": "-767432.99588082300033420"
+    },
+    {
+      "input_real_decimal": "-528479.26189090858679265",
+      "input_imag_decimal": "115752.30251437747210730"
+    },
+    {
+      "input_real_decimal": "635894.59805318107828498",
+      "input_imag_decimal": "557197.84497997188009322"
+    },
+    {
+      "input_real_decimal": "-461633.10858077602460980",
+      "input_imag_decimal": "454124.27158322220202535"
+    },
+    {
+      "input_real_decimal": "202168.26098945905687287",
+      "input_imag_decimal": "-911676.26567302260082215"
+    },
+    {
+      "input_real_decimal": "-459361.06147887930274010",
+      "input_imag_decimal": "37118.90284403990517603"
+    },
+    {
+      "input_real_decimal": "602641.61071603791788220",
+      "input_imag_decimal": "-434288.56355570035520941"
+    },
+    {
+      "input_real_decimal": "124884.67909118716488592",
+      "input_imag_decimal": "28904.73786793528415728"
+    },
+    {
+      "input_real_decimal": "-77836.95480651073739864",
+      "input_imag_decimal": "296474.38170932553475723"
+    },
+    {
+      "input_real_decimal": "-118935.90852945292135701",
+      "input_imag_decimal": "-6642.22834800869532046"
+    },
+    {
+      "input_real_decimal": "978998.36081593378912657",
+      "input_imag_decimal": "-395287.66077448608120903"
+    },
+    {
+      "input_real_decimal": "-425180.24930423760088161",
+      "input_imag_decimal": "-319428.33366423926781863"
+    },
+    {
+      "input_real_decimal": "377246.70420450461097062",
+      "input_imag_decimal": "-16919.23413003644964192"
+    },
+    {
+      "input_real_decimal": "554018.66775219177361578",
+      "input_imag_decimal": "-895103.43927700200583786"
+    },
+    {
+      "input_real_decimal": "95482.35295099667564500",
+      "input_imag_decimal": "912879.78498426708392799"
+    },
+    {
+      "input_real_decimal": "641881.02216768590733409",
+      "input_imag_decimal": "-943536.85477532795630395"
+    },
+    {
+      "input_real_decimal": "-298864.89392217184649780",
+      "input_imag_decimal": "-752898.54918727930635214"
+    },
+    {
+      "input_real_decimal": "-512795.64889843022683635",
+      "input_imag_decimal": "-634185.40952292713336647"
+    },
+    {
+      "input_real_decimal": "-347024.22399217484053224",
+      "input_imag_decimal": "957679.59436585195362568"
+    },
+    {
+      "input_real_decimal": "-294232.09285553859081119",
+      "input_imag_decimal": "-325930.29974869877332821"
+    },
+    {
+      "input_real_decimal": "-581832.92805781075730920",
+      "input_imag_decimal": "-214023.08724960481049493"
+    },
+    {
+      "input_real_decimal": "-434697.63017618266167119",
+      "input_imag_decimal": "-215237.60775300831301138"
+    },
+    {
+      "input_real_decimal": "863619.91572502104099840",
+      "input_imag_decimal": "604888.04713936662301421"
+    },
+    {
+      "input_real_decimal": "911367.95852643752004951",
+      "input_imag_decimal": "-372542.83240333327557892"
+    },
+    {
+      "input_real_decimal": "-717182.63886824622750282",
+      "input_imag_decimal": "-133691.61339648780995049"
+    },
+    {
+      "input_real_decimal": "603088.58594494964927435",
+      "input_imag_decimal": "-34368.79548573579086224"
+    },
+    {
+      "input_real_decimal": "378580.35168890317436308",
+      "input_imag_decimal": "-26261.20635251738349325"
+    },
+    {
+      "input_real_decimal": "148480.74274033278925344",
+      "input_imag_decimal": "-632006.61829421040602028"
+    },
+    {
+      "input_real_decimal": "-531113.32428439543582499",
+      "input_imag_decimal": "128671.25460009605740197"
+    },
+    {
+      "input_real_decimal": "538052.74986267101485282",
+      "input_imag_decimal": "760186.05005271197296679"
+    },
+    {
+      "input_real_decimal": "230680.63026343559613451",
+      "input_imag_decimal": "-725599.89704115607310086"
+    },
+    {
+      "input_real_decimal": "-838289.97473267163150012",
+      "input_imag_decimal": "-933855.73857578891329467"
+    },
+    {
+      "input_real_decimal": "139125.04335538181476295",
+      "input_imag_decimal": "-720422.68547740147914737"
+    },
+    {
+      "input_real_decimal": "-630980.73697997839190066",
+      "input_imag_decimal": "585602.71504984237253666"
+    },
+    {
+      "input_real_decimal": "557470.99904214555863291",
+      "input_imag_decimal": "-919924.86791389854624867"
+    },
+    {
+      "input_real_decimal": "79656.77897784643573686",
+      "input_imag_decimal": "992347.00248871755320579"
+    },
+    {
+      "input_real_decimal": "-68308.42545746921678074",
+      "input_imag_decimal": "-692282.76618731266353279"
+    },
+    {
+      "input_real_decimal": "-240489.82173377313301899",
+      "input_imag_decimal": "-235365.78169252947554924"
+    },
+    {
+      "input_real_decimal": "-867597.73919759306591004",
+      "input_imag_decimal": "306115.75704168586526066"
+    },
+    {
+      "input_real_decimal": "-565855.21992383955512196",
+      "input_imag_decimal": "-90375.37703562038950622"
+    },
+    {
+      "input_real_decimal": "-118298.30871023260988295",
+      "input_imag_decimal": "164799.69301909755449742"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+================================================================================
+                        GAMMA256 NAMING CHEAT SHEET
+================================================================================
+
+QUICK REFERENCE FOR COMMON NAMING PATTERNS
+(See NAMING_SUMMARY.md for detailed explanation)
+
+================================================================================
+MODULE & FILES
+================================================================================
+
+Directory (module):          snake_case
+                            gamma, coefficients, primitives
+
+Main module file:           snake_case.rs
+                            gamma.rs, coefficients.rs
+
+Internal module:            snake_case/mod.rs
+                            gamma/mod.rs, error/error/mod.rs
+
+
+================================================================================
+FUNCTIONS & PUBLIC API
+================================================================================
+
+Public function:            snake_case()
+                            loggamma(), rgamma256(), digamma()
+
+Private helper:             snake_case()  (no special prefix)
+                            complex_ln(), kahan_sum()
+
+Precision variants:         base_name + precision_suffix
+                            gamma256(), gamma1024()
+                            rgamma256(), loggamma1024()
+
+Test function:              test_<what>_<condition>()
+                            test_loggamma_basic_values()
+                            test_rgamma_adaptive_precision_at_poles()
+
+
+================================================================================
+TYPES & STRUCTS
+================================================================================
+
+Public struct:              PascalCase
+                            ComplexBigFloat, Kahan, Error
+
+Type wrapper:               PascalCase
+                            HpFloat, Complex256f
+
+Result type:                <Name>Result<T>
+                            GammaResult<T>
+
+Enum:                       PascalCase
+                            Error, MathError
+
+Enum variant:               PascalCase
+                            Error::Math(), Error::Precision()
+
+
+================================================================================
+CONSTANTS & CONFIGURATION
+================================================================================
+
+Global constant:            UPPER_SNAKE_CASE
+                            WORKING_PRECISION
+                            SPOUGE_A
+                            ROUNDING_MODE
+
+Coefficient array:          snake_case
+                            spouge_coefficients
+                            bernoulli_numbers
+
+Magic number:               UPPER_SNAKE_CASE  (defined in config.rs)
+                            MAX_ITERATIONS
+                            TOLERANCE_THRESHOLD
+
+
+================================================================================
+VARIABLES IN IMPLEMENTATION
+================================================================================
+
+Loop counter:               i, j, k, n, idx
+                            for i in 0..max_iterations
+
+Accumulator:                descriptive_noun + accumulation_verb
+                            sum_part, product_term
+                            result_sum, partial_product
+
+Temporary value:            descriptive + suffix_or_component
+                            ln_mag, cos_im, exp_re
+                            magnitude_sq, real_part
+
+Boolean flag:               is_<condition>
+                            is_negative, is_converged
+                            is_pole_nearby
+
+Result variable:            result, value, output
+                            Complex<BigFloat> result
+
+
+================================================================================
+TEST FILE ORGANIZATION
+================================================================================
+
+Test files:                 tests/test_<function>.rs
+                            tests/test_loggamma.rs
+                            tests/test_bernoulli.rs
+
+Helper files:               tests/helpers_<purpose>.rs
+                            tests/helpers_reference.rs
+
+Test function structure:
+    #[test]
+    fn test_<function>_<scenario>() -> GammaResult<()> {
+        // Setup
+        let test_cases: Vec<...> = vec![...];
+        
+        // Test logic
+        for (input, expected) in test_cases {
+            let result = function(input)?;
+            assert!(compare(result, expected));
+        }
+        
+        Ok(())
+    }
+
+
+================================================================================
+DOCUMENTATION COMMENTS
+================================================================================
+
+Public function doc:        /// Brief description
+                            /// More details with math notation
+                            /// Special cases and error conditions
+
+                            Example:
+                            /// Compute complex logarithm: ln(z) = ln(|z|) + i*arg(z)
+                            /// Using the principal branch where -π < arg(z) ≤ π
+                            pub fn complex_ln(...) { }
+
+Inline comment:             // Explain the why, not the what
+                            // Algorithm reference or special handling
+
+                            Example:
+                            // Magnitude squared: |z|^2 = re^2 + im^2
+                            let mag_sq = z.re * z.re + z.im * z.im;
+
+
+================================================================================
+ERROR MESSAGES
+================================================================================
+
+Error format:               "<Clear description of what went wrong>"
+                            Capitalize first letter, end with period if complete
+
+                            Error::Math(MathError::new("Convergence failed after 1000 iterations"))
+                            Error::Domain(DomainError::new("Gamma pole detected at z = -1"))
+                            Error::Precision(PrecisionError::new("Required precision exceeds limit"))
+
+
+================================================================================
+NAMING PATTERNS BY PRECISION
+================================================================================
+
+256-bit (default precision):
+    gamma256()          loggamma256()       rgamma256()
+    digamma256()        trigamma256()
+
+1024-bit (extended precision):
+    gamma1024()         loggamma1024()      rgamma1024()
+
+No suffix means general/generic:
+    gamma()             loggamma()          rgamma()
+
+
+================================================================================
+COMMON MISTAKES TO AVOID
+================================================================================
+
+WRONG:                                      RIGHT:
+compute_loggamma()                          loggamma()
+Loggamma()                                  loggamma()
+log_gamma()                                 loggamma()
+test_loggamma()  (without scenario)         test_loggamma_basic_values()
+result_sum_value                            sum_result  or  result_sum
+MagFloat                                    HpFloat  or  BigFloat
+gamma_256                                   gamma256
+createComplex()                             create_complex()
+
+
+================================================================================
+FILE ORGANIZATION QUICK REFERENCE
+================================================================================
+
+src/
+├── lib.rs                       # Library root, module declarations
+├── config.rs                    # WORKING_PRECISION, ROUNDING_MODE constants
+├── logging.rs                   # Debug logging macros
+├── gamma/                       # Gamma functions
+│   ├── mod.rs
+│   ├── gamma.rs
+│   └── gamma/gamma.rs           # Implementation (1278 lines)
+├── polygamma_functions.rs       # digamma, trigamma, polygamma
+├── primitives/                  # Type definitions
+│   ├── primitives.rs
+│   └── primitives/primitives.rs
+├── coefficients/                # Spouge & Bernoulli coefficients
+│   ├── coefficients.rs
+│   └── bernoulli.rs
+├── summation/                   # Kahan summation
+│   └── summation.rs
+└── error/                       # Error types & handling
+    └── error/types.rs
+
+tests/
+├── test_loggamma.rs
+├── test_bernoulli.rs
+├── test_digamma_reflection.rs
+└── helpers_reference.rs
+
+docs/
+├── README.md                    # Project overview
+├── NAMING_SUMMARY.md            # Conventions table
+├── NAMING_DECISION_TREE.txt     # Decision guide
+├── CHEAT_SHEET.txt              # This file
+├── TEST_NAMING_CONVENTION_GUIDE.md
+├── EXAMPLE_TEST_IMPLEMENTATIONS.rs
+└── FILES_GUIDE.txt
+
+
+================================================================================
+PRECISION CONFIGURATION
+================================================================================
+
+In config.rs:
+    pub const WORKING_PRECISION: usize = 256;        // bits
+    pub const ROUNDING_MODE: RoundingMode = ToEven;
+
+Usage in functions:
+    BigFloat::from_f64(value, WORKING_PRECISION)
+    result.operation(WORKING_PRECISION, RoundingMode::ToEven, consts)
+
+
+================================================================================
+EXAMPLE: COMPLETE FUNCTION WITH CONVENTIONS
+================================================================================
+
+/// Compute complex multiplication: (a + bi)(c + di) = (ac - bd) + (ad + bc)i
+fn complex_mul(
+    a: &Complex<BigFloat>,
+    b: &Complex<BigFloat>,
+) -> Complex<BigFloat> {
+    // Real part: ac - bd
+    let re = a.re.mul(&b.re, WORKING_PRECISION, RoundingMode::ToEven)
+        .sub(&a.im.mul(&b.im, WORKING_PRECISION, RoundingMode::ToEven),
+            WORKING_PRECISION, RoundingMode::ToEven);
+    
+    // Imaginary part: ad + bc
+    let im = a.re.mul(&b.im, WORKING_PRECISION, RoundingMode::ToEven)
+        .add(&a.im.mul(&b.re, WORKING_PRECISION, RoundingMode::ToEven),
+            WORKING_PRECISION, RoundingMode::ToEven);
+    
+    Complex::new(re, im)
+}
+
+
+================================================================================
+EXAMPLE: COMPLETE TEST WITH CONVENTIONS
+================================================================================
+
+#[test]
+fn test_loggamma_fractional_values() -> GammaResult<()> {
+    let test_cases: Vec<(f64, f64)> = vec![
+        (0.25, 1.2880225246980774),
+        (0.75, 0.20328095143129526),
+        (1.25, -0.09827183642181311),
+    ];
+
+    println!("\n=== Fractional Values Test ===");
+    for (x, expected) in test_cases {
+        let result = loggamma(create_complex(x, 0.0))?;
+        let tolerance = 1e-10_f64 * expected.abs().max(1e-10);
+        
+        if approx_equal(&result.re, expected, tolerance) {
+            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+        } else {
+            println!("✗ loggamma({}) failed check", x);
+        }
+    }
+    
+    Ok(())
+}
+
+
+================================================================================
+QUICK DECISION FLOWCHART
+================================================================================
+
+Is it a function?
+  ├─ Public API → snake_case()
+  ├─ Helper → snake_case()
+  └─ Test → test_<function>_<scenario>()
+
+Is it a type?
+  ├─ Struct → PascalCase
+  ├─ Enum → PascalCase
+  └─ Type alias → PascalCase
+
+Is it a constant?
+  ├─ Global config → UPPER_SNAKE_CASE
+  ├─ Coefficient → snake_case
+  └─ Magic number → UPPER_SNAKE_CASE
+
+Is it a variable?
+  ├─ Loop → i, j, n
+  ├─ Accumulator → sum_*, product_*
+  ├─ Temporary → <descriptive>_<component>
+  └─ Boolean → is_<condition>
+
+
+================================================================================
+See Also: NAMING_DECISION_TREE.txt for detailed decision-making guidance
+================================================================================

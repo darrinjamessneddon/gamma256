@@ -1,0 +1,12 @@
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/f973fb95fa2ce4fb/out/serde-f973fb95fa2ce4fb.d: /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/623dc7e233f8ee5d/out/private.rs
+
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/f973fb95fa2ce4fb/out/libserde-f973fb95fa2ce4fb.rmeta: /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/623dc7e233f8ee5d/out/private.rs
+
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/623dc7e233f8ee5d/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/debug/build/serde/623dc7e233f8ee5d/out

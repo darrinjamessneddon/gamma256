@@ -1,0 +1,202 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "generated_by": "edge case generation",
+    "timestamp": "2026-12-09T11:25:52.854405+10:30",
+    "function": "loggamma1024",
+    "test_count": 31,
+    "precision_bits": 3072,
+    "notes": "Hand-crafted edge cases covering: real line, poles, boundaries, quadrants, special values. Precision: 3072 bits."
+  },
+  "tests": [
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Origin"
+    },
+    {
+      "input_real_decimal": "1.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Simple positive"
+    },
+    {
+      "input_real_decimal": "0.50000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Half"
+    },
+    {
+      "input_real_decimal": "2.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Simple integer"
+    },
+    {
+      "input_real_decimal": "-0.50000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Negative half (pole for some functions)"
+    },
+    {
+      "input_real_decimal": "-1.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Negative integer (pole)"
+    },
+    {
+      "input_real_decimal": "-2.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "real_line",
+      "notes": "Negative integer (pole)"
+    },
+    {
+      "input_real_decimal": "0.00000000010000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "small_real",
+      "notes": "Near zero"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "small_real",
+      "notes": "Very small"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "small_real",
+      "notes": "Near subnormal"
+    },
+    {
+      "input_real_decimal": "10000000000.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "large_real",
+      "notes": "Large positive"
+    },
+    {
+      "input_real_decimal": "10000000000000000159028911097599180468360808563945281389781327557747838772170381060813469985856815104.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "large_real",
+      "notes": "Very large positive"
+    },
+    {
+      "input_real_decimal": "100000000000000001097906362944045541740492309677311846336810682903157585404911491537163328978494688899061249669721172515611590283743140088328307009198146046031271664502933027185697489699588559043338384466165001178426897626212945177628091195786707458122783970171784415105291802893207873272974885715430223118336.00000000000000000",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "large_real",
+      "notes": "Near f64 max"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "1.00000000000000000",
+      "category": "imag_axis",
+      "notes": "Pure imaginary"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "10.00000000000000000",
+      "category": "imag_axis",
+      "notes": "Large imaginary"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "100.00000000000000000",
+      "category": "imag_axis",
+      "notes": "Very large imaginary"
+    },
+    {
+      "input_real_decimal": "0.00000000000000000",
+      "input_imag_decimal": "-1.00000000000000000",
+      "category": "imag_axis",
+      "notes": "Pure imaginary (negative)"
+    },
+    {
+      "input_real_decimal": "1.00000000000000000",
+      "input_imag_decimal": "1.00000000000000000",
+      "category": "quadrant_1",
+      "notes": "First quadrant"
+    },
+    {
+      "input_real_decimal": "-1.00000000000000000",
+      "input_imag_decimal": "1.00000000000000000",
+      "category": "quadrant_2",
+      "notes": "Second quadrant"
+    },
+    {
+      "input_real_decimal": "-1.00000000000000000",
+      "input_imag_decimal": "-1.00000000000000000",
+      "category": "quadrant_3",
+      "notes": "Third quadrant"
+    },
+    {
+      "input_real_decimal": "1.00000000000000000",
+      "input_imag_decimal": "-1.00000000000000000",
+      "category": "quadrant_4",
+      "notes": "Fourth quadrant"
+    },
+    {
+      "input_real_decimal": "-0.10000000000000001",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "near_pole",
+      "notes": "Just before first pole at -1"
+    },
+    {
+      "input_real_decimal": "-0.90000000000000002",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "near_pole",
+      "notes": "Just after first pole at -1"
+    },
+    {
+      "input_real_decimal": "-1.10000000000000009",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "near_pole",
+      "notes": "Just after second pole at -1"
+    },
+    {
+      "input_real_decimal": "-1.89999999999999991",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "near_pole",
+      "notes": "Just before second pole at -2"
+    },
+    {
+      "input_real_decimal": "100.00000000000000000",
+      "input_imag_decimal": "19999.90000000000145519",
+      "category": "large_magnitude",
+      "notes": "Example that underflows in f64 gamma computation"
+    },
+    {
+      "input_real_decimal": "50.00000000000000000",
+      "input_imag_decimal": "50.00000000000000000",
+      "category": "balanced_complex",
+      "notes": "Equal real and imaginary"
+    },
+    {
+      "input_real_decimal": "1.00000000000000000",
+      "input_imag_decimal": "1000.00000000000000000",
+      "category": "large_imag",
+      "notes": "Large imaginary component"
+    },
+    {
+      "input_real_decimal": "NaN",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "special",
+      "special": "NaN",
+      "notes": "NaN input"
+    },
+    {
+      "input_real_decimal": "inf",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "special",
+      "special": "Infinity",
+      "notes": "Positive infinity input"
+    },
+    {
+      "input_real_decimal": "-inf",
+      "input_imag_decimal": "0.00000000000000000",
+      "category": "special",
+      "special": "NegInfinity",
+      "notes": "Negative infinity input"
+    }
+  ]
+}

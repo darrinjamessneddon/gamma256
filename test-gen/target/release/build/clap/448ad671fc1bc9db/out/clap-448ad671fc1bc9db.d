@@ -1,0 +1,9 @@
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/release/build/clap/448ad671fc1bc9db/out/clap-448ad671fc1bc9db.d: /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/lib.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.md
+
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/release/build/clap/448ad671fc1bc9db/out/libclap-448ad671fc1bc9db.rlib: /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/lib.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.md
+
+/Users/darrinjamessneddon/Developer/draft_open_source_projects/gamma256/test-gen/target/release/build/clap/448ad671fc1bc9db/out/libclap-448ad671fc1bc9db.rmeta: /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/lib.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.rs /Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.md
+
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/lib.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.rs:
+/Users/darrinjamessneddon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.10/src/../examples/demo.md:

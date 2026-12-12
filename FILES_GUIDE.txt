@@ -1,0 +1,721 @@
+================================================================================
+                        GAMMA256 FILES ORGANIZATION GUIDE
+================================================================================
+
+This guide explains the purpose, organization, and naming conventions for all
+files and directories in the gamma256 project.
+
+================================================================================
+DIRECTORY STRUCTURE
+================================================================================
+
+gamma256/
+│
+├── src/                              # Source code (library implementation)
+│   ├── lib.rs                        # Library root and module declarations
+│   ├── config.rs                     # Configuration and constants
+│   ├── logging.rs                    # Debug logging macros
+│   ├── bigfloat_to_f256.rs           # Type conversion utilities
+│   │
+│   ├── gamma/                        # Gamma function implementations
+│   │   ├── mod.rs                    # Module exports
+│   │   ├── gamma.rs                  # Main gamma functions
+│   │   └── gamma/
+│   │       └── gamma.rs              # Detailed implementation (1278 lines)
+│   │
+│   ├── polygamma_functions.rs        # Polygamma functions (digamma, trigamma, etc.)
+│   │
+│   ├── primitives/                   # Type definitions and wrappers
+│   │   ├── mod.rs                    # Module exports
+│   │   ├── primitives.rs             # Public type interface
+│   │   └── primitives/
+│   │       └── primitives.rs         # Type implementations
+│   │
+│   ├── coefficients/                 # Precomputed mathematical coefficients
+│   │   ├── mod.rs                    # Module exports
+│   │   ├── coefficients.rs           # Spouge approximation coefficients
+│   │   └── bernoulli.rs              # Bernoulli numbers
+│   │
+│   ├── summation/                    # Numerical algorithms
+│   │   ├── mod.rs                    # Module exports
+│   │   └── summation.rs              # Kahan summation algorithm
+│   │
+│   └── error/                        # Error handling
+│       ├── mod.rs                    # Module exports
+│       └── error/
+│           ├── mod.rs                # Error module
+│           └── types.rs              # Error type definitions
+│
+├── tests/                            # Integration tests
+│   ├── test_loggamma.rs              # Tests for log-gamma function
+│   ├── test_bernoulli.rs             # Tests for Bernoulli coefficient computation
+│   ├── test_digamma_reflection.rs    # Tests for digamma reflection formula
+│   ├── test_loggamma_debug.rs        # Debug/exploratory tests
+│   ├── test_rgamma_adaptive.rs       # Tests for adaptive precision
+│   └── helpers_reference.rs          # Reference implementations and utilities
+│
+├── examples/                         # Usage examples
+│   └── [example files would go here]
+│
+├── scripts/                          # Utility scripts
+│   ├── GammaGen/                     # Code generation utilities
+│   │   └── README.md
+│   └── [other scripts]
+│
+├── test-gen/                         # Test generation tools
+│   └── README.md
+│
+├── target/                           # Build artifacts (auto-generated)
+│   └── [compiler output]
+│
+├── rust_docs/                        # Generated documentation
+│   └── [generated files]
+│
+├── .vscode/                          # VS Code configuration
+│   └── [VS Code settings]
+│
+├── .git/                             # Git repository data
+│
+├── .gitignore                        # Files to ignore in git
+│
+├── Cargo.toml                        # Package manifest
+│
+├── Cargo.lock                        # Locked dependency versions
+│
+├── README.md                         # Project overview and getting started
+│
+├── NAMING_SUMMARY.md                 # Naming conventions reference
+│
+├── NAMING_DECISION_TREE.txt          # Decision guide for naming
+│
+├── CHEAT_SHEET.txt                   # Quick reference snippets
+│
+├── TEST_NAMING_CONVENTION_GUIDE.md   # Test naming conventions
+│
+├── EXAMPLE_TEST_IMPLEMENTATIONS.rs   # Annotated test examples
+│
+├── FILES_GUIDE.txt                   # This file
+│
+├── TESTING_QUICKSTART.md             # Quick start for testing
+│
+├── TESTING_STRATEGY_IMPLEMENTATION.md # Testing strategy and approach
+│
+├── BERNOULLI_API.md                  # Bernoulli number computation API
+│
+├── DIGAMMA_REFLECTION_FORMULA.md     # Digamma reflection formula documentation
+│
+├── IMPLEMENTATION_COMPLETE.md        # Implementation completion notes
+│
+└── [other documentation files]       # Various other docs
+
+
+================================================================================
+SOURCE FILES DETAILED DESCRIPTION
+================================================================================
+
+LIBRARY ROOT: src/lib.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Module declarations and public API
+Naming:         Always lib.rs
+Size:           ~100 lines
+Contains:
+  - #![cfg_attr(...)] no_std configuration
+  - pub mod declarations for all submodules
+  - Crate documentation comment
+  - Public use/re-export statements
+
+Pattern:
+  #![cfg_attr(not(test), no_std)]
+  
+  pub mod config;
+  pub mod primitives;
+  pub mod error;
+  pub mod gamma;
+  
+  pub mod gamma256 { ... }  // Wrapper module
+
+
+CONFIGURATION: src/config.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Global constants and configuration
+Naming:         Always config.rs
+Size:           ~50 lines
+Contains:
+  - WORKING_PRECISION constant
+  - ROUNDING_MODE configuration
+  - Numerical limits and thresholds
+  - Helper functions like create_context(), create_consts()
+
+Pattern:
+  pub const WORKING_PRECISION: usize = 256;
+  pub const ROUNDING_MODE: RoundingMode = RoundingMode::ToEven;
+  pub fn create_context() -> astro_float::Consts { ... }
+
+
+LOGGING: src/logging.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Debug logging macros
+Naming:         Always logging.rs
+Size:           ~20 lines
+Contains:
+  - debug_log! macro for conditional logging
+  - info_log! macro for informational output
+
+Pattern:
+  #[macro_export]
+  macro_rules! debug_log {
+      ($($arg:tt)*) => { ... };
+  }
+
+
+GAMMA FUNCTIONS: src/gamma/gamma.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Main gamma function implementations
+Naming:         gamma.rs (or gamma/gamma.rs for sub-module)
+Size:           1278 lines (main implementation)
+Contains:
+  - Public functions: gamma(), rgamma(), loggamma() and variants
+  - Precision variants: gamma256(), gamma1024(), etc.
+  - Private helpers: complex_ln(), complex_exp(), complex_mul()
+  - Algorithm implementations: Spouge approximation, recurrence relations
+
+Pattern:
+  pub fn gamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat> { ... }
+  pub fn rgamma256(z: ComplexBigFloat) -> GammaResult<Complex256f> { ... }
+  
+  fn complex_ln(z: ...) -> GammaResult<...> { ... }  // Private
+  fn complex_exp(z: ...) -> GammaResult<...> { ... } // Private
+  fn complex_mul(a: ..., b: ...) -> ... { ... }      // Private
+
+
+POLYGAMMA FUNCTIONS: src/polygamma_functions.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Digamma, trigamma, and higher polygamma implementations
+Naming:         Always polygamma_functions.rs
+Size:           ~500 lines
+Contains:
+  - digamma(z) - First derivative of log-gamma
+  - trigamma(z) - Second derivative of log-gamma
+  - polygamma(n, z) - n-th derivative of log-gamma
+  - Associated helper functions and algorithms
+
+Pattern:
+  pub fn digamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat> { ... }
+  pub fn trigamma(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat> { ... }
+  pub fn polygamma(n: usize, z: ComplexBigFloat) -> GammaResult<ComplexBigFloat> { ... }
+
+
+PRIMITIVES: src/primitives/primitives.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Type definitions and complex number wrapper
+Naming:         primitives.rs in primitives/ directory
+Size:           ~100 lines
+Contains:
+  - struct ComplexBigFloat { re: BigFloat, im: BigFloat }
+  - Type aliases: HpFloat, Complex256f, Complex256BigFloat
+  - Wrapper types for high-precision floats
+  - Public interface for creating and using complex types
+
+Pattern:
+  pub struct ComplexBigFloat {
+      pub re: BigFloat,
+      pub im: BigFloat,
+  }
+  
+  pub type Complex256f = Complex<f256>;
+  pub type HpFloat = f256;
+
+
+COEFFICIENTS: src/coefficients/
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Precomputed mathematical coefficients
+Naming:         coefficients.rs and bernoulli.rs
+Size:           ~100 lines each
+Contains:
+  
+  coefficients.rs:
+    - SPOUGE_A constant (approximation parameter)
+    - spouge_coefficients array
+    - Helper functions for coefficient generation/loading
+  
+  bernoulli.rs:
+    - Bernoulli numbers for Euler-Maclaurin formula
+    - Bernoulli coefficient computations
+    - Cache/memoization structures
+
+Pattern:
+  pub const SPOUGE_A: usize = 180;
+  pub const SPOUGE_COEFFICIENTS: &[f64] = &[...];
+  
+  pub fn compute_bernoulli(n: usize) -> BigFloat { ... }
+
+
+SUMMATION: src/summation/summation.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Numerical summation algorithms
+Naming:         summation.rs in summation/ directory
+Size:           ~100 lines
+Contains:
+  - struct Kahan { sum, correction }
+  - Kahan summation algorithm for error reduction
+  - Methods for accumulating terms
+
+Pattern:
+  pub struct Kahan {
+      sum: BigFloat,
+      correction: BigFloat,
+  }
+  
+  impl Kahan {
+      pub fn add(&mut self, term: &BigFloat) { ... }
+  }
+
+
+ERROR HANDLING: src/error/
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Error types and error handling
+Naming:         error/types.rs in error/ directory
+Size:           ~150 lines
+Contains:
+  - pub enum Error { Math(...), Precision(...), Domain(...) }
+  - struct MathError, PrecisionError, DomainError
+  - pub type GammaResult<T> = Result<T, Error>
+  - Display and Debug implementations
+
+Pattern:
+  pub enum Error {
+      Math(MathError),
+      Precision(PrecisionError),
+      Domain(DomainError),
+  }
+  
+  pub type GammaResult<T> = Result<T, Error>;
+
+
+================================================================================
+TEST FILES ORGANIZATION
+================================================================================
+
+TEST DIRECTORY: tests/
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Integration tests for the library
+Naming:         test_<function>.rs for each test file
+Location:       tests/ directory (sibling to src/)
+Run:            cargo test
+
+Convention:
+  - One test file per major function or feature
+  - Organized by what is being tested
+  - Helper files use helpers_<purpose>.rs naming
+
+EXAMPLE TEST FILES:
+─────────────────────────────────────────────────────────────────────────────
+
+test_loggamma.rs
+  Purpose:    Comprehensive tests for log-gamma function
+  Contains:
+    - test_loggamma_basic_values()
+    - test_loggamma_fractional_values()
+    - test_loggamma_larger_values()
+    - test_loggamma_complex_values()
+    - Reference comparisons with scipy
+  Size:       ~200 lines
+
+test_bernoulli.rs
+  Purpose:    Tests for Bernoulli number computation
+  Contains:
+    - test_bernoulli_computation_accuracy()
+    - test_bernoulli_coefficient_generation()
+  Size:       ~100 lines
+
+test_digamma_reflection.rs
+  Purpose:    Tests for digamma reflection formula
+  Contains:
+    - test_digamma_reflection_symmetry()
+    - test_digamma_euler_maclaurin()
+  Size:       ~100 lines
+
+helpers_reference.rs
+  Purpose:    Shared test utilities and reference implementations
+  Contains:
+    - fn create_complex(re, im) -> ComplexBigFloat
+    - fn approx_equal(...) -> bool
+    - fn reference_loggamma(x) -> f64
+    - fn tolerance_for_value(...) -> f64
+  Size:       ~200 lines
+
+
+TEST FUNCTION NAMING PATTERNS:
+─────────────────────────────────────────────────────────────────────────────
+
+test_<function>_basic_values()           # Fundamental tests
+test_<function>_fractional_values()      # Non-integer inputs
+test_<function>_larger_values()          # Large input testing
+test_<function>_complex_values()         # Complex numbers
+test_<function>_edge_cases()             # Boundary conditions
+test_<function>_error_<condition>()      # Error scenarios
+test_<function>_<reference>_comparison() # Validation tests
+test_<function>_convergence()            # Algorithm convergence
+prop_test_<function>_<property>()        # Property-based tests (with #[ignore])
+
+
+================================================================================
+DOCUMENTATION FILES
+================================================================================
+
+README.md
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Project overview, setup, and usage guide
+When to read:   First stop for understanding the project
+Contains:
+  - Project description
+  - Core functionality overview
+  - Project structure diagram
+  - Getting started guide
+  - Basic usage examples
+  - Testing instructions
+  - Configuration notes
+  - Contributing guidelines
+
+Naming:         Always README.md
+
+
+NAMING_SUMMARY.md
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Quick reference for naming conventions
+When to read:   Before writing code for the project
+Contains:
+  - Naming patterns by category (functions, types, variables)
+  - Examples for each pattern
+  - Rules and anti-patterns
+  - Quick lookup tables
+  - Related documentation references
+
+Naming:         Always NAMING_SUMMARY.md
+Format:         Markdown with tables and examples
+
+
+NAMING_DECISION_TREE.txt
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Step-by-step decision guide for naming
+When to read:   When unsure about how to name something
+Contains:
+  - Decision trees with yes/no branches
+  - Five major decision categories (Q1-Q5)
+  - Rules and patterns for each path
+  - Common mistakes and corrections
+  - Quick reference flowcharts
+  - FAQ for naming questions
+
+Naming:         Always NAMING_DECISION_TREE.txt
+Format:         Text with ASCII art decision trees
+
+
+CHEAT_SHEET.txt
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Quick reference snippets and patterns
+When to read:   Quick lookup while coding
+Contains:
+  - Naming patterns summary table
+  - File organization template
+  - Quick decision flowchart
+  - Common mistakes and fixes
+  - Precision variant reference
+  - Function structure template
+  - Test structure template
+
+Naming:         Always CHEAT_SHEET.txt
+Format:         Plain text with organized sections
+
+
+TEST_NAMING_CONVENTION_GUIDE.md
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Conventions specific to test files and functions
+When to read:   Before writing tests
+Contains:
+  - Test file naming organization
+  - Test function naming patterns by type
+  - Test structure template
+  - Helper function naming
+  - Test constants and fixtures
+  - Output and logging format
+  - Running tests by name
+  - Examples by test type
+
+Naming:         Always TEST_NAMING_CONVENTION_GUIDE.md
+Format:         Markdown with examples and tables
+
+
+EXAMPLE_TEST_IMPLEMENTATIONS.rs
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        Annotated examples of properly named tests
+When to read:   When writing new tests
+Contains:
+  - 10+ complete test examples
+  - Each example fully documented
+  - Naming patterns in context
+  - Helper function examples
+  - Different test types shown
+  - Structure and format examples
+  - Output pattern examples
+  - Summary of patterns at end
+
+Naming:         Always EXAMPLE_TEST_IMPLEMENTATIONS.rs
+Format:         Rust source code with doc comments
+Note:           Reference only; not compiled into project
+
+
+FILES_GUIDE.txt
+─────────────────────────────────────────────────────────────────────────────
+Purpose:        This file - guide to file organization
+When to read:   Understanding project structure
+Contains:
+  - Directory structure overview
+  - Detailed file descriptions
+  - File naming conventions
+  - File organization patterns
+  - Cross-references between docs
+  - File location reference
+
+Naming:         Always FILES_GUIDE.txt
+Format:         Plain text with structured sections
+
+
+OTHER DOCUMENTATION:
+─────────────────────────────────────────────────────────────────────────────
+
+TESTING_QUICKSTART.md          # Quick start for running tests
+TESTING_STRATEGY_IMPLEMENTATION.md # Testing approach and strategy
+BERNOULLI_API.md               # Bernoulli computation API docs
+DIGAMMA_REFLECTION_FORMULA.md  # Mathematical reference docs
+IMPLEMENTATION_COMPLETE.md     # Completion notes and status
+BERNOULLI_SETUP_COMPLETE.md    # Setup checklist
+[Other .md files]              # Additional specialized documentation
+
+
+================================================================================
+FILE NAMING CONVENTIONS
+================================================================================
+
+RUST SOURCE FILES:
+─────────────────────────────────────────────────────────────────────────────
+Pattern:        snake_case.rs
+Examples:       gamma.rs, polygamma_functions.rs, coefficients.rs
+Module files:   mod.rs (always lowercase)
+Test helpers:   helpers_reference.rs
+
+
+MARKDOWN DOCUMENTATION:
+─────────────────────────────────────────────────────────────────────────────
+Pattern:        DESCRIPTIVE_NAME.md  or  README.md
+Examples:       README.md, TESTING_QUICKSTART.md, NAMING_SUMMARY.md
+Features:       Markdown formatting, tables, links
+Used for:       Project docs, guides, references
+
+
+TEXT DOCUMENTATION:
+─────────────────────────────────────────────────────────────────────────────
+Pattern:        DESCRIPTIVE_NAME.txt
+Examples:       CHEAT_SHEET.txt, NAMING_DECISION_TREE.txt, FILES_GUIDE.txt
+Features:       Plain text, ASCII art, structured sections
+Used for:       Decision guides, quick references, flow charts
+
+
+PROJECT FILES:
+─────────────────────────────────────────────────────────────────────────────
+Cargo.toml      # Package manifest and dependencies
+Cargo.lock      # Locked dependency versions
+.gitignore      # Files to exclude from git
+.vscode/        # VS Code settings and extensions
+
+
+DIRECTORIES:
+─────────────────────────────────────────────────────────────────────────────
+Pattern:        lowercase (no underscores usually)
+Examples:       src, tests, examples, scripts, target, rust_docs
+Exceptions:     .git, .vscode (dot-prefixed for config)
+
+
+================================================================================
+MODULE IMPORT PATTERNS
+================================================================================
+
+TOP-LEVEL IMPORTS (from lib.rs):
+─────────────────────────────────────────────────────────────────────────────
+  pub mod gamma;              // main gamma functions
+  pub mod polygamma_functions;// digamma, trigamma, etc.
+  pub mod primitives;         // type definitions
+  pub mod coefficients;       # precomputed coefficients
+  pub mod summation;          # numerical algorithms
+  pub mod error;              # error handling
+  pub mod config;             # configuration
+  pub mod logging;            # logging macros
+
+
+USING IN TEST FILES:
+─────────────────────────────────────────────────────────────────────────────
+  use gamma256::gamma::gamma::loggamma;
+  use gamma256::primitives::primitives::primitives::ComplexBigFloat;
+  use gamma256::error::GammaResult;
+
+
+INTERNAL MODULE IMPORTS:
+─────────────────────────────────────────────────────────────────────────────
+  Within src/gamma/gamma.rs:
+    use crate::config::WORKING_PRECISION;
+    use crate::error::{Error, GammaResult};
+    use crate::primitives::primitives::primitives::ComplexBigFloat;
+
+
+================================================================================
+CROSS-REFERENCE GUIDE
+================================================================================
+
+FINDING INFORMATION:
+─────────────────────────────────────────────────────────────────────────────
+
+Question: "How do I name a function?"
+  → Start: README.md (overview)
+  → Read: NAMING_SUMMARY.md (table of patterns)
+  → Deep dive: NAMING_DECISION_TREE.txt (Q1 for functions)
+  → Example: CHEAT_SHEET.txt (quick reference)
+
+Question: "How do I write a test?"
+  → Start: TESTING_QUICKSTART.md (how to run)
+  → Read: TEST_NAMING_CONVENTION_GUIDE.md (naming rules)
+  → Example: EXAMPLE_TEST_IMPLEMENTATIONS.rs (annotated code)
+  → Reference: CHEAT_SHEET.txt (templates)
+
+Question: "Where should I put my file?"
+  → Read: FILES_GUIDE.txt (this file)
+  → Check: Directory structure above
+  → Verify: Naming conventions in NAMING_SUMMARY.md
+
+Question: "What are the precision variants?"
+  → Read: README.md (overview of variants)
+  → Check: NAMING_DECISION_TREE.txt (Q2 for precision)
+  → Reference: CHEAT_SHEET.txt (precision reference section)
+
+Question: "How do I use the config?"
+  → Look at: src/config.rs (the actual file)
+  → Read: README.md (configuration section)
+  → Understand: Constant naming in NAMING_SUMMARY.md
+
+Question: "What's the error handling approach?"
+  → Look at: src/error/ directory
+  → Reference: Error naming in NAMING_DECISION_TREE.txt (Q5)
+  → Example: EXAMPLE_TEST_IMPLEMENTATIONS.rs (error handling test)
+
+
+================================================================================
+QUICK LOOKUP TABLE
+================================================================================
+
+FILE NAME                              PURPOSE & LOCATION
+─────────────────────────────────────────────────────────────────────────────
+README.md                              Project overview (root)
+NAMING_SUMMARY.md                      Naming conventions reference (root)
+NAMING_DECISION_TREE.txt               Naming decision guide (root)
+CHEAT_SHEET.txt                        Quick reference snippets (root)
+TEST_NAMING_CONVENTION_GUIDE.md        Test naming rules (root)
+EXAMPLE_TEST_IMPLEMENTATIONS.rs        Annotated test examples (root)
+FILES_GUIDE.txt                        This file (root)
+
+src/lib.rs                             Library root and modules
+src/config.rs                          Global configuration
+src/logging.rs                         Logging macros
+src/gamma/gamma.rs                     Main gamma functions
+src/polygamma_functions.rs             Digamma, trigamma, etc.
+src/primitives/primitives.rs           Type definitions
+src/coefficients/coefficients.rs       Spouge coefficients
+src/coefficients/bernoulli.rs          Bernoulli numbers
+src/summation/summation.rs             Kahan summation
+src/error/error/types.rs               Error type definitions
+
+tests/test_loggamma.rs                 Log-gamma tests
+tests/test_bernoulli.rs                Bernoulli tests
+tests/test_digamma_reflection.rs       Digamma tests
+tests/helpers_reference.rs             Shared test utilities
+
+TESTING_QUICKSTART.md                  Test running quick start
+TESTING_STRATEGY_IMPLEMENTATION.md     Testing approach
+BERNOULLI_API.md                       Bernoulli API reference
+DIGAMMA_REFLECTION_FORMULA.md          Digamma formula reference
+IMPLEMENTATION_COMPLETE.md             Implementation status
+
+
+================================================================================
+FILE ORGANIZATION BEST PRACTICES
+================================================================================
+
+WHEN ADDING A NEW FEATURE:
+─────────────────────────────────────────────────────────────────────────────
+1. Create implementation file in appropriate src/ subdirectory
+   - Naming: snake_case.rs
+   - Pattern: Follow existing module structure
+
+2. Create test file in tests/
+   - Naming: test_<function>.rs
+   - Pattern: test_<function>_<scenario>()
+   - Reference: TEST_NAMING_CONVENTION_GUIDE.md
+
+3. Update src/lib.rs if creating new module
+   - Add: pub mod my_module;
+   - Follow existing pattern
+
+4. Document in root .md file if significant
+   - Pattern: DESCRIPTIVE_FEATURE.md
+   - Format: Markdown with examples
+
+
+WHEN REFACTORING:
+─────────────────────────────────────────────────────────────────────────────
+1. Maintain file naming conventions
+2. Update imports in affected files
+3. Update module declarations in mod.rs
+4. Add/update documentation
+5. Run cargo test to verify
+
+
+WHEN DOCUMENTING:
+─────────────────────────────────────────────────────────────────────────────
+1. Use consistent naming:
+   - API docs: Use /// doc comments
+   - Guides: Use .md files
+   - Quick refs: Use .txt files
+   - Examples: Use .rs files with doc comments
+
+2. Cross-link between documents
+3. Keep README.md as central reference
+4. Update relevant guides when changing conventions
+
+
+================================================================================
+SUMMARY: WHERE TO FIND WHAT
+================================================================================
+
+ABOUT THE PROJECT:         README.md
+NAMING A FUNCTION:         NAMING_SUMMARY.md → NAMING_DECISION_TREE.txt
+NAMING A TEST:             TEST_NAMING_CONVENTION_GUIDE.md
+QUICK REFERENCE:           CHEAT_SHEET.txt
+FILE ORGANIZATION:         FILES_GUIDE.txt (this file)
+FILE LOCATIONS:            Directory structure above
+
+GAMMA IMPLEMENTATION:       src/gamma/gamma.rs
+POLYGAMMA FUNCTIONS:       src/polygamma_functions.rs
+TYPE DEFINITIONS:          src/primitives/primitives.rs
+CONFIGURATION:             src/config.rs
+ERROR HANDLING:            src/error/error/types.rs
+
+TESTS (LOG-GAMMA):         tests/test_loggamma.rs
+TESTS (BERNOULLI):         tests/test_bernoulli.rs
+TEST UTILITIES:            tests/helpers_reference.rs
+
+RUNNING TESTS:             TESTING_QUICKSTART.md
+TESTING STRATEGY:          TESTING_STRATEGY_IMPLEMENTATION.md
+
+
+================================================================================
+END OF FILES GUIDE
+For more information, see README.md or other documentation files listed above.
+================================================================================

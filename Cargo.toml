@@ -1,0 +1,22 @@
+[package]
+name = "gamma256"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+astro-float = { version = "0.9.6", default-features = false }
+num-complex = { version = "0.4.6", default-features = false }
+f256 = { version = "0.11.3", default-features = false }
+num-traits = { version = "0.2.19", default-features = false }
+num-rational = {version = "0.4.2", default-features = false , features = ["num-bigint"]}
+
+
+[dev-dependencies]
+serde  = { version = "1.0.230", default-features = false }
+serde_json = { version = "1.0.157", features = ["std"] }
+proptest = "1.12.0"
+test-strategy = "0.4.5"
+anyhow = "1.0.71"
+
+
+

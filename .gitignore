@@ -1,0 +1,15 @@
+/target
+Cargo.lock
+**/*.rs.bk
+*.pbd
+
+.env
+.env.local
+*.pem
+*.key
+*.tmp
+*.rlib
+
+.DS_Store
+.vscode/
+.idea/
