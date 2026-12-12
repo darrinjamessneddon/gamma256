@@ -2,6 +2,8 @@
 
 A no-std Rust library for computing gamma functions and related mathematical functions with arbitrary precision using `astro-float` for BigFloat arithmetic.
 
+This library is currently a work in progress under active development and is not yet ready for production use.
+
 ## Overview
 
 **gamma256** provides accurate implementations of the gamma function family in a no-std environment, making it suitable for embedded systems and environments with strict memory/resource constraints. The library leverages:
