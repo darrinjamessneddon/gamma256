@@ -9,7 +9,8 @@ This library is currently a work in progress under active development and is not
 **gamma256** provides accurate implementations of the gamma function family in a no-std environment, making it suitable for embedded systems and environments with strict memory/resource constraints. The library leverages:
 
 - **astro-float** for high-precision BigFloat arithmetic
-- **Spouge approximation** (a=180) for gamma function computation
+- **Spouge approximation** (a=390) for gamma, reciprocal gamma and log-gamma function computations
+- **Euler-Maclaurin approximation** for digamma, trigamma, tetragamma, pentagamma, and polygamma functions.
 - **Kahan summation** for numerically stable accumulation
 - **Arbitrary precision support** up to 256-bit precision (and beyond via BigFloat)
 
