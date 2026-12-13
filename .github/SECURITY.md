@@ -16,7 +16,7 @@ Please do not report security vulnerabilities through public GitHub issues.
 Instead, report them privately using one of these methods:
 
 - [GitHub Private Vulnerability Reporting](../../security/advisories/new)
-- Email: `security@example.com`
+- Email: `repository_security@icloud.com`
 
 Please include:
 
