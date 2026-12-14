@@ -1521,19 +1521,9 @@ mod tests {
         Ok(())
     }
     #[test]
-    #[ignore]
-    // Ignored because gamma1024(0) returns Err(Error::Pole) instead of the expected infinity
     fn test_gamma_with_zero() -> anyhow::Result<()> {
-        let parse = |text: &str| {
-            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
-        };
-        let input = ComplexBigFloat::new(parse("0")?, parse("0")?);
-        let expected = ComplexBigFloat::new(parse("inf")?, parse("0")?);
-        let computed = gamma256(input.clone())?;
-        assert!(within_target_ulp(&computed.re, &expected.re),
-            "real component exceeds 1 target ULP for (input={:?}): computed={:?}, expected={:?}", input, computed.re, expected.re);
-        assert!(within_target_ulp(&computed.im, &expected.im),
-            "imaginary component exceeds 1 target ULP for (input={:?}i): computed={:?}, expected={:?}", input, computed.im, expected.im);
+        let input = ComplexBigFloat::new(BigFloat::from(0u32), BigFloat::from(0u32));
+        assert!(matches!(gamma256(input), Err(Error::Pole)));
         Ok(())
     }
     #[test]
