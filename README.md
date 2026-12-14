@@ -102,6 +102,19 @@ num-rational = "0.4.2"
 
 ### Basic Usage
 
+By default, the library remains `no_std` and computes Spouge coefficients for
+each gamma or log-gamma evaluation. Enable the optional `std` feature to compute
+the coefficients lazily once and share them across calls and threads:
+
+```toml
+[dependencies]
+gamma256 = { version = "0.1.0", features = ["std"] }
+```
+
+The first initialization error, if any, is retained and returned by subsequent
+calls. This feature does not cache Bernoulli numbers or enable parallel
+evaluation.
+
 ```rust
 use gamma256::gamma::gamma::loggamma;
 use gamma256::primitives::primitives::primitives::ComplexBigFloat;
@@ -138,6 +151,9 @@ cargo test
 
 # Specific test module
 cargo test --lib gamma::gamma::tests
+
+# Julia reference test with coefficient caching
+cargo test --lib --features std test_gamma_with_julia_reference
 
 # Property-based tests (requires --ignored)
 cargo test --lib prop_test_ -- --ignored

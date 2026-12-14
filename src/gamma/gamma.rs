@@ -3,7 +3,7 @@ use astro_float::{BigFloat, RoundingMode};
 use num_complex::Complex;
 use crate::primitives::primitives::primitives::{HpFloat, ComplexBigFloat, Complex256f};
 use crate::coefficients::SPOUGE_A;
-use crate::coefficients::spouge_coefficients;
+use crate::coefficients::gamma_spouge_coefficients;
 use crate::summation::Kahan;
 use crate::config::{WORKING_PRECISION, create_context, create_consts};
 use crate::error::{Error, GammaResult, MathError};
@@ -208,7 +208,7 @@ fn gamma1024_spouge_positive(z: Complex<BigFloat>) -> GammaResult<Complex<BigFlo
     let scale = complex_exp(&scale_exponent, &mut consts)?;
 
     // Get Spouge coefficients
-    let coeffs = spouge_coefficients(SPOUGE_A)?;
+    let coeffs = gamma_spouge_coefficients()?;
     let c_0 = &coeffs[0];
 
     // Compute the sum: c_0 + Σ(k=1 to a-1) c_k/(z + k)
@@ -393,7 +393,7 @@ fn complex_log(z: &ComplexBigFloat) -> GammaResult<ComplexBigFloat> {
 
 fn log_spouge(z: ComplexBigFloat) -> GammaResult<ComplexBigFloat> {
     let a = SPOUGE_A;
-    let coefficients = spouge_coefficients(a)?;
+    let coefficients = gamma_spouge_coefficients()?;
 
     let zero = BigFloat::from(0u32);
 
@@ -1574,16 +1574,30 @@ mod tests {
         let parse = |text: &str| {
             parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
         };
-        for n in 1..10 {
-            // input a value just to the left of the pole at -n
-            let n_f64 = n as f64;
-            let delta = 1e-10;
-            let n_left = n_f64 - delta;
-            let input = ComplexBigFloat::new(parse(&format!("{}", n_left))?, parse("0")?);
-            let computed = gamma256(input.clone())?;
-            assert!(computed.re.is_inf());
-            assert!(computed.im.is_inf());
-            
+        let delta = parse("1e-100")?;
+        let tolerance = parse("1e-90")?;
+
+        for n in 1i32..=9 {
+            let factorial = BigFloat::from((1..=n).product::<i32>());
+            let expected = BigFloat::from(if n % 2 == 0 { 1 } else { -1 });
+
+            for offset in [-delta.clone(), delta.clone()] {
+                let real = BigFloat::from(-n).add(
+                    &offset, WORKING_PRECISION, RoundingMode::ToEven,
+                );
+                let actual = gamma256(ComplexBigFloat::new(real, BigFloat::from(0)))?;
+
+                assert!(!actual.re.is_nan() && !actual.re.is_inf());
+                assert!(actual.im.is_zero());
+
+                let normalized = actual.re
+                    .mul(&offset, WORKING_PRECISION, RoundingMode::ToEven)
+                    .mul(&factorial, WORKING_PRECISION, RoundingMode::ToEven);
+                let error = normalized
+                    .sub(&expected, WORKING_PRECISION, RoundingMode::ToEven)
+                    .abs();
+                assert!(error < tolerance, "residue mismatch near -{n}");
+            }
         }
         Ok(())
     }

@@ -1,4 +1,5 @@
 extern crate alloc;
+use alloc::borrow::Cow;
 use alloc::vec::Vec;
 use astro_float::{BigFloat, RoundingMode};
 
@@ -15,6 +16,23 @@ pub fn factorial(n: u64) -> GammaResult<BigFloat> {
 }
 
 pub const SPOUGE_A: usize = 390;
+
+#[cfg(feature = "std")]
+pub(crate) fn gamma_spouge_coefficients() -> GammaResult<Cow<'static, [BigFloat]>> {
+    use std::sync::OnceLock;
+
+    static COEFFICIENTS: OnceLock<GammaResult<Vec<BigFloat>>> = OnceLock::new();
+    COEFFICIENTS
+        .get_or_init(|| spouge_coefficients(SPOUGE_A))
+        .as_ref()
+        .map(|coefficients| Cow::Borrowed(coefficients.as_slice()))
+        .map_err(Clone::clone)
+}
+
+#[cfg(not(feature = "std"))]
+pub(crate) fn gamma_spouge_coefficients() -> GammaResult<Cow<'static, [BigFloat]>> {
+    spouge_coefficients(SPOUGE_A).map(Cow::Owned)
+}
 
 pub fn spouge_coefficients(a: usize) -> GammaResult<Vec<BigFloat>> {
     if !(2..451).contains(&a) {
@@ -86,4 +104,34 @@ pub fn spouge_coefficients(a: usize) -> GammaResult<Vec<BigFloat>> {
         })
         .collect::<Vec<_>>();
     Ok(coefficients)
+}
+
+#[cfg(all(test, feature = "std"))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gamma_coefficients_are_shared_across_threads() -> GammaResult<()> {
+        let barrier = std::sync::Barrier::new(4);
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = (0..4).map(|_| {
+                let barrier = &barrier;
+                scope.spawn(move || -> GammaResult<usize> {
+                    barrier.wait();
+                    let coefficients = gamma_spouge_coefficients()?;
+                    assert!(matches!(coefficients, Cow::Borrowed(_)));
+                    assert_eq!(coefficients.len(), SPOUGE_A);
+                    Ok(coefficients.as_ptr() as usize)
+                })
+            }).collect();
+            let addresses: Vec<_> = handles.into_iter()
+                .map(|handle| handle.join().unwrap())
+                .collect::<GammaResult<_>>()?;
+            assert!(addresses.iter().all(|address| *address == addresses[0]));
+            Ok::<(), Error>(())
+        })?;
+        let coefficients = gamma_spouge_coefficients()?;
+        assert_eq!(coefficients.as_ref(), spouge_coefficients(SPOUGE_A)?.as_slice());
+        Ok(())
+    }
 }
