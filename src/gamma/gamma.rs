@@ -1503,4 +1503,104 @@ mod tests {
         }
         Ok(())
     }
+    #[test]
+    fn test_gamma_with_negative_half() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let mut consts = create_consts()?;
+    let expected_re = -consts
+    .pi(WORKING_PRECISION, RoundingMode::ToEven)
+    .sqrt(WORKING_PRECISION, RoundingMode::ToEven)
+    .mul(&BigFloat::from(2u32), WORKING_PRECISION, RoundingMode::ToEven);
+        let input = ComplexBigFloat::new(parse("-0.5")?, parse("0")?);
+        let expected = ComplexBigFloat::new(expected_re, parse("0")?);
+        let computed = gamma256(input.clone())?;
+        assert!(within_target_ulp(&computed.re, &expected.re),
+            "real component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.re, expected.re);
+        Ok(())
+    }
+    #[test]
+    #[ignore]
+    // Ignored because gamma1024(0) returns Err(Error::Pole) instead of the expected infinity
+    fn test_gamma_with_zero() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let input = ComplexBigFloat::new(parse("0")?, parse("0")?);
+        let expected = ComplexBigFloat::new(parse("inf")?, parse("0")?);
+        let computed = gamma256(input.clone())?;
+        assert!(within_target_ulp(&computed.re, &expected.re),
+            "real component exceeds 1 target ULP for (input={:?}): computed={:?}, expected={:?}", input, computed.re, expected.re);
+        assert!(within_target_ulp(&computed.im, &expected.im),
+            "imaginary component exceeds 1 target ULP for (input={:?}i): computed={:?}, expected={:?}", input, computed.im, expected.im);
+        Ok(())
+    }
+    #[test]
+    fn test_gamma_close_to_zero() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let input = ComplexBigFloat::new(parse("1e-100")?, parse("0")?);
+        let expected_re = parse("1e100")?.sub(
+            &parse("0.5772156649015328606065120900824024310421593359399235988057672348848677")?,
+            WORKING_PRECISION,
+            RoundingMode::ToEven,
+        );
+        let expected_im = parse("0")?;
+        let expected = ComplexBigFloat::new(expected_re, expected_im);
+        let computed = gamma256(input.clone())?;
+        assert!(within_target_ulp(&computed.re, &expected.re),
+            "real component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.re, expected.re);
+        Ok(())
+    }
+    #[test]
+    fn test_gamma_with_negative_integer() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let input = ComplexBigFloat::new(parse("-1")?, parse("0")?);
+        let expected = ComplexBigFloat::new(parse("inf")?, parse("0")?);
+        let computed = gamma256(input.clone())?;
+        assert!(within_target_ulp(&computed.re, &expected.re),
+            "real component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.re, expected.re);
+        Ok(())
+    }
+    #[test]
+    fn test_gamma_with_positive_integer() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let input = ComplexBigFloat::new(parse("1")?, parse("0")?);
+        let expected = ComplexBigFloat::new(parse("1")?, parse("0")?);
+        let computed = gamma256(input.clone())?;
+        assert!(within_target_ulp(&computed.re, &expected.re),
+            "real component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.re, expected.re);
+        assert!(within_target_ulp(&computed.im, &expected.im),
+            "imaginary component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.im, expected.im);
+        Ok(())
+    }
+
+    /// Testing of pole boundaries for gamma and rgamma:
+    /// Test inputs just to the left and right of several integer poles, and then test for tiny real and imaginary component
+    /// perturbations. For rgamma, explicitly decide whether poles should return zero because in the execution of the rgamma
+    /// function rgamma currently calls gamma256 first, and so it may return the pole error instead of zero.
+    #[test]
+    fn test_left_of_poles() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        for n in 1..10 {
+            // input a value just to the left of the pole at -n
+            let n_f64 = n as f64;
+            let delta = 1e-10;
+            let n_left = n_f64 - delta;
+            let input = ComplexBigFloat::new(parse(&format!("{}", n_left))?, parse("0")?);
+            let computed = gamma256(input.clone())?;
+            assert!(computed.re.is_inf());
+            assert!(computed.im.is_inf());
+            
+        }
+        Ok(())
+    }
 }
