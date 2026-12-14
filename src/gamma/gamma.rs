@@ -1546,14 +1546,8 @@ mod tests {
     }
     #[test]
     fn test_gamma_with_negative_integer() -> anyhow::Result<()> {
-        let parse = |text: &str| {
-            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
-        };
-        let input = ComplexBigFloat::new(parse("-1")?, parse("0")?);
-        let expected = ComplexBigFloat::new(parse("inf")?, parse("0")?);
-        let computed = gamma256(input.clone())?;
-        assert!(within_target_ulp(&computed.re, &expected.re),
-            "real component exceeds 1 target ULP for input={:?}: computed={:?}, expected={:?}", input, computed.re, expected.re);
+        let input = ComplexBigFloat::new(BigFloat::from(-1i32), BigFloat::from(0u32));
+        assert!(matches!(gamma256(input), Err(Error::Pole)));
         Ok(())
     }
     #[test]
