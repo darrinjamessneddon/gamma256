@@ -309,10 +309,11 @@ pub fn rgamma256_f256(z: Complex256f) -> GammaResult<Complex256f> {
 /// Compute reciprocal gamma with adaptive precision for near-pole regions (Option B)
 /// Uses higher working precision when z is close to a negative integer pole
 pub fn rgamma256(z: ComplexBigFloat) -> GammaResult<Complex<BigFloat>> {
-    // For now, skip pole detection and use standard precision for all inputs
-    // The pole detection logic needs to be debugged
-    
-    // For non-pole regions, use standard precision
+    let zero = BigFloat::from(0u32);
+    if z.re <= zero && z.im.is_zero() && z.re.fract().is_zero() {
+        return Ok(Complex::new(zero.clone(), zero));
+    }
+
     let gamma_result = gamma256(z)?;
     
     // Compute 1/Gamma(z) using complex division: 1/(a+bi) = (a-bi)/(a^2+b^2)
@@ -727,6 +728,8 @@ impl GammaTestSuite {
 
 #[cfg(test)]
 mod tests {
+    extern crate std;
+
     use super::*;
     use serde_json;
 
@@ -1566,11 +1569,9 @@ mod tests {
     }
 
     /// Testing of pole boundaries for gamma and rgamma:
-    /// Test inputs just to the left and right of several integer poles, and then test for tiny real and imaginary component
-    /// perturbations. For rgamma, explicitly decide whether poles should return zero because in the execution of the rgamma
-    /// function rgamma currently calls gamma256 first, and so it may return the pole error instead of zero.
+    /// Test inputs just to the left and right of several integer poles.
     #[test]
-    fn test_left_of_poles() -> anyhow::Result<()> {
+    fn test_real_perturbations_left_of_poles() -> anyhow::Result<()> {
         let parse = |text: &str| {
             parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
         };
@@ -1581,10 +1582,12 @@ mod tests {
             let factorial = BigFloat::from((1..=n).product::<i32>());
             let expected = BigFloat::from(if n % 2 == 0 { 1 } else { -1 });
 
-            for offset in [-delta.clone(), delta.clone()] {
+            for offset in [-delta.clone()] {
                 let real = BigFloat::from(-n).add(
                     &offset, WORKING_PRECISION, RoundingMode::ToEven,
                 );
+                let pole = ComplexBigFloat::new(BigFloat::from(-n), BigFloat::from(0));
+                assert!(matches!(gamma256(pole.clone()), Err(Error::Pole)));
                 let actual = gamma256(ComplexBigFloat::new(real, BigFloat::from(0)))?;
 
                 assert!(!actual.re.is_nan() && !actual.re.is_inf());
@@ -1599,6 +1602,179 @@ mod tests {
                 assert!(error < tolerance, "residue mismatch near -{n}");
             }
         }
+        Ok(())
+    }
+    #[test]
+    fn test_imaginary_perturbations_left_of_poles() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let delta = parse("1e-100")?;
+        let tolerance = parse("1e-90")?;
+
+        for n in 1i32..=9 {
+            let factorial = BigFloat::from((1..=n).product::<i32>());
+            let expected = BigFloat::from(if n % 2 == 0 { -1 } else { 1 });
+
+            for offset in [ComplexBigFloat::new(BigFloat::from(0), delta.clone())] {
+                let imag = BigFloat::from(0).add(
+                    &offset.im, WORKING_PRECISION, RoundingMode::ToEven,
+                );
+                let pole = ComplexBigFloat::new(BigFloat::from(-n), BigFloat::from(0));
+                assert!(matches!(gamma256(pole.clone()), Err(Error::Pole)));
+                let actual = gamma256(ComplexBigFloat::new(BigFloat::from(-n), imag))?;
+
+                assert!(!actual.re.is_nan() && !actual.re.is_inf());
+                assert!(!actual.im.is_nan() && !actual.im.is_inf());
+
+                let normalized = actual.im
+                    .mul(&offset.im, WORKING_PRECISION, RoundingMode::ToEven)
+                    .mul(&factorial, WORKING_PRECISION, RoundingMode::ToEven);
+                let error = normalized
+                    .sub(&expected, WORKING_PRECISION, RoundingMode::ToEven)
+                    .abs();
+                assert!(error < tolerance, "residue mismatch near -{n}");
+            }
+        }
+        Ok(())
+    }
+    #[test]
+    fn test_real_perturbations_right_of_poles() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let delta = parse("1e-100")?;
+        let tolerance = parse("1e-90")?;
+
+        for n in 1i32..=9 {
+            let factorial = BigFloat::from((1..=n).product::<i32>());
+            let expected = BigFloat::from(if n % 2 == 0 { 1 } else { -1 });
+
+            for offset in [delta.clone()] {
+                let real = BigFloat::from(-n).add(
+                    &offset, WORKING_PRECISION, RoundingMode::ToEven,
+                );
+                let pole = ComplexBigFloat::new(BigFloat::from(-n), BigFloat::from(0));
+                assert!(matches!(gamma256(pole.clone()), Err(Error::Pole)));
+                let actual = gamma256(ComplexBigFloat::new(real, BigFloat::from(0)))?;
+
+                assert!(!actual.re.is_nan() && !actual.re.is_inf());
+                assert!(actual.im.is_zero());
+
+                let normalized = actual.re
+                    .mul(&offset, WORKING_PRECISION, RoundingMode::ToEven)
+                    .mul(&factorial, WORKING_PRECISION, RoundingMode::ToEven);
+                let error = normalized
+                    .sub(&expected, WORKING_PRECISION, RoundingMode::ToEven)
+                    .abs();
+                assert!(error < tolerance, "residue mismatch near -{n}");
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn test_imaginary_perturbations_right_of_poles() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+        let delta = parse("1e-100")?;
+        let tolerance = parse("1e-90")?;
+
+        for n in 1i32..=9 {
+            let factorial = BigFloat::from((1..=n).product::<i32>());
+            let expected = BigFloat::from(if n % 2 == 0 { -1 } else { 1 });
+
+            for offset in [ComplexBigFloat::new(BigFloat::from(0), -delta.clone())] {
+                let imag = BigFloat::from(0).add(
+                    &offset.im, WORKING_PRECISION, RoundingMode::ToEven,
+                );
+                let pole = ComplexBigFloat::new(BigFloat::from(-n), BigFloat::from(0));
+                assert!(matches!(gamma256(pole.clone()), Err(Error::Pole)));
+                let actual = gamma256(ComplexBigFloat::new(BigFloat::from(-n), imag))?;
+
+                assert!(!actual.re.is_nan() && !actual.re.is_inf());
+                assert!(!actual.im.is_nan() && !actual.im.is_inf());
+
+                let normalized = actual.im
+                    .mul(&offset.im, WORKING_PRECISION, RoundingMode::ToEven)
+                    .mul(&factorial, WORKING_PRECISION, RoundingMode::ToEven);
+                let error = normalized
+                    .sub(&expected, WORKING_PRECISION, RoundingMode::ToEven)
+                    .abs();
+                assert!(error < tolerance, "residue mismatch near -{n}");
+            }
+        }
+        Ok(())
+    }
+    /// rgamma256 and rgamma1024 functions currently call the gamma 256 and gamma1024 functions
+    /// so it may be necessary to test these functions at zero and negative integers to verify
+    /// that rgamma functions correctly return zero at gamma poles instead of Err(Error::Pole)
+    #[test]
+    fn test_rgamma1024_at_gamma_poles() -> anyhow::Result<()> {
+        for pole in [0, -1, -3, -10001] {
+            let z = ComplexBigFloat::new(
+                BigFloat::from(pole),
+                BigFloat::from(0u32),
+            );
+            let result = rgamma1024(z)?;
+            assert!(result.re == HpFloat(BigFloat::from(0u32)), "rgamma real part is not zero at pole {pole}");
+            assert!(result.im == HpFloat(BigFloat::from(0u32)), "rgamma imaginary part is not zero at pole {pole}");
+        }
+        Ok(())
+    }
+    #[test]
+    fn test_rgamma256_at_gamma_poles() -> anyhow::Result<()> {
+        for pole in [0, -1, -3, -10001] {
+            let z = ComplexBigFloat::new(
+                BigFloat::from(pole),
+                BigFloat::from(0u32),
+            );
+            let result = rgamma256(z)?;
+            assert!(result.re == BigFloat::from(0u32), "rgamma real part is not zero at pole {pole}");
+            assert!(result.im == BigFloat::from(0u32), "rgamma imaginary part is not zero at pole {pole}");
+        }
+        Ok(())
+    }
+
+    /// Complex reflection branches: reference cases with positive and negative imaginary
+    /// parts, on both sides of the |Im(z)| = 1 branch, and across the fractional-part adjustment.
+    #[test]
+    fn test_complex_reflection_branches() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+
+        // The positive- and negative-imaginary paths must be exact conjugates.
+        let branch_cases = [
+            ("-0.5", "0.999999999"),
+            ("-0.5", "1"),
+            ("-0.5", "1.000000001"),
+            ("-0.75", "2"),
+            ("-1.25", "0.25"),
+            ("-2.75", "0.75"),
+            ("-3.25", "2.5"),
+        ];
+
+        for (re, positive_im) in branch_cases {
+            let positive = gamma1024(ComplexBigFloat::new(parse(re)?, parse(positive_im)?))?;
+            let negative_im = format!("-{positive_im}");
+            let negative = gamma1024(ComplexBigFloat::new(parse(re)?, parse(&negative_im)?))?;
+
+            assert!(within_target_ulp(&positive.re, &negative.re),
+                "conjugate real mismatch at {re} + {positive_im}i");
+            assert!(within_target_ulp(&positive.im, &negative.im.mul(&BigFloat::from(-1), WORKING_PRECISION, RoundingMode::ToEven)),
+                "conjugate imaginary mismatch at {re} + {positive_im}i");
+        }
+
+        // A high-precision Julia reference case for the fractional-part branch.
+        let input = ComplexBigFloat::new(parse("-0.5")?, parse("0.75")?);
+        let actual = gamma1024(input)?;
+        let expected_re = parse("-0.84959692356788406079624275715630292480987437364691559106812244807775890315496841661143048171137848807515107663646495141345564006045387941923679183211198913455149237119676818844819295678046566933729445259388319410096571713824658393121")?;
+        let expected_im = parse("-0.067891034917647252632079025095477013986456527418137072730353488158725787639583217782524263822142080287762236116124020518216042606091885453528945591262823880674772731216014654701379747991131525023491592876901769558807605134414658861685")?;
+        assert!(within_target_ulp(&actual.re, &expected_re));
+        assert!(within_target_ulp(&actual.im, &expected_im));
+
         Ok(())
     }
 }
