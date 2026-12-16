@@ -726,6 +726,7 @@ impl GammaTestSuite {
     }
 }
 
+
 #[cfg(test)]
 mod tests {
     extern crate std;
@@ -1740,7 +1741,7 @@ mod tests {
     /// Complex reflection branches: reference cases with positive and negative imaginary
     /// parts, on both sides of the |Im(z)| = 1 branch, and across the fractional-part adjustment.
     #[test]
-    fn test_complex_reflection_branches() -> anyhow::Result<()> {
+    fn test_complex_reflection_branches_for_gamma1024() -> anyhow::Result<()> {
         let parse = |text: &str| {
             parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
         };
@@ -1774,6 +1775,38 @@ mod tests {
         let expected_im = parse("-0.067891034917647252632079025095477013986456527418137072730353488158725787639583217782524263822142080287762236116124020518216042606091885453528945591262823880674772731216014654701379747991131525023491592876901769558807605134414658861685")?;
         assert!(within_target_ulp(&actual.re, &expected_re));
         assert!(within_target_ulp(&actual.im, &expected_im));
+
+        Ok(())
+    }
+    #[test]
+    fn test_complex_reflection_branches_for_gamma1024_where_pi_im_z_is_approximately_one() -> anyhow::Result<()> {
+        let parse = |text: &str| {
+            parse_gamma_test_bigfloat(&serde_json::Value::String(text.into()))
+        };
+
+        let mut consts = create_consts()?;
+        let pi = consts.pi(WORKING_PRECISION, RoundingMode::ToEven);
+        let one_over_pi = BigFloat::from(1u32).div(
+            &pi,
+            WORKING_PRECISION,
+            RoundingMode::ToEven,
+        );
+        let pi_im_z = pi.mul(&one_over_pi, WORKING_PRECISION, RoundingMode::ToEven);
+        assert!(pi_im_z <= BigFloat::from(1u32));
+        let real = parse("-0.5")?;
+        let positive = gamma1024(ComplexBigFloat::new(real.clone(), one_over_pi.clone()))?;
+        let negative = gamma1024(ComplexBigFloat::new(real, -one_over_pi))?;
+
+        assert!(within_target_ulp(&positive.re, &negative.re),
+            "conjugate real mismatch at -0.5 + (1/pi)i");
+        assert!(within_target_ulp(
+            &positive.im,
+            &negative.im.mul(
+                &BigFloat::from(-1),
+                WORKING_PRECISION,
+                RoundingMode::ToEven,
+            ),
+        ), "conjugate imaginary mismatch at -0.5 + (1/pi)i");
 
         Ok(())
     }
