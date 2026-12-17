@@ -17,6 +17,7 @@ This library is currently a work in progress under active development and is not
 ## Core Functionality
 
 ### Primary Functions
+
 - **`gamma(z)`** - Complex gamma function
 - **`rgamma(z)`** - Reciprocal gamma function (1/Γ(z))
 - **`loggamma(z)`** - Complex logarithm of gamma function
@@ -25,6 +26,7 @@ This library is currently a work in progress under active development and is not
 - **`polygamma(n, z)`** - n-th polygamma function
 
 ### Precision Variants
+
 - **256-bit variants** (`gamma256`, `rgamma256`, `loggamma256`)
 - **1024-bit variants** (`gamma1024`, `rgamma1024`, `loggamma1024`)
 
@@ -35,7 +37,7 @@ Results outside the BigFloat representation can also return an error.
 
 ## Project Structure
 
-```
+```text
 gamma256/
 ├── src/
 │   ├── lib.rs                      # Library root with module declarations
@@ -183,11 +185,13 @@ pub const ROUNDING_MODE: RoundingMode = RoundingMode::ToEven;
 ## Implementation Notes
 
 ### Numerical Stability
+
 - Kahan summation reduces floating-point errors in accumulation
 - Adaptive precision near poles improves accuracy at singularities
 - Complex logarithm uses principal branch (-π < arg(z) ≤ π)
 
 ### Algorithm Reference
+
 - **Spouge Approximation**: Fast, stable gamma computation
 - **Euler-Maclaurin Formula**: Polygamma function acceleration
 - **Reflection Formulas**: Properties for negative arguments
@@ -215,6 +219,7 @@ All public functions return `GammaResult<T>` (alias for `Result<T, Error>`).
 ## Contributing
 
 When extending this library:
+
 1. Follow naming conventions in [NAMING_DECISION_TREE.txt](NAMING_DECISION_TREE.txt)
 2. Add tests following [TEST_NAMING_CONVENTION_GUIDE.md](TEST_NAMING_CONVENTION_GUIDE.md)
 3. Refer to [FILES_GUIDE.txt](FILES_GUIDE.txt) for module organization
@@ -226,6 +231,6 @@ See LICENSE file in repository root.
 
 ## References
 
-- astro-float documentation: https://docs.rs/astro-float/
-- Spouge approximation: https://en.wikipedia.org/wiki/Spouge%27s_approximation
-- Polygamma functions: https://dlmf.nist.gov/5/15/
+- astro-float documentation: <https://docs.rs/astro-float/>
+- Spouge approximation: <https://en.wikipedia.org/wiki/Spouge%27s_approximation>
+- Polygamma functions: <https://dlmf.nist.gov/5/15/>
