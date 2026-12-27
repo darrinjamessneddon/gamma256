@@ -2771,4 +2771,53 @@ mod tests {
         assert!(within_target_ulp(&computed.im, &expected_im));
         Ok(())
     }
+    /// In order to guarantee round-to-nearest behavior when results are converted to f256, it is necessary to add
+    /// focused tests for the conversion path used by gamma256_f256, especially values around the smallest subnormal values
+    /// around the subnormal rounding boundary.
+    #[test]
+    fn test_subnormal_conversion_for_gamma256_f256() -> anyhow::Result<()> {
+        use crate::primitives::primitives::primitives::{bigfloat_from_f256, bigfloat_to_f256};
+
+        let boundary_values = [
+            f256::f256::MIN_GT_ZERO,
+            f256::f256::MIN_POSITIVE,
+        ];
+
+        for value in boundary_values {
+            let bf = bigfloat_from_f256(
+                value,
+                WORKING_PRECISION,
+                RoundingMode::ToEven,
+            )?;
+            let round_tripped = bigfloat_to_f256(&bf)
+                .map_err(|_| Error::Math(MathError::new("Failed to convert to f256")))?;
+
+            assert_eq!(round_tripped, value);
+        }
+
+        let real_input = Complex256f::new(f256::f256::MIN_POSITIVE, f256::f256::ZERO);
+        let real_result = gamma256_f256(real_input)?;
+        assert!(real_result.re.is_finite());
+        assert!(real_result.re > f256::f256::ZERO);
+        assert_eq!(real_result.im, f256::f256::ZERO);
+
+        let imaginary_input =
+            Complex256f::new(f256::f256::ZERO, f256::f256::MIN_POSITIVE);
+        let imaginary_result = gamma256_f256(imaginary_input)?;
+        assert!(imaginary_result.re.is_finite());
+        assert!(imaginary_result.im.is_finite());
+        assert!(imaginary_result.im < f256::f256::ZERO);
+
+        let smallest_real_input =
+            Complex256f::new(f256::f256::MIN_GT_ZERO, f256::f256::ZERO);
+        let smallest_real_result = gamma256_f256(smallest_real_input)?;
+        assert_eq!(smallest_real_result.re, f256::f256::INFINITY);
+        assert_eq!(smallest_real_result.im, f256::f256::ZERO);
+
+        Ok(())
+    }
+
+
+
+
 }
