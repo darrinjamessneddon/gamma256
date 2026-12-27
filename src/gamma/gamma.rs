@@ -2721,5 +2721,54 @@ mod tests {
         );
         Ok(())
     }
+    /// Test for subnormal inputs and outputs for the gamma1024 function
+    /// These tests ensures that the gamma1024 function correctly handles subnormal inputs and produces accurate outputs within the expected precision,
+    /// in case it is desired to have another library or application call the gamma1024 function.
+    #[test]
+    fn test_subnormal_real_inputs_for_gamma1024() -> anyhow::Result<()> {
+        let mut bf_z = BigFloat::from(1u32);
+        bf_z.set_exponent(-524287);
+        let bf_im = BigFloat::from(0u32);
+        let input = ComplexBigFloat::new(bf_z.clone(), bf_im);
+        let computed = gamma1024(input)?;
+        let expected = BigFloat::from(1u32).div(&bf_z, WORKING_PRECISION, RoundingMode::ToEven);
+        assert!(within_target_ulp(&computed.re, &expected));
+        assert!(computed.im.is_zero());
+        Ok(())
+    }
+    /// Test for subnormal imaginary inputs for the gamma1024 function
+    #[test]
+    fn test_subnormal_imaginary_inputs_for_gamma1024() -> anyhow::Result<()> {
+        let bf_z = BigFloat::from(0u32);
+        let mut bf_im = BigFloat::from(1u32);
+        bf_im.set_exponent(-524287);
 
+        let input = ComplexBigFloat::new(bf_z, bf_im.clone());
+        let computed = gamma1024(input)?;
+        let mut consts = create_consts()?;
+        let expected_re = -BigFloat::parse(
+            "0.57721566490153286060651209008240243104215933593992",
+            astro_float::Radix::Dec,
+            WORKING_PRECISION,
+            RoundingMode::ToEven,
+            &mut consts,
+        );
+        let expected_im =
+            BigFloat::from(-1i32).div(&bf_im, WORKING_PRECISION, RoundingMode::ToEven);
+        let tolerance = BigFloat::parse(
+            "0.000000000001",
+            astro_float::Radix::Dec,
+            WORKING_PRECISION,
+            RoundingMode::ToEven,
+            &mut consts,
+        );
+        let real_difference = computed
+            .re
+            .sub(&expected_re, WORKING_PRECISION, RoundingMode::ToEven)
+            .abs();
+
+        assert!(real_difference <= tolerance);
+        assert!(within_target_ulp(&computed.im, &expected_im));
+        Ok(())
+    }
 }
