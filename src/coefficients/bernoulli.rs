@@ -26,16 +26,16 @@ impl BernoulliNumber {
 }
 
 /// Calculate the first n Bernoulli numbers using the Akiyama-Tanigawa algorithm
-/// 
+///
 /// The Akiyama-Tanigawa algorithm computes Bernoulli numbers using exact rational arithmetic.
 /// This is suitable for use in the Euler-Maclaurin formula for computing polygamma functions.
-/// 
+///
 /// # Arguments
 /// * `count` - Number of Bernoulli numbers to calculate (typically 20-50 for polygamma computation)
-/// 
+///
 /// # Returns
 /// A vector of BernoulliNumber structs containing indices and values
-/// 
+///
 /// # Note
 /// - B_1 = -1/2 (or omitted depending on convention; we use the standard convention)
 /// - Even-indexed Bernoulli numbers B_{2k+1} = 0 for k > 0
@@ -48,10 +48,7 @@ pub fn calculate_bernoulli_numbers(count: usize) -> GammaResult<Vec<BernoulliNum
     let mut bernoulli_numbers = Vec::with_capacity(count);
 
     // B_0 = 1
-    bernoulli_numbers.push(BernoulliNumber::new(
-        0,
-        BigRational::from_integer(1.into()),
-    ));
+    bernoulli_numbers.push(BernoulliNumber::new(0, BigRational::from_integer(1.into())));
 
     if count > 1 {
         // B_1 = -1/2 (standard convention)
@@ -70,14 +67,14 @@ pub fn calculate_bernoulli_numbers(count: usize) -> GammaResult<Vec<BernoulliNum
             // For even n, use the recursive formula:
             // B_n = -1/(n+1) * sum_{k=0}^{n-1} C(n+1, k) * B_k
             let mut sum = BigRational::from_integer(0.into());
-            
+
             for k in 0..n {
                 if let Some(b_k) = bernoulli_numbers.iter().find(|b| b.index == k) {
                     let binom = binomial_coeff(n + 1, k);
-                    sum = sum + (binom * &b_k.value);
+                    sum += binom * &b_k.value;
                 }
             }
-            
+
             let b_n = -sum / BigRational::from_integer((n + 1).into());
             bernoulli_numbers.push(BernoulliNumber::new(n, b_n));
         }
@@ -87,10 +84,10 @@ pub fn calculate_bernoulli_numbers(count: usize) -> GammaResult<Vec<BernoulliNum
 }
 
 /// Get a specific Bernoulli number B_n
-/// 
+///
 /// # Arguments
 /// * `n` - The index of the Bernoulli number to compute
-/// 
+///
 /// # Returns
 /// The Bernoulli number B_n as an exact rational value
 pub fn get_bernoulli_number(n: usize) -> GammaResult<BigRational> {
@@ -124,11 +121,10 @@ fn binomial_coeff(n: usize, k: usize) -> BigRational {
     let k = k.min(n - k);
 
     for i in 0..k {
-        let factor = BigRational::from_integer((n - i).into())
-            / BigRational::from_integer((i + 1).into());
-        result = result * factor;
+        let factor =
+            BigRational::from_integer((n - i).into()) / BigRational::from_integer((i + 1).into());
+        result *= factor;
     }
 
     result
 }
-

@@ -25,6 +25,7 @@ pub enum MathError {
     ParameterOutOfRange,
     Pole,
     DivisionByZero,
+    NotANumber,
     Overflow,
     Underflow,
 }

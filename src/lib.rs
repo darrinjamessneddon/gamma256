@@ -3,14 +3,14 @@
 #[macro_use]
 pub mod logging;
 
-pub mod config;
-pub mod primitives;
 pub mod bigfloat_to_f256;
 pub mod coefficients;
-pub mod summation;
-pub mod gamma;
+pub mod config;
 pub mod error;
-pub mod polygamma_functions;
+pub mod gamma;
+pub mod polygamma;
+pub mod primitives;
+pub mod summation;
 
 pub mod gamma256 {
     /// This is a rust library to compute the family of gamma functions in a no-std environment.
@@ -26,7 +26,7 @@ pub mod gamma256 {
     /// It will also handle any necessary conversions and validations to ensure the correctness of the inputs.
     /// Additionally, it will provide a clear and consistent interface for other modules to interact with the family of gamma
     /// functions in a consistent manner.
-    /// 
+    ///
     extern crate alloc;
 
     // The following submodules will be defined to organize the library's functionality:
@@ -41,13 +41,9 @@ pub mod gamma256 {
     // -'error': This submodule will contain the definitions and handling of errors that may occur during the handling of primitives, or of
     // computations involving the gamma and polygamma functions.
 
+    pub use crate::coefficients;
+    pub use crate::error::Error;
+    pub use crate::gamma;
     pub use crate::primitives;
     pub use crate::summation;
-    pub use crate::coefficients;
-    pub use crate::gamma;
-    pub use crate::error::Error;
-    pub use crate::polygamma_functions;
-
-    
 }
-

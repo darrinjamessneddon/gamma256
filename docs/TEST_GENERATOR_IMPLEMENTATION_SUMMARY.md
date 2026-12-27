@@ -145,7 +145,7 @@ cargo run --release -- validate --input-file test_data/gamma256_random.json
 ```bash
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma256_random.json \
-  test_data/gamma256_random_results.json 1024
+  test_data/gamma256_random_results.json 3072
 ```
 
 ### Use in Rust Tests
@@ -195,7 +195,7 @@ for result in &results.results {
     "schema_version": "1.0",
     "source_function": "verify_tests.jl",
     "original_test_file": "gamma256_random.json",
-    "julia_precision_bits": 1024,
+    "julia_precision_bits": 3072,
     "gamma_function_name": "gamma256",
     ...
   },
@@ -286,7 +286,7 @@ jobs:
         run: |
           julia scripts/GammaGen/verify_tests.jl \
             test-gen/test_data/gamma256_random.json \
-            test-gen/test_data/gamma256_random_results.json 1024
+            test-gen/test_data/gamma256_random_results.json 3072
       
       - name: Run validation tests
         run: cargo test validation

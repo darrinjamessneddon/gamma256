@@ -35,7 +35,7 @@ A complete, production-ready Rust implementation of a test data generator for hi
 
 **Usage:**
 ```bash
-julia verify_tests.jl gamma256_random.json gamma256_random_results.json 1024
+julia verify_tests.jl gamma256_random.json gamma256_random_results.json 3072
 ```
 
 ### ✅ Rust Test Helper Module (`tests/helpers_reference.rs`)

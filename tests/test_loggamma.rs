@@ -1,10 +1,10 @@
 /// Comprehensive test suite for loggamma function
 /// Reference values generated using SciPy's loggamma function
 const WORKING_PRECISION: usize = 256;
-use gamma256::primitives::primitives::primitives::ComplexBigFloat;
+use astro_float::{BigFloat, RoundingMode};
 use gamma256::error::GammaResult;
 use gamma256::gamma::gamma::loggamma;
-use astro_float::{BigFloat, RoundingMode};
+use gamma256::primitives::primitives::primitives::ComplexBigFloat;
 
 fn create_complex(re: f64, im: f64) -> ComplexBigFloat {
     ComplexBigFloat {
@@ -17,7 +17,7 @@ fn approx_equal(a: &BigFloat, b: f64, tolerance: f64) -> bool {
     let b_bf = BigFloat::from_f64(b, WORKING_PRECISION);
     let diff = a.sub(&b_bf, WORKING_PRECISION, RoundingMode::ToEven).abs();
     let tolerance_bf = BigFloat::from_f64(tolerance, WORKING_PRECISION);
-    
+
     diff.cmp(&tolerance_bf).is_some() && diff.cmp(&tolerance_bf).unwrap() < 0
 }
 
@@ -35,14 +35,17 @@ fn test_loggamma_basic_values() -> GammaResult<()> {
     for (x, expected) in test_cases {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-10_f64 * expected.abs().max(1e-10);
-        
+
         if approx_equal(&result.re, expected, tolerance) {
-            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+            println!(
+                "✓ loggamma({}) ≈ {:?} (expected {})",
+                x, result.re, expected
+            );
         } else {
             println!("✗ loggamma({}) failed check", x);
         }
     }
-    
+
     Ok(())
 }
 
@@ -64,14 +67,17 @@ fn test_loggamma_fractional_values() -> GammaResult<()> {
     for (x, expected) in test_cases {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-10_f64 * expected.abs().max(1e-10);
-        
+
         if approx_equal(&result.re, expected, tolerance) {
-            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+            println!(
+                "✓ loggamma({}) ≈ {:?} (expected {})",
+                x, result.re, expected
+            );
         } else {
             println!("✗ loggamma({}) failed check", x);
         }
     }
-    
+
     Ok(())
 }
 
@@ -89,14 +95,17 @@ fn test_loggamma_larger_values() -> GammaResult<()> {
     for (x, expected) in test_cases {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-12_f64 * expected.abs();
-        
+
         if approx_equal(&result.re, expected, tolerance) {
-            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+            println!(
+                "✓ loggamma({}) ≈ {:?} (expected {})",
+                x, result.re, expected
+            );
         } else {
             println!("✗ loggamma({}) failed check", x);
         }
     }
-    
+
     Ok(())
 }
 
@@ -112,14 +121,17 @@ fn test_loggamma_very_small_values() -> GammaResult<()> {
     for (x, expected) in test_cases {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-10_f64 * expected.abs();
-        
+
         if approx_equal(&result.re, expected, tolerance) {
-            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+            println!(
+                "✓ loggamma({}) ≈ {:?} (expected {})",
+                x, result.re, expected
+            );
         } else {
             println!("✗ loggamma({}) failed check", x);
         }
     }
-    
+
     Ok(())
 }
 
@@ -135,14 +147,17 @@ fn test_loggamma_near_unity() -> GammaResult<()> {
     for (x, expected) in test_cases {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-8_f64 * expected.abs().max(1e-9);
-        
+
         if approx_equal(&result.re, expected, tolerance) {
-            println!("✓ loggamma({}) ≈ {:?} (expected {})", x, result.re, expected);
+            println!(
+                "✓ loggamma({}) ≈ {:?} (expected {})",
+                x, result.re, expected
+            );
         } else {
             println!("✗ loggamma({}) failed check", x);
         }
     }
-    
+
     Ok(())
 }
 
@@ -193,11 +208,11 @@ fn test_loggamma_reference_dataset() -> GammaResult<()> {
     println!("\n========== LOGGAMMA REFERENCE DATASET TEST ==========");
     let mut pass_count = 0;
     let mut fail_count = 0;
-    
+
     for (x, expected) in reference_data {
         let result = loggamma(create_complex(x, 0.0))?;
         let tolerance = 1e-10_f64 * expected.abs().max(1e-12);
-        
+
         if approx_equal(&result.re, expected, tolerance) {
             println!("✓ loggamma({:>7.3})", x);
             pass_count += 1;
@@ -206,38 +221,36 @@ fn test_loggamma_reference_dataset() -> GammaResult<()> {
             fail_count += 1;
         }
     }
-    
+
     println!("\nSummary: {} passed, {} failed", pass_count, fail_count);
-    
+
     Ok(())
 }
 
 #[test]
 fn test_loggamma_monotonicity() -> GammaResult<()> {
     println!("\n========== LOGGAMMA MONOTONICITY TEST ==========");
-    
+
     let values = vec![0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
-    
+
     for x in values {
         let _result = loggamma(create_complex(x, 0.0))?;
         println!("loggamma({:>4.1}) computed successfully", x);
     }
-    
+
     Ok(())
 }
 
 #[test]
 fn test_loggamma_reflection_region() -> GammaResult<()> {
     println!("\n========== LOGGAMMA REFLECTION REGION TEST ==========");
-    
-    let test_cases = vec![
-        0.1, 0.5, 0.9, 1.0, 1.1, 1.5, 2.0, 2.5,
-    ];
+
+    let test_cases = vec![0.1, 0.5, 0.9, 1.0, 1.1, 1.5, 2.0, 2.5];
 
     for x in test_cases {
         let _result = loggamma(create_complex(x, 0.0))?;
         println!("loggamma({:>4.1}) computed successfully", x);
     }
-    
+
     Ok(())
 }

@@ -50,7 +50,7 @@ Main entry point: load test cases, compute reference values, write results.
 Arguments:
   - input_file: JSON file with test cases (from test-gen)
   - output_file: JSON file to write results
-  - precision: Julia BigFloat precision in bits (default: 3072 for gamma1024, 1024 for gamma256)
+  - precision: Julia BigFloat precision in bits (default: 3072; use 1024 for f256 references)
 """
 function verify_gamma256_tests(
     input_file::String,
@@ -178,19 +178,14 @@ if abspath(PROGRAM_FILE) == @__FILE__
         println("Usage: julia verify_tests.jl <input_file> <output_file> [precision_bits]")
         println("")
         println("Examples:")
-        println("  julia verify_tests.jl gamma256_random.json gamma256_random_results.json 1024")
+        println("  julia verify_tests.jl gamma256_random.json gamma256_random_results.json 3072")
         println("  julia verify_tests.jl gamma1024_edge_cases.json gamma1024_edge_cases_results.json 3072")
         exit(1)
     end
     
     input_file = ARGS[1]
     output_file = ARGS[2]
-    precision = if length(ARGS) >= 3
-        parse(Int, ARGS[3])
-    else
-        # Guess based on filename
-        contains(input_file, "1024") ? 3072 : 1024
-    end
+    precision = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 3072
     
     verify_gamma256_tests(input_file, output_file, precision)
 end

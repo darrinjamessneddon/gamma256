@@ -1,24 +1,29 @@
+fn main() {
+    println!("Running Bernoulli number tests...");
+}
 #[cfg(test)]
 mod tests {
-    use gamma256::coefficients::{calculate_bernoulli_numbers, get_bernoulli_number, BernoulliNumber};
+    use gamma256::coefficients::{
+        BernoulliNumber, calculate_bernoulli_numbers, get_bernoulli_number,
+    };
 
     #[test]
     fn test_calculate_bernoulli_numbers_small() {
         let result = calculate_bernoulli_numbers(5);
         assert!(result.is_ok());
-        
+
         let bernoullis = result.unwrap();
         assert_eq!(bernoullis.len(), 5);
-        
+
         // B_0 = 1
         assert_eq!(bernoullis[0].index, 0);
         assert_eq!(bernoullis[0].value.numer(), &1.into());
-        
+
         // B_1 = -1/2
         assert_eq!(bernoullis[1].index, 1);
         assert_eq!(bernoullis[1].value.numer(), &(-1).into());
         assert_eq!(bernoullis[1].value.denom(), &2.into());
-        
+
         // B_3 = 0 (odd > 1)
         assert_eq!(bernoullis[3].index, 3);
         assert_eq!(bernoullis[3].value.numer(), &0.into());
@@ -57,22 +62,22 @@ mod tests {
     fn test_larger_bernoulli_calculation() {
         let result = calculate_bernoulli_numbers(20);
         assert!(result.is_ok());
-        
+
         let bernoullis = result.unwrap();
         assert_eq!(bernoullis.len(), 20);
-        
+
         // Check first few known values
         // B_0 = 1
         assert_eq!(bernoullis[0].value.numer(), &1.into());
         // B_1 = -1/2
         assert_eq!(bernoullis[1].value.numer(), &(-1).into());
         assert_eq!(bernoullis[1].value.denom(), &2.into());
-        
-        // B_2 = 1/6 (verify sign and form)
-        println!("B_2 = {}/{}", bernoullis[2].value.numer(), bernoullis[2].value.denom());
-    }
-}
 
-fn main() {
-    println!("Running Bernoulli number tests...");
+        // B_2 = 1/6 (verify sign and form)
+        println!(
+            "B_2 = {}/{}",
+            bernoullis[2].value.numer(),
+            bernoullis[2].value.denom()
+        );
+    }
 }

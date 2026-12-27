@@ -1,7 +1,7 @@
 #![allow(clippy::module_inception)]
 
-mod coefficients;
 pub mod bernoulli;
+mod coefficients;
 
-pub use coefficients::*;
 pub use bernoulli::{BernoulliNumber, calculate_bernoulli_numbers, get_bernoulli_number};
+pub use coefficients::*;

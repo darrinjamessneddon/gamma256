@@ -82,14 +82,14 @@ jq '.tests | length' test_data/gamma256_random.json
 # From test-gen directory
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma256_random.json \
-  test_data/gamma256_random_results.json 1024
+  test_data/gamma256_random_results.json 3072
 ```
 
 **Output:**
 ```
 [ Info: Loading test cases from: test_data/gamma256_random.json
 [ Info: Loaded 100 test cases for gamma256 with 1024 bits precision
-[ Info: Set BigFloat precision to 1024 bits
+[ Info: Set BigFloat precision to 3072 bits
 [ Info: Computing reference values for gamma256...
 [ Info: Processed 100/100 test cases
 [ Info: Writing results to: test_data/gamma256_random_results.json

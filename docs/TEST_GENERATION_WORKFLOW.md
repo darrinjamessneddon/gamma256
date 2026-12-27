@@ -108,8 +108,8 @@ Each generated file contains:
 
 **Precision Guidelines:**
 
-- `*256` functions → Julia precision should be **1024 bits** (787 guard bits over f256's 237-bit significand)
-- `*1024` functions → Julia precision should be **3072 bits** (1024+ guard bits over 2048-bit BigFloat)
+- f256-returning functions → Julia precision should be **1024 bits** (787 guard bits over f256's 237-bit significand)
+- 1024-bit BigFloat functions, including the `gamma256` alias → Julia precision should be **3072 bits**
 
 ## Stage 2: Compute Reference Values with Julia
 
@@ -126,13 +126,13 @@ julia -e "using JSON; println(\"JSON.jl ready\")"
 # From repository root
 cd test-gen
 
-# Compute references for gamma256 random tests (1024-bit precision)
+# Compute references for gamma256 random tests (3072-bit Julia precision)
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma256_random.json \
   test_data/gamma256_random_results.json \
-  1024
+  3072
 
-# Compute references for gamma1024 (3072-bit precision)
+# Compute references for gamma1024 (3072-bit Julia precision)
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma1024_random.json \
   test_data/gamma1024_random_results.json \
@@ -144,9 +144,10 @@ and runs by default, so keep that file in version control. To run it separately,
 use `cargo test --release --lib test_gamma_with_julia_reference`. The complete
 1,000-case comparison takes several minutes even with a release build.
 The test compares each BigFloat component within one ULP at the configured
-`TARGET_PRECISION` (currently 512 bits); an expected zero must match exactly.
-Julia errors, special values, and insufficient reference precision are reported
-as errors rather than skipped.
+`TARGET_PRECISION` of 1024 bits; an expected zero must match exactly. Julia errors,
+special values, and insufficient reference precision are reported as errors
+rather than skipped. Generate Julia references at 3072 bits to keep oracle
+rounding well below the one-ULP threshold.
 
 ### Output Format
 
@@ -160,7 +161,7 @@ The Julia script produces results with this schema:
     "original_test_file": "gamma256_random.json",
     "original_test_count": 1000,
     "result_count": 1000,
-    "julia_precision_bits": 1024,
+    "julia_precision_bits": 3072,
     "gamma_function_name": "gamma256",
     "timestamp": "..."
   },
@@ -265,11 +266,11 @@ cargo run --release -- validate --input-file test_data/gamma256_random.json
 # 3. Compute references (Julia)
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma256_random.json \
-  test_data/gamma256_random_results.json 1024
+  test_data/gamma256_random_results.json 3072
 
 julia ../scripts/GammaGen/verify_tests.jl \
   test_data/gamma256_edge_cases.json \
-  test_data/gamma256_edge_cases_results.json 1024
+  test_data/gamma256_edge_cases_results.json 3072
 
 # 4. Run Rust tests comparing against results
 # (Add tests to tests/test_gamma256_validation.rs)
@@ -376,7 +377,7 @@ result = gamma(z)  # Will use 3072-bit precision
 **Solutions:**
 
 1. Increase ULP tolerance temporarily (1.0 → 2.0) while debugging
-2. Check Julia precision matches expected value (1024 or 3072)
+2. Use 3072-bit references for BigFloat gamma results; use 1024 bits only for f256 outputs
 3. Verify rounding mode consistency (should be to-nearest)
 4. Look for numerical instabilities near poles or other special regions
 

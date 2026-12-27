@@ -1,24 +1,28 @@
 extern crate alloc;
+use crate::error::{Error, GammaResult, MathError};
 use alloc::{format, string::String};
 use astro_float::{BigFloat, Consts, RoundingMode};
-use f256::f256;
 use core::ops::{Add, Div, Mul, Neg, Rem, Sub};
+use f256::f256;
 use num_complex::Complex;
 use num_traits::{Num, One, Zero};
-use crate::error::{Error, GammaResult, MathError};
-
 
 /// Constants for BigFloats
 const PREC: usize = 1024;
 const RM: RoundingMode = RoundingMode::ToEven;
 
-
 /// Function to map bigfloat values to f256 with error handling.
 pub fn bigfloat_from_f256(val: f256, prec: usize, rm: RoundingMode) -> GammaResult<BigFloat> {
     let s = format!("{}", val);
-    let mut consts = Consts::new()
-        .map_err(|_| Error::Math(MathError::new("Failed to create constants")))?;
-    Ok(BigFloat::parse(&s, astro_float::Radix::Dec, prec, rm, &mut consts))
+    let mut consts =
+        Consts::new().map_err(|_| Error::Math(MathError::new("Failed to create constants")))?;
+    Ok(BigFloat::parse(
+        &s,
+        astro_float::Radix::Dec,
+        prec,
+        rm,
+        &mut consts,
+    ))
 }
 
 /// Struct to wrap BigFloats
@@ -372,16 +376,14 @@ impl Mul for ComplexBigFloat {
     type Output = Self;
     fn mul(self, rhs: Self) -> Self {
         // (a + bi) * (c + di) = (ac - bd) + (ad + bc)i
-        let re = self.re.mul(&rhs.re, PREC, RM).sub(
-            &self.im.mul(&rhs.im, PREC, RM),
-            PREC,
-            RM,
-        );
-        let im = self.re.mul(&rhs.im, PREC, RM).add(
-            &self.im.mul(&rhs.re, PREC, RM),
-            PREC,
-            RM,
-        );
+        let re = self
+            .re
+            .mul(&rhs.re, PREC, RM)
+            .sub(&self.im.mul(&rhs.im, PREC, RM), PREC, RM);
+        let im = self
+            .re
+            .mul(&rhs.im, PREC, RM)
+            .add(&self.im.mul(&rhs.re, PREC, RM), PREC, RM);
         Self { re, im }
     }
 }
@@ -394,18 +396,16 @@ impl Div for ComplexBigFloat {
         let d_sq = rhs.im.mul(&rhs.im, PREC, RM);
         let denom = c_sq.add(&d_sq, PREC, RM);
 
-        let re_num = self.re.mul(&rhs.re, PREC, RM).add(
-            &self.im.mul(&rhs.im, PREC, RM),
-            PREC,
-            RM,
-        );
+        let re_num = self
+            .re
+            .mul(&rhs.re, PREC, RM)
+            .add(&self.im.mul(&rhs.im, PREC, RM), PREC, RM);
         let re = re_num.div(&denom, PREC, RM);
 
-        let im_num = self.im.mul(&rhs.re, PREC, RM).sub(
-            &self.re.mul(&rhs.im, PREC, RM),
-            PREC,
-            RM,
-        );
+        let im_num = self
+            .im
+            .mul(&rhs.re, PREC, RM)
+            .sub(&self.re.mul(&rhs.im, PREC, RM), PREC, RM);
         let im = im_num.div(&denom, PREC, RM);
 
         Self { re, im }
@@ -425,7 +425,7 @@ impl Neg for ComplexBigFloat {
 /// Complex number type for real and imaginary parts using the f256 crate.
 pub type Complex256f = Complex<f256>;
 
-pub trait  FormatComplex256f {
+pub trait FormatComplex256f {
     fn fmt_complex256f(&self) -> String;
 }
 
@@ -433,24 +433,22 @@ impl FormatComplex256f for Complex256f {
     fn fmt_complex256f(&self) -> String {
         format!("{} + {}i", fmt_component(self.re), fmt_component(self.im))
     }
-
 }
 
 /// Try to convert HpFloat to f256 with error propagation
-/// 
+///
 /// This converts a high-precision BigFloat to f256's 237-bit significand precision.
 /// Returns an error if the conversion fails (e.g., initialization error).
 pub fn try_hpfloat_to_f256(val: &HpFloat) -> GammaResult<f256> {
-    bigfloat_to_f256(&val.0)
-        .map_err(|_| Error::Math(MathError::new("Failed to convert to f256")))
+    bigfloat_to_f256(&val.0).map_err(|_| Error::Math(MathError::new("Failed to convert to f256")))
 }
 
 /// Convert HpFloat (BigFloat-based) to f256
-/// 
+///
 /// This converts a high-precision BigFloat to f256's 237-bit significand precision.
 /// The conversion respects f256's precision limits by parsing through string representation,
 /// which allows f256's native rounding logic to handle the precision reduction properly.
-/// 
+///
 /// Note: Returns NAN if conversion fails (trait constraint prevents error propagation).
 /// For error handling, use `try_hpfloat_to_f256()` instead.
 impl From<&HpFloat> for f256 {
@@ -482,7 +480,6 @@ pub fn bigfloat_to_f256(val: &BigFloat) -> Result<f256, astro_float::Error> {
     let s: String = val.format(astro_float::Radix::Dec, RM, &mut consts)?;
     s.parse::<f256>()
         .map_err(|_| astro_float::Error::InvalidArgument)
-
 }
 
 pub trait HpComplexExt {
@@ -512,11 +509,11 @@ impl FloatComplexExt for FloatComplex {
     fn to_complex256(&self) -> Complex256f {
         self.to_f256()
     }
-    
+
     fn to_f32(&self) -> Complex<f32> {
         Complex::new(self.re.precision() as f32, self.im.precision() as f32)
     }
-    
+
     fn to_f64(&self) -> Complex<f64> {
         Complex::new(self.re.precision() as f64, self.im.precision() as f64)
     }

@@ -3,14 +3,13 @@ use alloc::borrow::Cow;
 use alloc::vec::Vec;
 use astro_float::{BigFloat, RoundingMode};
 
-use crate::config::{WORKING_PRECISION, create_context, create_consts};
+use crate::config::{WORKING_PRECISION, create_consts, create_context};
 use crate::error::{Error, GammaResult, MathError};
 
 pub fn factorial(n: u64) -> GammaResult<BigFloat> {
     let mut result = BigFloat::from(1u64);
     for i in 2..=n {
-        result = result
-            .mul(&BigFloat::from(i), 256, RoundingMode::ToEven);
+        result = result.mul(&BigFloat::from(i), 256, RoundingMode::ToEven);
     }
     Ok(result)
 }
@@ -77,27 +76,18 @@ pub fn spouge_coefficients(a: usize) -> GammaResult<Vec<BigFloat>> {
                 BigFloat::from(1u32)
             };
             let k_big = BigFloat::from(k as u32);
-            let a_minus_k = BigFloat::from(a as u32).sub(
-                &k_big,
-                WORKING_PRECISION,
-                RoundingMode::ToEven,
-            );
+            let a_minus_k =
+                BigFloat::from(a as u32).sub(&k_big, WORKING_PRECISION, RoundingMode::ToEven);
             let k_minus_half = k_big.sub(
                 &BigFloat::from(0.5),
                 WORKING_PRECISION,
                 RoundingMode::ToEven,
             );
-            let a_minus_k_log =
-                a_minus_k.ln(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
-            let pow_exponent = a_minus_k_log.mul(
-                &k_minus_half,
-                WORKING_PRECISION,
-                RoundingMode::ToEven,
-            );
-            let pow_term =
-                pow_exponent.exp(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
-            let exp_term =
-                a_minus_k.exp(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
+            let a_minus_k_log = a_minus_k.ln(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
+            let pow_exponent =
+                a_minus_k_log.mul(&k_minus_half, WORKING_PRECISION, RoundingMode::ToEven);
+            let pow_term = pow_exponent.exp(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
+            let exp_term = a_minus_k.exp(WORKING_PRECISION, RoundingMode::ToEven, &mut consts);
             let product = pow_term.mul(&exp_term, WORKING_PRECISION, RoundingMode::ToEven);
             let numerator = sign.mul(&product, WORKING_PRECISION, RoundingMode::ToEven);
             numerator.div(&factorial, WORKING_PRECISION, RoundingMode::ToEven)
@@ -114,24 +104,30 @@ mod tests {
     fn gamma_coefficients_are_shared_across_threads() -> GammaResult<()> {
         let barrier = std::sync::Barrier::new(4);
         std::thread::scope(|scope| {
-            let handles: Vec<_> = (0..4).map(|_| {
-                let barrier = &barrier;
-                scope.spawn(move || -> GammaResult<usize> {
-                    barrier.wait();
-                    let coefficients = gamma_spouge_coefficients()?;
-                    assert!(matches!(coefficients, Cow::Borrowed(_)));
-                    assert_eq!(coefficients.len(), SPOUGE_A);
-                    Ok(coefficients.as_ptr() as usize)
+            let handles: Vec<_> = (0..4)
+                .map(|_| {
+                    let barrier = &barrier;
+                    scope.spawn(move || -> GammaResult<usize> {
+                        barrier.wait();
+                        let coefficients = gamma_spouge_coefficients()?;
+                        assert!(matches!(coefficients, Cow::Borrowed(_)));
+                        assert_eq!(coefficients.len(), SPOUGE_A);
+                        Ok(coefficients.as_ptr() as usize)
+                    })
                 })
-            }).collect();
-            let addresses: Vec<_> = handles.into_iter()
+                .collect();
+            let addresses: Vec<_> = handles
+                .into_iter()
                 .map(|handle| handle.join().unwrap())
                 .collect::<GammaResult<_>>()?;
             assert!(addresses.iter().all(|address| *address == addresses[0]));
             Ok::<(), Error>(())
         })?;
         let coefficients = gamma_spouge_coefficients()?;
-        assert_eq!(coefficients.as_ref(), spouge_coefficients(SPOUGE_A)?.as_slice());
+        assert_eq!(
+            coefficients.as_ref(),
+            spouge_coefficients(SPOUGE_A)?.as_slice()
+        );
         Ok(())
     }
 }

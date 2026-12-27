@@ -4,7 +4,7 @@
 //! In test mode, debug output is logged; otherwise these are no-ops.
 
 /// Debug logging macro that only works in test environments
-/// 
+///
 /// In no_std, this is a no-op since stderr is not available.
 /// Usage: debug_eprintln!("message: {}", value);
 #[macro_export]

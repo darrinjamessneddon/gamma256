@@ -28,16 +28,18 @@ impl Kahan {
                 .kahan_sum
                 .sub(&sum, WORKING_PRECISION, RoundingMode::ToEven)
                 .add(&term, WORKING_PRECISION, RoundingMode::ToEven);
-            self.compensation = self
-                .compensation
-                .add(&correction, WORKING_PRECISION, RoundingMode::ToEven);
+            self.compensation =
+                self.compensation
+                    .add(&correction, WORKING_PRECISION, RoundingMode::ToEven);
         } else {
-            let correction = term
-                .sub(&sum, WORKING_PRECISION, RoundingMode::ToEven)
-                .add(&self.kahan_sum, WORKING_PRECISION, RoundingMode::ToEven);
-            self.compensation = self
-                .compensation
-                .add(&correction, WORKING_PRECISION, RoundingMode::ToEven);
+            let correction = term.sub(&sum, WORKING_PRECISION, RoundingMode::ToEven).add(
+                &self.kahan_sum,
+                WORKING_PRECISION,
+                RoundingMode::ToEven,
+            );
+            self.compensation =
+                self.compensation
+                    .add(&correction, WORKING_PRECISION, RoundingMode::ToEven);
         }
         self.kahan_sum = sum;
         self

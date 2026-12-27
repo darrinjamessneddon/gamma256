@@ -1,7 +1,7 @@
 extern crate alloc;
 
-use core::fmt::{Display, Formatter};
 use alloc::string::String;
+use core::fmt::{Display, Formatter};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MathError(pub String);
@@ -36,6 +36,7 @@ pub enum Error {
     Math(MathError),
     Parse(ParseError),
     Pole,
+    NotANumber,
     ConversionError(String),
 }
 
@@ -45,6 +46,7 @@ impl Display for Error {
             Self::Math(error) => Display::fmt(error, formatter),
             Self::Parse(error) => Display::fmt(error, formatter),
             Self::Pole => formatter.write_str("function has a pole at this point"),
+            Self::NotANumber => formatter.write_str("not a number"),
             Self::ConversionError(msg) => formatter.write_str(msg),
         }
     }
@@ -53,4 +55,3 @@ impl Display for Error {
 impl core::error::Error for Error {}
 
 pub type GammaResult<T> = Result<T, Error>;
-

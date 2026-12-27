@@ -1,7 +1,7 @@
-use gamma256::polygamma_functions::polygamma_functions::digamma1024;
-use gamma256::primitives::ComplexBigFloat;
 use astro_float::BigFloat;
 use gamma256::config::WORKING_PRECISION;
+use gamma256::polygamma::digamma1024;
+use gamma256::primitives::ComplexBigFloat;
 
 #[test]
 fn test_digamma_reflection_positive_re() {
@@ -10,14 +10,14 @@ fn test_digamma_reflection_positive_re() {
         re: BigFloat::from_u32(2, WORKING_PRECISION),
         im: BigFloat::from_u32(0, WORKING_PRECISION),
     };
-    
+
     let result = digamma1024(z);
     assert!(result.is_ok(), "digamma failed for z=2+0i");
     let psi_z = result.unwrap();
-    
+
     // For z=2, Ψ(2) = Ψ(1) + 1/1 = -γ + 1, where γ ≈ 0.5772
     // So Ψ(2) ≈ 0.4228
-    
+
     // Should be approximately 0.42
     // Rough check - at least we're in the ballpark
     assert!(!psi_z.re.is_nan(), "result is NaN");
@@ -33,11 +33,11 @@ fn test_digamma_reflection_negative_re() {
         re: BigFloat::from_f64(0.3, WORKING_PRECISION),
         im: BigFloat::from_u32(0, WORKING_PRECISION),
     };
-    
+
     let result = digamma1024(z);
     assert!(result.is_ok(), "digamma failed for z=0.3+0i");
     let psi_z = result.unwrap();
-    
+
     // Should be a valid finite number
     assert!(!psi_z.re.is_nan(), "result is NaN");
 }
@@ -50,11 +50,11 @@ fn test_digamma_reflection_at_half() {
         re: BigFloat::from_f64(0.5, WORKING_PRECISION),
         im: BigFloat::from_u32(0, WORKING_PRECISION),
     };
-    
+
     let result = digamma1024(z);
     assert!(result.is_ok(), "digamma failed for z=0.5+0i");
     let psi_z = result.unwrap();
-    
+
     // Ψ(0.5) = -γ - 2*ln(2) ≈ -1.9636
     assert!(!psi_z.re.is_nan(), "result is NaN");
 }
@@ -67,11 +67,11 @@ fn test_digamma_reflection_negative_imaginary() {
         re: BigFloat::from_f64(-0.5, WORKING_PRECISION),
         im: BigFloat::from_f64(1.0, WORKING_PRECISION),
     };
-    
+
     let result = digamma1024(z);
     assert!(result.is_ok(), "digamma failed for z=-0.5+1i");
     let psi_z = result.unwrap();
-    
+
     // Should be a valid finite complex number
     assert!(!psi_z.re.is_nan(), "real part is NaN");
     assert!(!psi_z.im.is_nan(), "imaginary part is NaN");
@@ -84,19 +84,17 @@ fn test_digamma_recurrence_relation() {
         re: BigFloat::from_u32(5, WORKING_PRECISION),
         im: BigFloat::from_u32(0, WORKING_PRECISION),
     };
-    
+
     let psi_z = digamma1024(z.clone()).expect("digamma(z) failed");
-    
+
     let z_plus_1 = z.clone() + ComplexBigFloat::one();
     let psi_z_plus_1 = digamma1024(z_plus_1).expect("digamma(z+1) failed");
-    
+
     // psi_z_plus_1 should equal psi_z + 1/z
     let one_over_z = ComplexBigFloat::one() / z.clone();
     let _psi_z_plus_one_over_z = psi_z.clone() + one_over_z;
-    
+
     // They should be approximately equal
     assert!(!psi_z.re.is_nan(), "Ψ(5) is NaN");
     assert!(!psi_z_plus_1.re.is_nan(), "Ψ(6) is NaN");
 }
-
-

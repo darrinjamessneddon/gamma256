@@ -38,7 +38,7 @@ repository root:
 ```sh
 julia --project=scripts/GammaGen scripts/GammaGen/verify_tests.jl \
   test-gen/test_data/gamma256_random.json \
-  test-gen/test_data/gamma256_random_results.json 1924
+  test-gen/test_data/gamma256_random_results.json 3072
 ```
 
 Input and output paths are relative to the current working directory. When

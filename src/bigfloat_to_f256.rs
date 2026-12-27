@@ -46,7 +46,7 @@ use f256::f256;
 /// significand constraint. Special values (NaN, Infinity) are preserved when possible.
 pub fn bigfloat_to_f256(_bf: &BigFloat) -> Result<f256, String> {
     // IMPLEMENTATION REQUIRED:
-    // 
+    //
     // To properly implement this function, you need to:
     // 1. Determine what methods BigFloat provides for accessing its components
     // 2. Choose implementation strategy from above
@@ -57,10 +57,9 @@ pub fn bigfloat_to_f256(_bf: &BigFloat) -> Result<f256, String> {
     // let sign = bf.sign();  // Returns sign bit
     // let exp = bf.exponent();  // Returns binary exponent
     // let mantissa = bf.mantissa_digits();  // Returns mantissa bits
-    // 
+    //
     // Then combine into f256 bits and return via from_bits()
-    
+
     // Placeholder implementation
     Ok(f256::from(0.0))
 }
-

@@ -3,11 +3,7 @@
 /// This example demonstrates how to use the Bernoulli numbers API
 /// to compute coefficients for the Euler-Maclaurin formula, which is
 /// essential for computing polygamma functions.
-
-use gamma256::coefficients::{
-    calculate_bernoulli_numbers,
-    get_bernoulli_number,
-};
+use gamma256::coefficients::{calculate_bernoulli_numbers, get_bernoulli_number};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("=== Bernoulli Numbers Example ===\n");
@@ -15,14 +11,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Example 1: Calculate a batch of Bernoulli numbers
     println!("1. Batch calculation of first 10 Bernoulli numbers:");
     println!("   calculate_bernoulli_numbers(10)\n");
-    
+
     let bernoullis = calculate_bernoulli_numbers(10)?;
-    
+
     for b in &bernoullis {
-        println!("   B_{:2} = {}/{}", 
-                 b.index, 
-                 b.value.numer(), 
-                 b.value.denom());
+        println!(
+            "   B_{:2} = {}/{}",
+            b.index,
+            b.value.numer(),
+            b.value.denom()
+        );
     }
     println!();
 
@@ -40,7 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("   - B_1 = -1/2 (standard convention)");
     println!("   - B_n = 0 for odd n > 1 (by convention)");
     println!("   - B_2n ≠ 0 for even indices");
-    
+
     for n in 1..10 {
         let bn = get_bernoulli_number(n)?;
         if bn.numer() == &0.into() {
@@ -55,10 +53,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("   ψ(z) ≈ log(z) - 1/(2z) - Σ(k=1 to p) B_(2k)/(2k*z^(2k))");
     println!();
     println!("   The Bernoulli numbers B_2, B_4, B_6, ... are:");
-    
+
     for k in 1..6 {
         let b_2k = get_bernoulli_number(2 * k)?;
-        println!("   B_{:2} = {}/{}", 2*k, b_2k.numer(), b_2k.denom());
+        println!("   B_{:2} = {}/{}", 2 * k, b_2k.numer(), b_2k.denom());
     }
     println!();
 
