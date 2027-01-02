@@ -2816,11 +2816,4 @@ mod tests {
 
         Ok(())
     }
-    /// Recurrence relation tests for gamma256 across the domain  z ∈ [-19000, 19650]
-    /// These tests verify that the recurrence relation Γ(z + 1) = z * Γ(z) holds for values of z within the specified domain.
-    /// To do this, it is necessary to break the domain into smaller subdomains and test the recurrence relation within each
-    /// one separately.
-    /// Each subdomain should be chosen such that it avoids gamma poles and allows for accurate verification of the recurrence relation.
-    /// The tests should cover both positive and negative real parts, as well as complex values, to ensure comprehensive verification.
-                
 }

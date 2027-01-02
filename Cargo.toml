@@ -17,7 +17,7 @@ num-rational = {version = "0.4.2", default-features = false , features = ["num-b
 
 [dev-dependencies]
 serde  = { version = "1.0.230", default-features = false }
-serde_json = { version = "1.0.157", features = ["std"] }
+serde_json = { version = "1.0.158", features = ["std"] }
 proptest = "1.12.0"
 test-strategy = "0.4.5"
 anyhow = "1.0.71"
