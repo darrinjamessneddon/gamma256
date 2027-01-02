@@ -1084,9 +1084,9 @@ mod tests {
 
         Ok(())
     }
-
+    // Simple test to verify that 𝝘(5) = 24
     #[test]
-    fn test_gamma256_recurrence() -> GammaResult<()> {
+    fn test_gamma256_at_five() -> GammaResult<()> {
         let z = ComplexBigFloat::new(BigFloat::from(5u32), BigFloat::from(0u32));
         let result = gamma256(z)?;
         let expected = BigFloat::from(24u32);
